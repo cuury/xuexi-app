@@ -210,6 +210,17 @@ nav a.on{background:#EAF0FE;color:var(--sky)}
 .note-rmb b{font-size:30px}.note-rmb small{font-size:15px}
 .note-rmb.r50{background:linear-gradient(135deg,#E9D8F2,#B892CF)}.note-rmb.r100{background:linear-gradient(135deg,#DCEAF8,#8DB3DE)}.note-rmb.r200{background:linear-gradient(135deg,#F3E6CF,#CFA86A)}
 .pzone.locked{display:none}
+.nline{width:100%;max-width:440px;display:block;margin:6px auto}.ruler{width:100%;max-width:420px;display:block;margin:6px auto}
+.fracpick{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.fracpick>div{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px}
+.coins.sm .coin{transform:scale(.7);margin:-8px}
+.queue{display:flex;gap:4px;justify-content:center;font-size:34px;flex-wrap:wrap}.queue .flag{opacity:.8}
+.cal{max-width:340px;margin:6px auto;text-align:center}.cal b{font-size:20px}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+.calg i{font-style:normal;font-size:12px;color:var(--muted)}.calg span{background:#fff;border:1px solid var(--line);border-radius:6px;font-size:15px;padding:3px 0}.calg span:empty{border:none;background:none}.calg span.hl{background:#FFE08A;border-color:#F5B700;font-weight:800}
+.tally{margin:6px auto;border-collapse:collapse;font-size:24px}.tally td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left;letter-spacing:2px}
+.bag{font-size:34px;letter-spacing:4px;background:#FFF6DC;border:3px dashed #E0B84A;border-radius:40px 40px 20px 20px;padding:14px 20px;display:inline-block}
+.dgrid{display:grid;grid-template-columns:repeat(5,52px);gap:3px;margin:6px auto;width:max-content;position:relative}.dgrid span{height:52px;display:grid;place-items:center;font-size:30px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.dgrid.coord{margin-left:auto;margin-right:auto;padding:0 0 22px 22px}.ax{position:absolute;display:flex;font-size:13px;color:var(--muted)}.ax i{font-style:normal}
+.ax-y{left:0;top:0;bottom:22px;flex-direction:column;justify-content:space-around}.ax-x{left:22px;right:0;bottom:0;justify-content:space-around}
 .selftest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 16px;border-radius:18px;border:3px solid #7B61FF;background:#F3EFFF;box-shadow:0 4px 0 #5B44D6;text-align:left}
 .selftest span{font-size:34px}.selftest b{font-family:var(--f-display);font-weight:400;font-size:22px}.selftest small{color:var(--muted);margin-left:auto}
 .segrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
@@ -737,7 +748,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.12-1929</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.12-1940</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -1413,11 +1424,151 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-game]");if
 /* ================= MATH ================= */
 const MODES={
  1:[["count","数一数","Count"],["frame","十格","Ten-frame"],["add","加法","Add"],["sub","减法","Subtract"],["cmp","比大小","Compare"],["pat","找规律","Patterns"],["coin","硬币","Coins"],["shape","图形","Shapes"],["clock","整点","O'clock"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
- 2:[["add","两位数加法","Add to 100"],["sub","两位数减法","Subtract to 100"],["place","数位","Place value"],["skip","跳着数","Skip count"],["cmp","比大小","> < ="],["time","认钟表","Time"],["coin","数硬币","Coins"],["group","乘法入门","Equal groups"],["shape","图形的边","Sides"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
+ 2:[["b_skip","跳着数·倒着数","Skip counting"],["b_pat","数的规律·单双数","Patterns · odd & even"],["b_order","数的排序","Ordering numbers"],["place","十位和个位","Tens and ones"],["b_forms","数的写法","Writing numbers"],["b_strat","加法妙招","Addition strategies"],["b_nline","数轴加减","Number line"],["b_miss","求未知数","Missing numbers"],["add","两位数加法","Two-digit addition"],["sub","两位数减法","Two-digit subtraction"],["word","应用题","Word problems"],["b_ordinal","第几个","Ordinal numbers"],["group","乘法入门","Introducing multiplication"],["b_frac","分数","Fractions"],["b_time","认钟表·一刻","Telling time"],["b_cal","日历","Calendar"],["coin","数钱","Counting money"],["b_coin2","换钱·等值","Trading coins"],["b_meas","长度·重量·容量","Measurement"],["b_perarea","周长和面积","Perimeter & area"],["b_graph","统计图","Graphs & tally charts"],["b_likely","可能性","How likely?"],["b_poly","多边形","Polygons"],["b_3d","立体图形","3D objects"],["b_sym","对称","Symmetry"],["b_dir","方向和坐标","Directions & ordered pairs"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
  3:[["add","三位数加法","Add to 1000"],["sub","三位数减法","Subtract to 1000"],["mul","乘法","Multiply"],["div","除法","Divide"],["frac","分数","Fractions"],["round","四舍五入","Rounding"],["perim","周长","Perimeter"],["time","认钟表","Time"],["money","钱币","Money"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
  4:[["mul2","两位数乘一位数","2-digit × 1-digit"],["divr","除法","Division"],["place4","大数数位","Place value"],["round4","估算","Rounding"],["feq","等值分数","Equivalent fractions"],["dec","小数","Decimals"],["area","面积","Area"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
  5:[["mulbig","两位数乘两位数","2-digit × 2-digit"],["longdiv","长除法","Long division"],["fadd","分数加减","Add & subtract fractions"],["fcmp","比较分数","Compare fractions"],["decadd","小数加减","Decimals + −"],["factor","因数","Factors"],["prime","质数","Prime numbers"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
  6:[["order","运算顺序","Order of operations"],["pct","百分数","Percent"],["ratio","比","Ratios"],["mixed","带分数","Mixed numbers"],["tri","三角形面积","Triangle area"],["mean","平均数","Mean"],["decmul","小数乘法","Decimal ×"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]]
+};
+/* ================= 二年级数学 · follows the unit order of the Grade 2 workbook the family uses (original questions) ================= */
+const L2=(zh,en)=>S.mLang==="en"?en:zh;
+const ORD_EN=["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
+const WD=[["星期日","Sunday"],["星期一","Monday"],["星期二","Tuesday"],["星期三","Wednesday"],["星期四","Thursday"],["星期五","Friday"],["星期六","Saturday"]];
+const MON=[["一月","January"],["二月","February"],["三月","March"],["四月","April"],["五月","May"],["六月","June"],["七月","July"],["八月","August"],["九月","September"],["十月","October"],["十一月","November"],["十二月","December"]];
+const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENW=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+const numWord=n=>n<20?NUMW[n]:TENW[Math.floor(n/10)]+(n%10?"-"+NUMW[n%10]:"");
+function nlineSvg(a,b,max,sub){
+  const W=420,x=v=>20+v*(W-40)/max, to=sub?a-b:a+b; let s=`<svg viewBox="0 0 ${W} 110" class="nline"><line x1="10" y1="80" x2="${W-10}" y2="80" stroke="#1F2B45" stroke-width="3"/>`;
+  for(let v=0;v<=max;v++){ s+=`<line x1="${x(v)}" y1="72" x2="${x(v)}" y2="88" stroke="#1F2B45" stroke-width="${v%5?1.5:3}"/>`; if(v%(max>20?5:1)===0||v===a) s+=`<text x="${x(v)}" y="106" font-size="${max>20?12:13}" text-anchor="middle" fill="#1F2B45">${v}</text>`; }
+  const step=b<=6?1:b; for(let i=0;i<b;i+=step){ const p=sub?a-i:a+i, q=sub?p-Math.min(step,b-i):p+Math.min(step,b-i); s+=`<path d="M${x(p)} 76 Q ${(x(p)+x(q))/2} ${30} ${x(q)} 76" fill="none" stroke="#E0484E" stroke-width="2.5"/>`; }
+  s+=`<circle cx="${x(a)}" cy="80" r="6" fill="#2D6FD8"/><text x="${(x(a)+x(to))/2}" y="26" font-size="16" font-weight="700" text-anchor="middle" fill="#E0484E">${sub?"−":"+"}${b}</text><text x="${x(to)}" y="64" font-size="20" font-weight="800" text-anchor="middle" fill="#E0484E">?</text></svg>`;
+  return s;
+}
+function polySvg(n,col="#7BC6F5"){ const pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return `${60+48*Math.cos(a)},${60+48*Math.sin(a)}`;}).join(" ");
+  return `<svg viewBox="0 0 120 120" class="poly" width="120" height="120"><polygon points="${pts}" fill="${col}" stroke="#1F2B45" stroke-width="3"/></svg>`; }
+function frac2Svg(kind,n,k,equal=true){
+  const C="#FF8A3D", E="#fff";
+  if(kind==="pie"){ let s=`<svg viewBox="0 0 120 120" width="120" height="120">`; const cut=equal?Array.from({length:n+1},(_,i)=>i/n):[0,.15,.55,1].slice(0,n+1);
+    for(let i=0;i<n;i++){ const a0=cut[i]*2*Math.PI-Math.PI/2, a1=cut[i+1]*2*Math.PI-Math.PI/2, big=(cut[i+1]-cut[i])>.5?1:0;
+      s+=`<path d="M60 60 L${60+52*Math.cos(a0)} ${60+52*Math.sin(a0)} A52 52 0 ${big} 1 ${60+52*Math.cos(a1)} ${60+52*Math.sin(a1)} Z" fill="${i<k?C:E}" stroke="#1F2B45" stroke-width="2.5"/>`; } return s+"</svg>"; }
+  const w=equal?Array(n).fill(160/n):[30,60,70].slice(0,n); let x=10,s=`<svg viewBox="0 0 180 70" width="180" height="70">`;
+  w.forEach((ww,i)=>{ s+=`<rect x="${x}" y="10" width="${ww}" height="50" fill="${i<k?C:E}" stroke="#1F2B45" stroke-width="2.5"/>`; x+=ww; }); return s+"</svg>";
+}
+function rulerSvg(len,obj){
+  let s=`<svg viewBox="0 0 400 110" class="ruler"><text x="${14+len*30/2}" y="34" font-size="30" text-anchor="middle">${obj}</text><rect x="14" y="40" width="${len*30}" height="14" rx="7" fill="#FFB627" stroke="#C98A00" stroke-width="2"/>`;
+  s+=`<rect x="6" y="60" width="388" height="44" fill="#F7F1DC" stroke="#9C8A55" stroke-width="2" rx="4"/>`;
+  for(let i=0;i<=12;i++){ s+=`<line x1="${14+i*30}" y1="60" x2="${14+i*30}" y2="${i%5?76:82}" stroke="#5A4A1E" stroke-width="2"/><text x="${14+i*30}" y="98" font-size="12" text-anchor="middle">${i}</text>`;
+    if(i<12) s+=`<line x1="${29+i*30}" y1="60" x2="${29+i*30}" y2="68" stroke="#5A4A1E" stroke-width="1"/>`; }
+  return s+`<text x="384" y="98" font-size="11" text-anchor="end">cm</text></svg>`;
+}
+function areaSvg(w,h){ const u=34; let s=`<svg viewBox="0 0 ${w*u+20} ${h*u+20}" width="${Math.min(320,w*u+20)}">`;
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++) s+=`<rect x="${10+x*u}" y="${10+y*u}" width="${u}" height="${u}" fill="#CFE9FF" stroke="#2D6FD8" stroke-width="1.5"/>`;
+  return s+`<rect x="10" y="10" width="${w*u}" height="${h*u}" fill="none" stroke="#1F2B45" stroke-width="4"/></svg>`; }
+function barSvg(data){ const max=Math.max(...data.map(d=>d[1])), H=150, bw=46; let s=`<svg viewBox="0 0 ${data.length*70+50} 210" width="${Math.min(380,data.length*70+50)}" class="bars">`;
+  for(let v=0;v<=max;v+=max>8?2:1){ const y=170-v/max*H; s+=`<line x1="34" y1="${y}" x2="${data.length*70+44}" y2="${y}" stroke="#E3E8F1"/><text x="28" y="${y+4}" font-size="11" text-anchor="end">${v}</text>`; }
+  data.forEach(([e,v],i)=>{ const h=v/max*H; s+=`<rect x="${50+i*70}" y="${170-h}" width="${bw}" height="${h}" fill="${["#FF8A3D","#3CC47C","#2D9CDB","#9B5DE5"][i]}" rx="4"/><text x="${50+i*70+bw/2}" y="196" font-size="24" text-anchor="middle">${e}</text>`; });
+  return s+`<line x1="34" y1="170" x2="${data.length*70+44}" y2="170" stroke="#1F2B45" stroke-width="2"/></svg>`; }
+const tally=n=>"𝍸 ".repeat(Math.floor(n/5)).trim()+(n%5?" "+"|".repeat(n%5):"");
+const B2={
+ b_skip(){ const r=Math.random();
+   if(r<.25){ const a=R(15,90), seq=[0,1,2,3].map(i=>a-i); return {zh:"倒着数，下一个是几？",en:"Count backward by 1s. What comes next?",vis:`<div class="eq">${seq.join(", ")}, <span class="q">?</span></div>`,ans:a-4,opts:numOpts(a-4,[1])}; }
+   const st=r<.5?2:r<.75?5:10, s0=st===5&&Math.random()<.5?st*R(20,34):st*R(0,12), seq=[0,1,2,3].map(i=>s0+i*st);
+   return {zh:`${st} 个 ${st} 个地数，下一个是几？`,en:`Skip count by ${st}s. What comes next?`,vis:`<div class="eq">${seq.join(", ")}, <span class="q">?</span></div>`,ans:s0+4*st,opts:numOpts(s0+4*st,[st,1])}; },
+ b_pat(){ if(Math.random()<.35){ const odd=Math.random()<.5, nums=shuffle([...Array(40).keys()].map(i=>i+10)); const ans=nums.find(n=>n%2===(odd?1:0)), others=nums.filter(n=>n%2===(odd?0:1)).slice(0,3);
+     return {zh:`哪个是${odd?"单数（奇数）":"双数（偶数）"}？`,en:`Which number is ${odd?"odd":"even"}?`,vis:`<div class="legend"><span>${L2("双数：个位是 0 2 4 6 8","Even numbers end in 0 2 4 6 8")}</span></div>`,ans:String(ans),opts:shuffle([ans,...others]).map(String)}; }
+   const grow=Math.random()<.5, d=pick([2,3,4,5,10]), a=grow?R(1,40):R(40,90), seq=[0,1,2,3].map(i=>grow?a+i*d:a-i*d), ans=grow?a+4*d:a-4*d;
+   return {zh:`${grow?"越来越大":"越来越小"}的数，下一个是几？`,en:`${grow?"Growing":"Shrinking"} pattern. What comes next?`,vis:`<div class="eq">${seq.join(", ")}, <span class="q">?</span></div>`,ans,opts:numOpts(ans,[d,1])}; },
+ b_order(){ const nums=shuffle([...Array(90).keys()].map(i=>i+10)).slice(0,4), up=Math.random()<.5, sorted=[...nums].sort((a,b)=>up?a-b:b-a);
+   const wrong=()=>{ let x; do{ x=shuffle([...nums]); }while(x.join()===sorted.join()); return x.join(", "); };
+   const opts=new Set([sorted.join(", ")]); while(opts.size<3) opts.add(wrong());
+   return {zh:`哪一组是${up?"从小到大":"从大到小"}排好的？`,en:`Which list is in order from ${up?"least to greatest":"greatest to least"}?`,vis:"",ans:sorted.join(", "),opts:shuffle([...opts]),cls:"long"}; },
+ b_forms(){ const n=R(21,99), t=Math.floor(n/10)*10, o=n%10, r=Math.random();
+   if(r<.33) return {zh:`${t} + ${o} = ?`,en:`${t} + ${o} = ?`,vis:`<div class="legend"><span>${L2("展开式 → 标准写法","expanded → standard form")}</span></div>`,ans:n,opts:numOpts(n,[1,10])};
+   if(r<.66) return {zh:`${n} = ${t} + ?`,en:`${n} = ${t} + ?`,vis:`<div class="legend"><span>${L2(`${Math.floor(n/10)} 个十和 ${o} 个一`,`${Math.floor(n/10)} tens and ${o} ones`)}</span></div>`,ans:o||0,opts:numOpts(o,[1],0)};
+   const w=S.mLang==="en"?numWord(n):numZh(n); return {zh:`“${numZh(n)}”写成数字是？`,en:`Write “${numWord(n)}” as a number.`,vis:`<div class="eq" style="font-size:30px">${esc(w)}</div>`,ans:n,opts:numOpts(n,[1,10,9],10)}; },
+ b_strat(){ const r=Math.random();
+   if(r<.25){ const a=R(3,12); return {zh:`双倍：${a} + ${a} = ?`,en:`Doubles: ${a} + ${a} = ?`,vis:`<div class="eq">${a} + ${a}</div>`,ans:2*a,opts:numOpts(2*a,[1,2])}; }
+   if(r<.5){ const a=R(3,10); return {zh:`双倍加一：${a} + ${a+1} = ${a} + ${a} + 1 = ?`,en:`Doubles plus 1: ${a} + ${a+1} = ?`,vis:`<div class="eq">${a} + ${a+1}</div>`,ans:2*a+1,opts:numOpts(2*a+1,[1,2])}; }
+   if(r<.75){ const a=R(6,9), b=R(3,9), need=10-a; return {zh:`凑十法：${a} + ${b} = 10 + ?`,en:`Make 10: ${a} + ${b} = 10 + ?`,vis:`<div class="eq">${a} + ${need} + ${b-need}</div><div class="legend"><span>${L2(`先把 ${b} 分成 ${need} 和 ${b-need}`,`Split ${b} into ${need} and ${b-need}`)}</span></div>`,ans:b-need,opts:numOpts(b-need,[1],0)}; }
+   const a=R(2,9), b=R(11,30); return {zh:`换个顺序也一样：${a} + ${b} = ${b} + ?`,en:`Numbers can be added in any order: ${a} + ${b} = ${b} + ?`,vis:"",ans:a,opts:numOpts(a,[1],1)}; },
+ b_nline(){ const sub=Math.random()<.5, max=Math.random()<.6?20:50; let a,b; if(sub){ b=R(2,max===20?8:15); a=R(b,max); } else { b=R(2,max===20?8:15); a=R(0,max-b); }
+   const ans=sub?a-b:a+b; return {zh:`在数轴上从 ${a} 开始，${sub?"往回跳":"往前跳"} ${b}，到几？`,en:`Start at ${a} and jump ${sub?"back":"forward"} ${b}. Where do you land?`,vis:nlineSvg(a,b,max,sub),ans,opts:numOpts(ans,[1,2])}; },
+ b_miss(){ const r=Math.random(), a=R(5,40), b=R(2,30);
+   if(r<.5) return {zh:`${a} + □ = ${a+b}，□ 是几？`,en:`${a} + ☐ = ${a+b}. What is ☐?`,vis:`<div class="eq">${a} + <span class="q">□</span> = ${a+b}</div>`,ans:b,opts:numOpts(b,[1,2],1)};
+   return {zh:`□ − ${b} = ${a}，□ 是几？`,en:`☐ − ${b} = ${a}. What is ☐?`,vis:`<div class="eq"><span class="q">□</span> − ${b} = ${a}</div>`,ans:a+b,opts:numOpts(a+b,[1,10],1)}; },
+ b_ordinal(){ const n=R(6,10), line=shuffle(["🐶","🐱","🐰","🐻","🐼","🦊","🐸","🐵","🐯","🐨","🐷","🐮"]).slice(0,n), i=R(0,n-1);
+   const vis=`<div class="queue"><span class="flag">🏁</span>${line.map(x=>`<span>${x}</span>`).join("")}</div><div class="legend"><span>${L2("从旗子那边开始数","Count from the flag")}</span></div>`;
+   if(Math.random()<.5) return {zh:`${line[i]} 排第几？`,en:`Where is ${line[i]} in line?`,vis,ans:L2(`第${i+1}`,ORD_EN[i]),opts:shuffle([...new Set([i,Math.max(0,i-1),Math.min(n-1,i+1),(i+2)%n])]).map(k=>L2(`第${k+1}`,ORD_EN[k]))};
+   const opts=shuffle([line[i],...shuffle(line.filter((_,k)=>k!==i)).slice(0,3)]);
+   return {zh:`排第 ${i+1} 的是谁？`,en:`Who is ${ORD_EN[i]}?`,vis,ans:line[i],opts,cls:"emo"}; },
+ b_frac(){ const r=Math.random();
+   if(r<.3){ const n=pick([2,3,4]), good=R(0,2), kinds=[0,1,2].map(i=>i===good?frac2Svg(pick(["pie","bar"]),n,0,true):frac2Svg(pick(["pie","bar"]),n===4?3:n,0,false));
+     return {zh:`哪一个分成了 ${n===2?"两":n===3?"三":"四"} 份同样大的？`,en:`Which shape is cut into ${n} equal parts?`,vis:`<div class="fracpick">${kinds.map((k,i)=>`<div><b>${"ABC"[i]}</b>${k}</div>`).join("")}</div>`,ans:"ABC"[good],opts:["A","B","C"]}; }
+   if(r<.7){ const n=pick([2,3,4,5,6,8]), k=R(1,n-1), ans=`${k}/${n}`, opts=new Set([ans]); while(opts.size<4){ const nn=pick([2,3,4,5,6,8]); opts.add(`${R(1,nn-1)}/${nn}`); }
+     return {zh:"涂色的部分是几分之几？",en:"What fraction is coloured?",vis:frac2Svg(Math.random()<.5?"pie":"bar",n,k),ans,opts:shuffle([...opts])}; }
+   const n=R(3,8), k=R(1,n-1), a=pick(["🍎","⭐","🎈"]), b={"🍎":"🍏","⭐":"☆","🎈":"⚪"}[a], ans=`${k}/${n}`, opts=new Set([ans,`${n-k}/${n}`,`${k}/${n+1}`]); while(opts.size<4) opts.add(`${R(1,n)}/${n+R(1,3)}`);
+   return {zh:`${a} 占一共的几分之几？`,en:`What fraction of the group is ${a}?`,vis:`<div class="mvis" style="font-size:40px">${shuffle([...a.repeat(k).match(/./gu),...b.repeat(n-k).match(/./gu)]).join(" ")}</div>`,ans,opts:shuffle([...opts])}; },
+ b_time(){ const q=timeQ([0,15,30,45]); const m=+String(q.ans).split(":")[1]; if(m===15||m===45) q.en+=m===15?" (quarter past)":" (quarter to)"; return q; },
+ b_cal(){ const r=Math.random();
+   if(r<.3){ const d=R(0,6), k=R(1,3), after=Math.random()<.5, ans=WD[((d+(after?k:-k))%7+7)%7];
+     return {zh:`${WD[d][0]}${after?"后面":"前面"}第 ${k} 天是星期几？`,en:`What day is ${k} day${k>1?"s":""} ${after?"after":"before"} ${WD[d][1]}?`,vis:"",ans:L2(ans[0],ans[1]),opts:shuffle([ans,...shuffle(WD.filter(x=>x!==ans)).slice(0,3)]).map(x=>L2(x[0],x[1]))}; }
+   if(r<.45){ const m=R(0,11), ans=MON[(m+1)%12]; return {zh:`${MON[m][0]}的下一个月是？`,en:`Which month comes after ${MON[m][1]}?`,vis:"",ans:L2(ans[0],ans[1]),opts:shuffle([ans,...shuffle(MON.filter(x=>x!==ans)).slice(0,3)]).map(x=>L2(x[0],x[1]))}; }
+   const start=R(0,6), days=pick([30,31]), mi=R(0,11), d=R(1,days), wd=WD[(start+d-1)%7];
+   const cells=[...Array(start).fill(""),...Array.from({length:days},(_,i)=>i+1)];
+   const vis=`<div class="cal"><b>${L2(MON[mi][0],MON[mi][1])}</b><div class="calg">${WD.map(w=>`<i>${L2(w[0].slice(-1),w[1].slice(0,2))}</i>`).join("")}${cells.map(c=>`<span class="${c===d?"hl":""}">${c}</span>`).join("")}</div></div>`;
+   return {zh:`看日历：${d} 号是星期几？`,en:`Look at the calendar. What day is the ${d}${d%10===1&&d!==11?"st":d%10===2&&d!==12?"nd":d%10===3&&d!==13?"rd":"th"}?`,vis,ans:L2(wd[0],wd[1]),opts:shuffle([wd,...shuffle(WD.filter(x=>x!==wd)).slice(0,3)]).map(x=>L2(x[0],x[1]))}; },
+ b_coin2(){ if(CN()) return gen("coin");
+   const r=Math.random();
+   if(r<.35){ const [big,small]=pick([[25,5],[10,5],[100,25],[200,100],[100,10],[50,10]].filter(x=>x[0]!==50)), name=v=>({5:"nickel",10:"dime",25:"quarter",100:"loonie",200:"toonie"})[v];
+     return {zh:`1 个 ${name(big)} 可以换几个 ${name(small)}？`,en:`How many ${name(small)}s make 1 ${name(big)}?`,vis:`<div class="coins">${coinHtml(big)}<span style="font-size:36px">=</span>${coinHtml(small)}<span style="font-size:30px">× ?</span></div>`,ans:big/small,opts:numOpts(big/small,[1,2],1)}; }
+   if(r<.65){ const target=pick([25,30,35,40,50]); const make=()=>{ let left=target, cs=[]; while(left>0){ const c=pick([25,10,5].filter(v=>v<=left)); cs.push(c); left-=c; } return cs; };
+     const good=make(), bad1=[...good.slice(1),5], bad2=[...good,5]; const sets=shuffle([good,bad1,bad2]);
+     return {zh:`哪一组正好是 ${target}¢？`,en:`Which set equals ${target}¢?`,vis:`<div class="fracpick">${sets.map((s,i)=>`<div><b>${"ABC"[i]}</b><div class="coins sm">${s.map(coinHtml).join("")}</div></div>`).join("")}</div>`,ans:"ABC"[sets.indexOf(good)],opts:["A","B","C"]}; }
+   const cs=Array.from({length:R(2,4)},()=>pick([200,100,25,10,5])).sort((a,b)=>b-a), sum=cs.reduce((a,b)=>a+b,0), fmt=v=>`$${(v/100).toFixed(2)}`;
+   return {zh:"一共多少钱？",en:"How much money in all?",vis:`<div class="coins">${cs.map(coinHtml).join("")}</div><div class="legend"><span>toonie $2</span><span>loonie $1</span><span>quarter 25¢</span></div>`,ans:fmt(sum),opts:numOpts(sum,[5,10,25,100],5).map(fmt)}; },
+ b_meas(){ const r=Math.random();
+   if(r<.35){ const len=R(3,11), obj=pick(["✏️","🖍️","🔑","🥕","🐛","🍌"]); return {zh:"这个东西有多长？",en:"How long is it?",vis:rulerSvg(len,obj),ans:`${len} cm`,opts:numOpts(len,[1],1).map(x=>x+" cm")}; }
+   if(r<.55){ const n=R(3,8); return {zh:"用回形针量，铅笔有几个回形针那么长？",en:"How many paper clips long is the pencil?",vis:`<div class="mvis" style="font-size:30px;letter-spacing:0">✏️${"━".repeat(n*2)}<br>${"📎".repeat(n)}</div>`,ans:n,opts:numOpts(n,[1],1)}; }
+   const pairs=[["🐘","🐭","更重","heavier"],["🍉","🍓","更重","heavier"],["🛁","🥤","装得更多","holds more"],["🪣","🥄","装得更多","holds more"],["🚌","🚲","更重","heavier"],["🫖","🥛","装得更多","holds more"]];
+   const [a,b,zh,en]=pick(pairs), big=Math.random()<.5, ask=big?a:b;
+   if(r<.8) return {zh:`哪一个${zh}？`,en:`Which one ${en==="heavier"?"is heavier":"holds more"}?`,vis:"",ans:a,opts:shuffle([a,b]),cls:"emo"};
+   const it=pick([["量铅笔有多长","the length of a pencil","cm","厘米 cm"],["量教室有多长","the length of a classroom","m","米 m"],["称一个西瓜有多重","the mass of a watermelon","kg","千克 kg"]]);
+   return {zh:`${it[0]}，用什么单位最合适？`,en:`Which unit is best to measure ${it[1]}?`,vis:"",ans:it[2],opts:["cm","m","kg"]}; },
+ b_perarea(){ const w=R(2,6), h=R(2,4), area=Math.random()<.5;
+   return area?{zh:"这个长方形里有几个小方格？（面积）",en:"How many squares cover the rectangle? (area)",vis:areaSvg(w,h),ans:w*h,opts:numOpts(w*h,[1,2],1)}
+     :{zh:"沿着长方形外面走一圈，一共走几条小方格的边？（周长）",en:"How many units around the outside? (perimeter)",vis:areaSvg(w,h),ans:2*(w+h),opts:numOpts(2*(w+h),[1,2],4)}; },
+ b_graph(){ const cats=shuffle(["🍎","🍌","🍇","🍓","⚽","🏀","🐶","🐱"]).slice(0,4), vals=cats.map(()=>R(1,9)), r=Math.random(), type=pick(["pic","tally","bar"]);
+   const vis=type==="bar"?barSvg(cats.map((c,i)=>[c,vals[i]])):type==="tally"?`<table class="tally">${cats.map((c,i)=>`<tr><td>${c}</td><td>${tally(vals[i])}</td></tr>`).join("")}</table>`:`<table class="tally">${cats.map((c,i)=>`<tr><td>${c}</td><td>${"●".repeat(vals[i])}</td></tr>`).join("")}</table>`;
+   const mx=Math.max(...vals), mn=Math.min(...vals);
+   if(r<.3&&vals.filter(v=>v===mx).length===1) return {zh:"哪一样最多？",en:"Which has the most?",vis,ans:cats[vals.indexOf(mx)],opts:[...cats],cls:"emo"};
+   if(r<.5&&vals.filter(v=>v===mn).length===1) return {zh:"哪一样最少？",en:"Which has the fewest?",vis,ans:cats[vals.indexOf(mn)],opts:[...cats],cls:"emo"};
+   const i=R(0,3); let j=(i+R(1,3))%4;
+   if(r<.75){ const d=Math.abs(vals[i]-vals[j]); const [hi,lo]=vals[i]>=vals[j]?[i,j]:[j,i]; return {zh:`${cats[hi]} 比 ${cats[lo]} 多几个？`,en:`How many more ${cats[hi]} than ${cats[lo]}?`,vis,ans:d,opts:numOpts(d,[1],0)}; }
+   const t=vals.reduce((a,b)=>a+b,0); return {zh:"一共有多少个？",en:"How many in all?",vis,ans:t,opts:numOpts(t,[1,2],1)}; },
+ b_likely(){ const n=8, red=pick([0,1,4,7,8]), bag=shuffle([..."🔴".repeat(red).match(/./gu)||[],...("🔵".repeat(n-red).match(/./gu)||[])]);
+   const ans=red===8?["一定","certain"]:red>=6?["很可能","likely"]:red>=3?["可能","possible"]:red>=1?["不太可能","unlikely"]:["不可能","impossible"];
+   const all=[["一定","certain"],["很可能","likely"],["不太可能","unlikely"],["不可能","impossible"]]; const opts=all.some(x=>x[1]===ans[1])?all:[ans,...all.slice(0,3)];
+   return {zh:"闭着眼睛摸一个，摸到 🔴 的可能性是？",en:"Pick one without looking. How likely is 🔴?",vis:`<div class="bag">${bag.join("")}</div>`,ans:L2(ans[0],ans[1]),opts:shuffle(opts).map(x=>L2(x[0],x[1]))}; },
+ b_poly(){ const n=pick([3,4,5,6,8]), names={3:["三角形","triangle"],4:["四边形","quadrilateral"],5:["五边形","pentagon"],6:["六边形","hexagon"],8:["八边形","octagon"]};
+   const pickN=()=>shuffle([n,...shuffle([3,4,5,6,8].filter(k=>k!==n)).slice(0,3)]);
+   if(Math.random()<.5) return {zh:"这个图形叫什么？",en:"What is this shape called?",vis:polySvg(n,pick(["#7BC6F5","#FFB627","#9BE19B","#F7A6C9"])),ans:L2(names[n][0],names[n][1]),opts:pickN().map(k=>L2(names[k][0],names[k][1]))};
+   const v=Math.random()<.5; return {zh:`这个图形有几${v?"个顶点（角）":"条边"}？`,en:`How many ${v?"vertices":"sides"} does it have?`,vis:polySvg(n),ans:n,opts:pickN().map(String)}; },
+ b_3d(){ const S3=[["🎲","正方体","cube",6],["📦","长方体","rectangular prism",6],["⚽","球","sphere",0],["🥫","圆柱","cylinder",2],["🍦","圆锥","cone",1]];
+   const t=pick(S3); if(Math.random()<.6) return {zh:`哪一个的形状是${t[1]}？`,en:`Which one is shaped like a ${t[2]}?`,vis:"",ans:t[0],opts:shuffle([t[0],...shuffle(S3.filter(x=>x!==t).map(x=>x[0])).slice(0,3)]),cls:"emo"};
+   const f=pick(S3.filter(x=>x[0]==="🎲"||x[0]==="📦"||x[0]==="🥫")); return {zh:`${f[1]}有几个平平的面？`,en:`How many flat faces does a ${f[2]} have?`,vis:`<div class="mvis" style="font-size:80px">${f[0]}</div>`,ans:f[3],opts:numOpts(f[3],[1,2],0)}; },
+ b_sym(){ const symL=["A","H","M","O","T","U","V","W","X","Y","8"], notL=["F","G","J","L","N","P","R","S","Z","4","7"];
+   const sym=Math.random()<.5; const ans=sym?pick(symL):pick(notL), others=shuffle(sym?notL:symL).slice(0,3);
+   return {zh:`哪一个${sym?"是":"不是"}左右对称的？（沿中间竖线对折，两边一样）`,en:`Which one ${sym?"is":"is NOT"} symmetrical (same on both sides of a middle line)?`,vis:"",ans,opts:shuffle([ans,...others]),cls:"eng"}; },
+ b_dir(){ const n=5, items=shuffle(["🍎","🌳","🏠","⭐","🎈","🐟","🍩","🚗","🌸","🎁"]).slice(0,6); const cells=Array(n*n).fill(""), pos=shuffle([...Array(n*n).keys()]);
+   const start=pos[0]; cells[start]="🐰"; items.forEach((it,i)=>cells[pos[i+1]]=it);
+   const sx=start%n, sy=Math.floor(start/n); const targets=items.map((it,i)=>({it,p:pos[i+1]}));
+   const t=pick(targets), tx=t.p%n, ty=Math.floor(t.p/n), dx=tx-sx, dy=ty-sy;
+   const coord=Math.random()<.5;
+   if(coord){ const X=tx, Y=n-1-ty; const grid=`<div class="dgrid coord">${cells.map(c=>`<span>${c}</span>`).join("")}<div class="ax ax-y">${[4,3,2,1,0].map(v=>`<i>${v}</i>`).join("")}</div><div class="ax ax-x">${[0,1,2,3,4].map(v=>`<i>${v}</i>`).join("")}</div></div>`;
+     return {zh:`坐标 (${X}, ${Y}) 上是什么？（先横着数，再竖着数）`,en:`What is at (${X}, ${Y})? (across first, then up)`,vis:grid,ans:t.it,opts:shuffle([t.it,...shuffle(items.filter(x=>x!==t.it)).slice(0,3)]),cls:"emo"}; }
+   const pz=[], pe=[]; if(dx){ pz.push(`向${dx>0?"右":"左"}走 ${Math.abs(dx)} 格`); pe.push(`${Math.abs(dx)} ${dx>0?"right":"left"}`); } if(dy){ pz.push(`向${dy>0?"下":"上"}走 ${Math.abs(dy)} 格`); pe.push(`${Math.abs(dy)} ${dy>0?"down":"up"}`); }
+   return {zh:`🐰 ${pz.join("，")}，会走到哪里？`,en:`🐰 moves ${pe.join(", then ")}. Where does it land?`,vis:`<div class="dgrid">${cells.map(c=>`<span>${c}</span>`).join("")}</div>`,ans:t.it,opts:shuffle([t.it,...shuffle(items.filter(x=>x!==t.it)).slice(0,3)]),cls:"emo"}; }
 };
 /* ================= 🧠 思维训练: observation, patterns & sudoku, reasoning — scaled by grade ================= */
 const TCAT={fruit:["🍎","🍌","🍇","🍓","🍑","🍐","🍒","🍉"],animal:["🐶","🐱","🐭","🐰","🦊","🐻","🐼","🐯"],vehicle:["🚗","🚌","🚲","🚀","✈️","🚂","🚜","🚤"],sea:["🐟","🐙","🦀","🐳","🐬","🦈"],weather:["☀️","🌧️","❄️","⛅","🌈","⚡"],ball:["⚽","🏀","🎾","🏈","⚾","🏐"]};
@@ -1666,6 +1817,7 @@ function gen46(mode,G){
 function gen(mode){
   const G=S.grade, e=pick(OBJ);
   if(mode==="mix") mode=pick(MODES[G].filter(m=>m[0]!=="mix"&&m[0]!=="word")).at(0);
+  if(B2[mode]){ const q=B2[mode](); q.ans=String(q.ans); q.opts=q.opts.map(String); return q; }
   if(THINK[mode]){ const q=THINK[mode](G); q.ans=String(q.ans); q.opts=q.opts.map(String); return q; }
   if(G===1){
     const top=S.mRange;
@@ -2443,7 +2595,7 @@ const LESSON_CN={
 
 /* ================= 闯关 QUEST: levels, review, unlocks ================= */
 const SUBJ={zh:["中文","Chinese"],en:["English","英文"],math:["数学","Math"]};
-const MICON={obs:"🔍",rule:"🧩",reason:"🕵️",count:"🍎",frame:"🔟",add:"➕",sub:"➖",cmp:"⚖️",pat:"🔁",coin:"🪙",shape:"🔺",clock:"🕐",place:"🔢",skip:"🦘",time:"⏰",group:"🧺",word:"📝",mul:"✖️",div:"➗",frac:"🍕",round:"🎯",perim:"📐",money:"💵"};
+const MICON={b_skip:"🦘",b_pat:"🔢",b_order:"📶",b_forms:"✍️",b_strat:"💡",b_nline:"📏",b_miss:"❓",b_ordinal:"🥇",b_frac:"🍕",b_time:"🕒",b_cal:"📅",b_coin2:"🪙",b_meas:"⚖️",b_perarea:"⬛",b_graph:"📊",b_likely:"🎲",b_poly:"🔷",b_3d:"🧊",b_sym:"🦋",b_dir:"🧭",obs:"🔍",rule:"🧩",reason:"🕵️",count:"🍎",frame:"🔟",add:"➕",sub:"➖",cmp:"⚖️",pat:"🔁",coin:"🪙",shape:"🔺",clock:"🕐",place:"🔢",skip:"🦘",time:"⏰",group:"🧺",word:"📝",mul:"✖️",div:"➗",frac:"🍕",round:"🎯",perim:"📐",money:"💵"};
 const BOSSKEY=g=>["zh-boss-"+g,"en-boss-"+g,"m-boss-"+g];
 function chunkEven(a,max){const k=Math.ceil(a.length/max),sz=Math.ceil(a.length/k),o=[];for(let i=0;i<a.length;i+=sz)o.push(a.slice(i,i+sz));return o;}
 function interleave(main,extras,every){const out=[];let e=0;main.forEach((m,i)=>{out.push(m);if((i+1)%every===0&&e<extras.length)out.push(extras[e++]);});while(e<extras.length)out.push(extras[e++]);return out;}
