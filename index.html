@@ -210,6 +210,13 @@ nav a.on{background:#EAF0FE;color:var(--sky)}
 .note-rmb b{font-size:30px}.note-rmb small{font-size:15px}
 .note-rmb.r50{background:linear-gradient(135deg,#E9D8F2,#B892CF)}.note-rmb.r100{background:linear-gradient(135deg,#DCEAF8,#8DB3DE)}.note-rmb.r200{background:linear-gradient(135deg,#F3E6CF,#CFA86A)}
 .pzone.locked{display:none}
+.selftest{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 16px;border-radius:18px;border:3px solid #7B61FF;background:#F3EFFF;box-shadow:0 4px 0 #5B44D6;text-align:left}
+.selftest span{font-size:34px}.selftest b{font-family:var(--f-display);font-weight:400;font-size:22px}.selftest small{color:var(--muted);margin-left:auto}
+.segrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.dictpy{font:700 46px var(--f-en);text-align:center;color:#C0392B;margin:4px 0}
+.dictbox{width:min(300px,80vw);aspect-ratio:1/1;margin:10px auto;background:#fff;border:3px solid #E3B6B6;border-radius:12px;background-image:linear-gradient(#F1D2D2 1px,transparent 1px),linear-gradient(90deg,#F1D2D2 1px,transparent 1px);background-size:50% 50%;background-position:center}
+.dictres{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.dictres div{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.dictres div.bad{border-color:#FFB3B3;background:#FFF5F5}.dictres b{font:500 44px var(--f-kai,serif)}.dictres small{color:var(--muted)}.dictres span{font-size:13px}.dictres i{font-style:normal;font-weight:700;color:#5B44D6}
 .flashbox{position:relative;height:96px;margin:10px 0}.flashbox span{position:absolute;inset:0;display:grid;place-items:center;font:700 64px var(--f-en)}
 .flashbox .fw{animation:visoff 0s linear forwards}.flashbox .fq{visibility:hidden;animation:vison 0s linear forwards}
 @keyframes visoff{to{visibility:hidden}}@keyframes vison{to{visibility:visible}}
@@ -613,6 +620,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       </div>
     </div>
     <div id="homePlan" class="homeplan"></div>
+    <button class="selftest" id="homeSelf"><span>📝</span><b>随时测一测</b><small>考考学过的内容，马上打分 · Test yourself</small></button>
     <div id="homeGoals"></div>
     <div class="tasks" id="homePet" style="margin-top:14px"></div>
     <div class="sec-title"><h2>继续闯关</h2><span>Adventure map</span></div>
@@ -729,7 +737,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.11.26-2003</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.12-1929</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -2582,8 +2590,8 @@ function renderQuest(){
       return `<button class="examcard ${ok?"":"lock"} ${best>=90?"gold":""}" data-ex="${ex.id}"><span class="ei">${ok?"📝":"🔒"}</span><b>${GRADES[g][0]} ${ex.name}</b>
         <small>${!ok?ex.lockTip:best>=0?`最高 ${best} 分 ${rateOf(best)[0]}`:`${ex.n} 题 · 100 分 · 还没考`}</small></button>`; }).join("")}</div>`;
   }
-  html=`<div class="gbanner placebar"><b>🚩 起点</b> ${["zh","en","math"].map(k=>`${SUBJ[k][0]} ${GRADES[startOf(k)][0]}`).join(" · ")} <button class="btn write" id="qMulti">⚡ 连跳挑战</button><button class="btn" id="qPlace">测一测起点</button></div>`+html;
-  $("#qMap").innerHTML=html; $("#qPlace").onclick=()=>runPlacement(["zh","en","math"]); $("#qMulti").onclick=()=>multiSkip(qSubj);
+  html=`<div class="gbanner placebar"><b>🚩 起点</b> ${["zh","en","math"].map(k=>`${SUBJ[k][0]} ${GRADES[startOf(k)][0]}`).join(" · ")} <button class="btn say" id="qSelf">📝 随时测</button><button class="btn write" id="qMulti">⚡ 连跳挑战</button><button class="btn" id="qPlace">测一测起点</button></div>`+html;
+  $("#qMap").innerHTML=html; $("#qPlace").onclick=()=>runPlacement(["zh","en","math"]); $("#qMulti").onclick=()=>multiSkip(qSubj); $("#qSelf").onclick=()=>showSelfTest();
   const c=$("#qMap .node.cur"); if(c) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),60);
 }
 $("#qTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return; const k=b.dataset.s; if(!planAllowed(k)){ planBlock(k,()=>{qSubj=k;renderQuest();}); return; } qSubj=k;renderQuest();};
@@ -2597,10 +2605,10 @@ $("#qMap").onclick=e=>{
 };
 
 /* ---------- usage analytics for parents: minutes, opens and accuracy per section ---------- */
-let curGame=null;
+let curGame=null, curExamSubj=null;
 function curSection(){
   const v=location.hash.slice(1)||"home";
-  if(v==="quest"){ if(qRunning&&qRunning.exam) return "exam:"+qSubj; if(qRunning&&qRunning.type) return `quest:${qRunning.subj}:${qRunning.type}`; if(qRunning&&(qRunning.multi||qRunning.placement)) return "quest:"+qSubj+":skip"; return "quest:"+qSubj+":map"; }
+  if(v==="quest"){ if(qRunning&&qRunning.exam) return "exam:"+(curExamSubj||qSubj); if(qRunning&&qRunning.dict) return "exam:dict"; if(qRunning&&qRunning.type) return `quest:${qRunning.subj}:${qRunning.type}`; if(qRunning&&(qRunning.multi||qRunning.placement)) return "quest:"+qSubj+":skip"; return "quest:"+qSubj+":map"; }
   if(v==="zh"||v==="en") return `${v}:${SUBS[v]}${curGame?":"+curGame:""}${v==="en"&&SUBS.en==="read"&&advCur?":adv":""}`;
   if(v==="math") return "math:"+mMode;
   if(v==="home") return curGame?"home:games:"+curGame:"home";
@@ -2615,7 +2623,7 @@ function secName(sec){
   if(p[0]==="zh"||p[0]==="en") return `${SUBJ[p[0]][0]} · ${SUBNAME[p[0]][p[1]]||p[1]}${p[2]==="adv"?" · 冒险故事":p[2]?" · "+gname(p[2]):""}`;
   if(p[0]==="math"){ const m=Object.values(MODES).flat().find(x=>x[0]===p[1]); return `数学练习 · ${m?m[1]:p[1]}`; }
   if(p[0]==="quest") return `闯关 · ${SUBJ[p[1]][0]} · ${QTYPE[p[2]]||p[2]}`;
-  if(p[0]==="exam") return `考试 · ${SUBJ[p[1]][0]}`;
+  if(p[0]==="exam") return `考试 · ${SUBJX(p[1])[0]}`;
   if(p[0]==="home") return p[2]?`首页游戏 · ${gname(p[2])}`:"首页";
   return {saga:"豆豆的冒险",stars:"贴纸页"}[p[0]]||sec;
 }
@@ -2719,7 +2727,10 @@ function examsFor(subj,g){
   return [{id:`${subj}-${g}-mid`,subj,g,name:"期中测试",en:"Mid-term test",levels:L.slice(0,half),n:20,mins:15,lockTip:`过完前 ${half} 关解锁`,ready:()=>L.slice(0,half).every(passed)},
           {id:`${subj}-${g}-end`,subj,g,name:"期末测试",en:"Final test",levels:L,n:25,mins:20,lockTip:"打败本年级 Boss 解锁",ready:()=>(boss&&passed(boss))||L.every(passed)}];
 }
-const findExam=id=>{ const [subj,g]=id.split("-"); if(g==="wk"){ const ex=weeklyExam(subj,id.split("-wk-")[1]); return ex; } return examsFor(subj,+g).find(x=>x.id===id); };
+const SUBJX=k=>k==="mix"?["三科综合","All subjects"]:k==="dict"?["中文听写","Dictation"]:SUBJ[k];
+const exLabel=ex=>ex.self?`${SUBJX(ex.subj)[0]}`:ex.weekly?SUBJ[ex.subj][0]:`${GRADES[ex.g][0]} ${SUBJ[ex.subj][0]}`;
+const exLabelEn=ex=>ex.self||ex.weekly?SUBJX(ex.subj)[1]:`${GRADES[ex.g][1]} ${SUBJ[ex.subj][1]}`;
+const findExam=id=>{ if(id==="self-dict") return {id,subj:"dict",g:1,name:"随时测",en:"Quick test",self:true,levels:[],n:10}; if(id.startsWith("self-")) return selfExam(id.slice(5),20); const [subj,g]=id.split("-"); if(g==="wk"){ const ex=weeklyExam(subj,id.split("-wk-")[1]); return ex; } return examsFor(subj,+g).find(x=>x.id===id); };
 const examOpen=ex=>S.unlockAll||ex.g<startOf(ex.subj)||ex.ready();
 const examBest=id=>Math.max(-1,...((S.exams||{})[id]||[]).map(r=>r.sc));
 const rateOf=sc=>sc>=90?["🏆 优秀","Excellent"]:sc>=75?["👍 良好","Good"]:sc>=60?["✅ 及格","Pass"]:["💪 再练练","Keep practising"];
@@ -2730,21 +2741,91 @@ function buildExam(ex){
     const lv=lvs[tries%lvs.length]; let q; try{ q=levelQ(lv); }catch(e){ continue; }
     if(!q||!q.opts||q.ans==null) continue; q.ans=String(q.ans); if(!q.opts.map(String).includes(q.ans)) continue;
     const sig=q.zh+"|"+q.ans+"|"+(q.vis||"").length; if(seen.has(sig)) continue; seen.add(sig);
-    q.after=null; q.lvKey=lv.key; q.subjLv=lv; qs.push(q);
+    q.after=null; q.lvKey=lv.key; q.subjLv=lv; if(!q.lang) q.lang=lv.subj==="en"?"en":lv.subj==="math"?S.mLang:"zh"; qs.push(q);
   }
   return shuffle(qs);
 }
+/* ---------- 📝 随时测一测: test what has been learned, any time, scored out of 100 ---------- */
+function selfExam(subj,n){
+  const subs=subj==="mix"?["zh","en","math"]:[subj];
+  let levels=subs.flatMap(k=>LEVELS[k].filter(l=>EXAM_OK.includes(l.type)&&passed(l)));
+  let note="考你已经过关的内容。";
+  if(levels.length<2){ levels=subs.flatMap(k=>{ const c=currentLevel(k); return LEVELS[k].filter(l=>EXAM_OK.includes(l.type)&&l.gr===c.gr&&l.i<=c.i); }); note="过关的内容还不多，这次也考一点正在学的。"; }
+  if(subj==="mix") levels=shuffle(levels);
+  return {id:`self-${subj}`,subj,g:1,name:"随时测",en:"Quick test",levels,n,mins:Math.ceil(n*0.7),lockTip:"",ready:()=>true,self:true,note};
+}
+function dictPool(){
+  const known=new Set(S.kh||[]); let pool=ALLHAN.filter(h=>known.has(h.c)&&STROKES&&STROKES[h.c]);
+  if(pool.length<5){ const g=startOf("zh"); pool=ALLHAN.filter(h=>h.gr<=g&&STROKES&&STROKES[h.c]); }
+  return pool;
+}
+function showSelfTest(){
+  let subj="mix", n=10;
+  const draw=()=>{ showOverlay(`<div class="ovicon">📝</div><h2>随时测一测</h2><p class="men">Test yourself any time · 满分 100 分</p>
+    <p class="note">考什么？</p><div class="segrow" id="stSubj">${[["mix","🌈 三科一起"],["zh","中文"],["en","English"],["math","数学"],["dict","✍️ 中文听写"]].map(([k,t])=>`<button class="btn ${subj===k?"say":""}" data-k="${k}">${t}</button>`).join("")}</div>
+    <p class="note">${subj==="dict"?"听写几个字？":"几道题？"}</p><div class="segrow" id="stN">${(subj==="dict"?[5,10]:[10,20,30]).map(v=>`<button class="btn ${n===v?"say":""}" data-n="${v}">${v} ${subj==="dict"?"个字":"题"}</button>`).join("")}</div>
+    <p class="note">${subj==="dict"?"听读音、看拼音，自己写出来。按笔画对不对打分。":"题目从学过、过关的内容里出。交卷后打分，错题进错题本。"}</p>
+    <div class="btnrow" style="justify-content:center"><button class="btn say big" id="stGo">开始 ▶</button><button class="btn" id="stNo">取消</button></div>`);
+    $("#stSubj").onclick=e=>{ const b=e.target.closest("[data-k]"); if(!b) return; subj=b.dataset.k; n=subj==="dict"?5:Math.min(n,30); if(subj!=="dict"&&n===5) n=10; draw(); };
+    $("#stN").onclick=e=>{ const b=e.target.closest("[data-n]"); if(!b) return; n=+b.dataset.n; draw(); };
+    $("#stNo").onclick=hideOverlay;
+    $("#stGo").onclick=()=>{ hideOverlay(); if(subj==="dict"){ runDictation(n); return; } const ex=selfExam(subj,n); location.hash="quest"; setTimeout(()=>runExam(ex),60); };
+  }; draw();
+}
+/* ✍️ 听写: hear the word, see the pinyin, write the character; scored by stroke mistakes */
+async function runDictation(n){
+  try{ await ensureStrokes(); }catch(e){}
+  const pool=dictPool(); if(!pool.length||!window.HanziWriter){ toast("写字功能还没准备好，请刷新再试"); return; }
+  const items=shuffle([...pool]).slice(0,n); const res=[]; let i=0, w=null, t0=Date.now();
+  location.hash="quest"; qRunning={dict:true}; useOpen("exam:dict"); stopChain(); clearArena();
+  $("#qMap").hidden=true; $("#qTabs").hidden=true; const box=$("#qRun"); box.hidden=false; window.scrollTo(0,0);
+  const quit=()=>{ qRunning=null; stopChain(); box.hidden=true; $("#qMap").hidden=false; $("#qTabs").hidden=false; renderQuest(); };
+  const sayIt=h=>sayChain([{text:h.w&&h.w!==h.c?`${h.w}的${h.c}`:h.c,lang:"zh"}]);
+  function show(){
+    if(i>=items.length){ finish(); return; }
+    const h=items[i]; let hint=false;
+    box.innerHTML=`<div class="examhead"><button class="btn" id="dqQuit">✕</button><b>✍️ 中文听写</b><span class="extime">第 ${i+1} / ${items.length} 个</span></div>
+      <div class="stage dictstage"><p class="ask">听一听，写出这个字 <span class="en-ask">Listen and write the character</span></p>
+      <div class="dictpy">${esc(h.py)}</div><div class="btnrow" style="justify-content:center"><button class="btn say" id="dqSay">🔊 再听一遍</button><button class="btn" id="dqHint">💡 看一下轮廓</button><button class="btn" id="dqSkip">不会写</button></div>
+      <div class="hwbox dictbox" id="dqBox"></div><p class="note" id="dqTip">在格子里一笔一笔写，写错的笔画不会留下。</p></div>`;
+    $("#dqQuit").onclick=()=>{ if(confirm("确定退出吗？这次听写不会记分。")) quit(); };
+    $("#dqSay").onclick=()=>sayIt(h); sayIt(h);
+    const el=$("#dqBox"), size=Math.min(300,Math.round(el.getBoundingClientRect().width)||260);
+    w=HanziWriter.create(el,h.c,{width:size,height:size,padding:Math.round(size*.06),charDataLoader:(ch,ok,err)=>STROKES[ch]?ok(STROKES[ch]):err(),
+      showCharacter:false,showOutline:false,strokeColor:"#1F2B45",outlineColor:"#E3E8F1",drawingColor:"#3B76F0",highlightColor:"#FFB627",showHintAfterMisses:3,drawingWidth:Math.max(14,size/14)});
+    const done=(mist,skipped)=>{ const pts=skipped?0:hint?(mist<=2?5:3):mist===0?10:mist<=2?8:mist<=5?5:3; res.push({h,mist,hint,skipped,pts}); i++; setTimeout(show,skipped?300:1100); };
+    w.quiz({onComplete:s=>{ const m=s.totalMistakes; $("#dqTip").textContent=m===0&&!hint?"全对！🌟":`写完啦，错了 ${m} 笔${hint?"（看了轮廓）":""}`; say(m===0&&!hint?"写得真棒！":"写完了","zh"); w.showCharacter(); done(m,false); }});
+    $("#dqHint").onclick=()=>{ if(hint) return; hint=true; w.showOutline(); $("#dqHint").disabled=true; };
+    $("#dqSkip").onclick=()=>{ w.cancelQuiz(); w.showCharacter(); $("#dqTip").textContent=`是「${h.c}」，记住它哦`; say(`是${h.c}`,"zh"); done(99,true); };
+  }
+  function finish(){
+    const total=res.reduce((a,r)=>a+r.pts,0), sc=Math.round(total/(res.length*10)*100), secs=Math.round((Date.now()-t0)/1000), id="self-dict";
+    res.forEach(r=>{ if(r.pts<8){ S.weak["h:"+r.h.c]=(S.weak["h:"+r.h.c]||0)+1; } });
+    const prevBest=examBest(id); S.exams=S.exams||{}; (S.exams[id]=S.exams[id]||[]).push({at:Date.now(),d:today(),sc,n:res.filter(r=>r.pts>=8).length,of:res.length,secs}); S.exams[id]=S.exams[id].slice(-10); save();
+    const rs=x=>x>=90?10:x>=75?6:x>=60?3:x>=0?1:0, stars=Math.max(0,rs(sc)-rs(prevBest)), [rz,re]=rateOf(sc);
+    box.innerHTML=`<div class="examhead"><b>✍️ 中文听写 · 成绩</b></div>
+      <div class="exscore ${sc>=90?"gold":""}"><div class="big">${sc}<small> 分</small></div><div class="rate">${rz} <small>${re}</small></div><p>写对 ${res.filter(r=>r.pts>=8).length} / ${res.length} 个字</p>
+        <p class="note">${stars?`得到 ${stars} ⭐`:"考出更高的等级才会再得星星哦"}</p></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn say" id="dqAgain">再听写一次</button><button class="btn" id="dqBack">返回</button></div>
+      <h3 class="rh">每个字</h3><div class="dictres">${res.map(r=>`<div class="${r.pts>=8?"ok":"bad"}"><b>${r.h.c}</b><small>${esc(r.h.py)}</small><span>${r.skipped?"不会写":r.mist===0&&!r.hint?"全对 ✓":`错 ${r.mist} 笔${r.hint?" · 看了轮廓":""}`}</span><i>${r.pts} 分</i></div>`).join("")}</div>
+      <p class="note">打分：一笔不错 10 分；错 1–2 笔 8 分；错 3–5 笔 5 分；更多 3 分；看了轮廓最多 5 分；不会写 0 分。写得不好的字已放进错题本。</p>`;
+    if(stars) addStar(stars,$(".exscore"),true); say(`听写得了${sc}分`,"zh");
+    $("#dqAgain").onclick=()=>runDictation(n); $("#dqBack").onclick=quit; setTimeout(checkGoals,1500);
+  }
+  show();
+}
 function examIntro(ex){
   const hist=((S.exams||{})[ex.id]||[]).slice(-3).reverse();
-  showOverlay(`<div class="ovicon">📝</div><h2>${ex.weekly?"":GRADES[ex.g][0]+" "}${SUBJ[ex.subj][0]} · ${ex.name}</h2>${ex.weekly?`<p class="note">考这一周学过的内容，加上一些复习题。本周目标：${S.goals.test} 分以上。</p>`:""}<p class="men">${GRADES[ex.g][1]} ${SUBJ[ex.subj][1]} · ${ex.en}</p>
+  showOverlay(`<div class="ovicon">📝</div><h2>${exLabel(ex)} · ${ex.name}</h2>${ex.weekly?`<p class="note">考这一周学过的内容，加上一些复习题。本周目标：${S.goals.test} 分以上。</p>`:""}<p class="men">${GRADES[ex.g][1]} ${SUBJ[ex.subj][1]} · ${ex.en}</p>
     <p>一共 <b>${ex.n}</b> 题，满分 <b>100</b> 分，建议 ${ex.mins} 分钟做完。<br>考试的时候<b>不会马上告诉你对错</b>，可以回去改答案。做完点「交卷」看分数！</p>
+    ${ex.self?`<p class="note">${esc(ex.note)}</p>`:""}
     ${hist.length?`<p class="note">最近成绩：${hist.map(r=>`${r.sc} 分（${r.d.slice(5)}）`).join("、")}</p>`:""}
     <div class="btnrow" style="justify-content:center"><button class="btn say big" id="exGo">开始考试 ▶</button><button class="btn" id="exNo">等一下</button></div>`);
-  $("#exGo").onclick=()=>{ hideOverlay(); location.hash="quest"; qSubj=ex.subj; setTimeout(()=>runExam(ex),60); }; $("#exNo").onclick=hideOverlay;
+  $("#exGo").onclick=()=>{ hideOverlay(); location.hash="quest"; if(SUBJ[ex.subj]) qSubj=ex.subj; setTimeout(()=>runExam(ex),60); }; $("#exNo").onclick=hideOverlay;
 }
 function runExam(ex){
   const qs=buildExam(ex); if(qs.length<5){ toast("这一段的题目还不够，先闯更多关吧"); return; }
-  location.hash="quest"; qRunning={exam:true}; useOpen("exam:"+ex.subj); stopChain(); clearArena();
+  location.hash="quest"; qRunning={exam:true}; useOpen("exam:"+ex.subj); curExamSubj=ex.subj; stopChain(); clearArena();
   $("#qMap").hidden=true; $("#qTabs").hidden=true; const box=$("#qRun"); box.hidden=false; window.scrollTo(0,0);
   const ans=new Array(qs.length).fill(null), t0=Date.now(); let i=0, tick=null;
   const L=q=>q.lang||(ex.subj==="en"?"en":ex.subj==="math"?S.mLang:"zh");
@@ -2752,7 +2833,7 @@ function runExam(ex){
   const quit=()=>{ clearInterval(tick); qRunning=null; stopChain(); clearArena(); box.hidden=true; $("#qMap").hidden=false; $("#qTabs").hidden=false; renderQuest(); };
   function show(){
     const q=qs[i], lang=L(q);
-    box.innerHTML=`<div class="examhead"><button class="btn" id="exQuit">✕</button><b>📝 ${GRADES[ex.g][0]} ${SUBJ[ex.subj][0]} · ${ex.name}</b><span class="extime" id="exTime">⏱ ${mmss(Math.round((Date.now()-t0)/1000))}</span></div>
+    box.innerHTML=`<div class="examhead"><button class="btn" id="exQuit">✕</button><b>📝 ${exLabel(ex)} · ${ex.name}</b><span class="extime" id="exTime">⏱ ${mmss(Math.round((Date.now()-t0)/1000))}</span></div>
       <div class="exnav">${qs.map((_,k)=>`<button class="${k===i?"on":""} ${ans[k]!=null?"done":""}" data-j="${k}">${k+1}</button>`).join("")}</div>
       <div class="stage exstage"><p class="exno">第 ${i+1} 题 <small>/ ${qs.length} · 每题 ${Math.round(100/qs.length*10)/10} 分</small></p>
       <p class="ask">${esc(q.zh)}<br><span class="en-ask">${esc(q.en)}</span></p>${q.vis||""}
@@ -2778,7 +2859,7 @@ function runExam(ex){
     const prevBest=examBest(ex.id); setTimeout(checkGoals,2500);
     S.exams=S.exams||{}; (S.exams[ex.id]=S.exams[ex.id]||[]).push({at:Date.now(),d:today(),sc,n,of:qs.length,secs}); S.exams[ex.id]=S.exams[ex.id].slice(-10); save();
     const rs=x=>x>=90?10:x>=75?6:x>=60?3:x>=0?1:0, [rz,re]=rateOf(sc), stars=Math.max(0,rs(sc)-rs(prevBest));
-    box.innerHTML=`<div class="examhead"><b>📝 ${GRADES[ex.g][0]} ${SUBJ[ex.subj][0]} · ${ex.name} · 成绩</b></div>
+    box.innerHTML=`<div class="examhead"><b>📝 ${exLabel(ex)} · ${ex.name} · 成绩</b></div>
       <div class="exscore ${sc>=90?"gold":""}"><div class="big">${sc}<small> 分</small></div><div class="rate">${rz} <small>${re}</small></div>
         <p>答对 ${n} / ${qs.length} 题 · 用时 ${mmss(secs)}${prevBest>=0?` · ${sc>prevBest?`比上次最好成绩高 ${sc-prevBest} 分！🎉`:`最好成绩 ${prevBest} 分`}`:""}</p>
         <p class="note">${stars?`得到 ${stars} ⭐`:"考出更高的等级才会再得星星哦"}</p></div>
@@ -2800,8 +2881,8 @@ function runExam(ex){
 function showCert(ex,sc){
   const nm=S.name||"小朋友", d=new Date();
   showOverlay(`<div class="cert"><div class="cbd"><div class="ctop">🏆 奖 状 🏆</div><p class="cname">${esc(nm)} 同学：</p>
-    <p class="ctext">在 <b>${GRADES[ex.g][0]}${SUBJ[ex.subj][0]}${ex.name}</b> 中获得 <b class="csc">${sc}</b> 分，成绩<b>优秀</b>！<br>特发此状，以资鼓励！</p>
-    <p class="cen">Certificate of Excellence · ${GRADES[ex.g][1]} ${SUBJ[ex.subj][1]} ${ex.en} · ${sc}/100</p>
+    <p class="ctext">在 <b>${exLabel(ex)}${ex.name}</b> 中获得 <b class="csc">${sc}</b> 分，成绩<b>优秀</b>！<br>特发此状，以资鼓励！</p>
+    <p class="cen">Certificate of Excellence · ${exLabelEn(ex)} ${ex.en} · ${sc}/100</p>
     <p class="cfoot">汉宝宝 Hanbaobao<br>${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日</p></div></div>
     <div class="btnrow" style="justify-content:center"><button class="btn say" id="ceOk">收好啦 ✓</button></div><p class="note">想留念可以截屏保存哦。</p>`);
   say(`恭喜${nm}，获得奖状！`,"zh"); $("#ceOk").onclick=hideOverlay;
@@ -3740,6 +3821,7 @@ function showKids(){
   },"家长确认添加");
 }
 $("#kidSw").onclick=showKids;
+$("#homeSelf").onclick=()=>showSelfTest();
 function showWelcome(){
   const months=Array.from({length:12},(_,i)=>i+1), days=Array.from({length:31},(_,i)=>i+1);
   showOverlay(`<div class="ovicon">🌟</div><h2>欢迎来到汉宝宝！</h2><p class="men">Welcome to Hanbaobao! Let's get you set up.</p>
@@ -3794,7 +3876,7 @@ function renderReport(){
     <p class="note" style="text-align:center">最近 7 天每天学习的分钟数（有操作才计时）</p>
     <h3 class="rh">📝 测试成绩</h3>
     ${(()=>{ const rows=Object.entries(S.exams||{}).flatMap(([id,rs])=>{const ex=findExam(id);return ex?rs.map(r=>({...r,ex})):[];}).sort((a,b)=>b.at-a.at).slice(0,12);
-      return rows.length?`<table class="extable"><tr><th>日期</th><th>测试</th><th>分数</th><th>用时</th></tr>${rows.map(r=>`<tr><td>${r.d.slice(5)}</td><td>${r.ex.weekly?"":GRADES[r.ex.g][0]+" "}${SUBJ[r.ex.subj][0]} ${r.ex.name}</td><td><b>${r.sc}</b> ${rateOf(r.sc)[0]}</td><td>${Math.floor(r.secs/60)}分${r.secs%60}秒</td></tr>`).join("")}</table>`:`<p class="note">还没有考过试。闯关地图里每个年级都有「期中测试」和「期末测试」。</p>`; })()}
+      return rows.length?`<table class="extable"><tr><th>日期</th><th>测试</th><th>分数</th><th>用时</th></tr>${rows.map(r=>`<tr><td>${r.d.slice(5)}</td><td>${exLabel(r.ex)} ${r.ex.name}</td><td><b>${r.sc}</b> ${rateOf(r.sc)[0]}</td><td>${Math.floor(r.secs/60)}分${r.secs%60}秒</td></tr>`).join("")}</table>`:`<p class="note">还没有考过试。闯关地图里每个年级都有「期中测试」和「期末测试」。</p>`; })()}
     <h3 class="rh">错题本 · 常错的</h3>
     ${weak.length||mweak?`<div class="wklist">${weak.map(([k])=>weakLabel(k)).join("")}${mweak}</div><div class="btnrow"><button class="btn say" id="wkGo">练一练错题</button></div><div class="stage" id="wkStage" hidden></div>`:`<p class="note">还没有错题记录，继续闯关吧！</p>`}`;
   const g=$("#wkGo"); if(g) g.onclick=()=>{
