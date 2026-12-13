@@ -183,6 +183,10 @@ nav a.on{background:#EAF0FE;color:var(--sky)}
 .eq{font-family:var(--f-en);font-size:56px;font-weight:700;margin:6px 0;font-variant-numeric:tabular-nums}
 .eq .q{color:var(--sun)}
 .bigword{font-family:var(--f-han);font-size:84px;margin:4px 0}
+.bsrad{font-family:var(--f-han);font-size:76px;color:var(--red);width:120px;height:120px;line-height:120px;margin:6px auto;border:3px dashed #F4B6B8;border-radius:24px;background:#FFF7F7}
+.bsname{text-align:center;font-size:17px;color:#6b5a4e;margin:4px 0 8px}
+.bsexp{margin:14px auto 0;max-width:520px;background:#FFF8E1;border:2px solid #FFD66B;border-radius:18px;padding:12px 16px;text-align:center}
+.bsexp p{font-size:20px;margin:0 0 10px;cursor:pointer}
 .bigpy{font-family:var(--f-en);font-size:64px;font-weight:700;color:var(--red);margin:4px 0}
 .spell{font-family:var(--f-en);font-size:64px;font-weight:700;letter-spacing:.06em;margin:4px 0}
 .spell u{color:var(--sun);text-decoration:none;border-bottom:5px solid var(--sun);display:inline-block;min-width:.7em}
@@ -788,7 +792,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.12-2036</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.13-1002</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -1154,6 +1158,8 @@ function runQuiz(el,gen,{lang,onDone,onFirst,total=10,onMiss,finish}){
         b.classList.add("right"); st.lock=true; st.ok[st.q]=st.first; if(st.first) useAns(true);
         if(st.first){ const sig=(g.key||"")+"|"+g.zh+"|"+g.ans; S.dayQ=S.dayQ||[]; if(!S.dayQ.includes(sig)){ S.dayQ.push(sig); if(S.dayQ.length>400) S.dayQ.shift(); addStar(1,b); }
           else { S.revPts=(S.revPts||0)+1; if(S.revPts>=3){ S.revPts-=3; addStar(1,b); } else save(); } onFirst&&onFirst(g); }
+        if(g.explain){ const d=document.createElement("div"); d.className="bsexp"; d.innerHTML=`<p>💡 ${esc(g.explain)}</p><button class="btn say">下一题 ▶</button>`; el.appendChild(d);
+          d.querySelector("p").onclick=()=>say(g.explain,"zh"); d.querySelector("button").onclick=()=>{stopChain();st.q++;next();}; say(g.explain,"zh"); d.scrollIntoView({behavior:"smooth",block:"nearest"}); return; }
         if(g.after) g.after();
         setTimeout(()=>{st.q++;next();},g.after?1300:850);
       }else{
@@ -1253,7 +1259,7 @@ $("#enBody").addEventListener("click",e=>{
 
 /* ================= GAMES ================= */
 const GAMESET={
- zh:[["mole","🐹","打地鼠","听字音，敲对的地鼠","#FFE9EA"],["zh","👂","听音找字","听声音，点对的字","#FFE9EA"],["piczh","🖼️","看图选字","看图片，找汉字","#FFE9EA"],["py","bā","看拼音选字","Pinyin → 字","#FFE9EA"],["opp","↔","反义词","找相反的词","#FFE9EA"]],
+ zh:[["mole","🐹","打地鼠","听字音，敲对的地鼠","#FFE9EA"],["bushou","🧩","部首一家人","看部首，猜意思","#FFE9EA"],["chai","✂️","拆字·合字","拆一拆，合一合","#FFE9EA"],["zh","👂","听音找字","听声音，点对的字","#FFE9EA"],["piczh","🖼️","看图选字","看图片，找汉字","#FFE9EA"],["py","bā","看拼音选字","Pinyin → 字","#FFE9EA"],["opp","↔","反义词","找相反的词","#FFE9EA"]],
  en:[["bee","🐝","Spelling Bee","60 秒拼单词 · 连击 🔥","#FFF2D6"],["flash","⚡","Flash Words","单词一闪而过，快认出来","#FFF2D6"],["memo","🃏","Memory Match","翻牌配对：单词 ↔ 图","#FFF2D6"],["riddle","🕵️","Riddle Detective","Read the riddle · 猜猜我是谁","#FFF2D6"],["silly","🤪","Silly Sentences","读搞笑句子选图","#FFF2D6"],["scramble","🧩","Sentence Builder","把单词排成句子","#FFF2D6"],["balloon","🎈","Balloon Pop","Pop the word you hear","#E6EEFE"],["en","🎧","Listen & Find","Hear it, tap it","#E6EEFE"],["picen","🖼️","Picture Words","看图选英文","#E6EEFE"],["spell","✏️","Missing Letters","补字母 · Spell it","#E6EEFE"],["spellw","🔤","Spelling","看图听音，手写补字母","#E6EEFE"]],
  link:[["match","🧩","中英配对","字 ↔ 图 ↔ English","#FFF2D6"],["trio","🔢","数字三兄弟","3 ↔ 三 ↔ three","#E3F5EC"],["bimath","🧮","双语算一算","中文算式，英文答案","#E3F5EC"]]
 };
@@ -1325,7 +1331,7 @@ function startGame(sub,type){
   if(type==="scramble"){startScramble(el);return;}
   if(type==="silly"){runQuiz(el,genSilly,{lang:()=>"en",total:8});return;}
   if(type==="riddle"){runQuiz(el,genRiddle,{lang:()=>"en",total:8});return;}
-  const gens={zh:genZh,piczh:genPicZh,picen:genPicEn,py:genPy,opp:genOpp,en:genEn,spell:()=>fixOpts(genSpell()),bimath:genBimath};
+  const gens={bushou:genBushou,chai:genChai,zh:genZh,piczh:genPicZh,picen:genPicEn,py:genPy,opp:genOpp,en:genEn,spell:()=>fixOpts(genSpell()),bimath:genBimath};
   runQuiz(el,gens[type],{lang:()=>["en","spell","picen"].includes(type)?"en":"zh",onDone:done});
 }
 function finishScreen(el,n,total,replay){
@@ -2890,6 +2896,73 @@ const MICON={b_skip:"🦘",b_pat:"🔢",b_order:"📶",b_forms:"✍️",b_strat:
 const BOSSKEY=g=>["zh-boss-"+g,"en-boss-"+g,"m-boss-"+g];
 function chunkEven(a,max){const k=Math.ceil(a.length/max),sz=Math.ceil(a.length/k),o=[];for(let i=0;i<a.length;i+=sz)o.push(a.slice(i,i+sz));return o;}
 function interleave(main,extras,every){const out=[];let e=0;main.forEach((m,i)=>{out.push(m);if((i+1)%every===0&&e<extras.length)out.push(extras[e++]);});while(e<extras.length)out.push(extras[e++]);return out;}
+/* ================= 部首·拆字 · data derived from Make Me a Hanzi dictionary.txt (LGPL-3.0) https://github.com/skishore/makemeahanzi ================= */
+const RADS={"氵": ["三点水", "水", "💧", "和水有关"], "扌": ["提手旁", "手", "✋", "和手的动作有关"], "口": ["口字旁", "嘴巴", "👄", "和嘴巴有关：说、吃、叫"], "亻": ["单人旁", "人", "🧍", "和人有关"], "木": ["木字旁", "树木", "🌳", "和树木有关"], "日": ["日字旁", "太阳", "☀️", "和太阳、时间有关"], "女": ["女字旁", "女性", "👩", "和女性有关"], "艹": ["草字头", "花草", "🌿", "和花草有关"], "讠": ["言字旁", "说话", "💬", "和说话有关"], "纟": ["绞丝旁", "丝线", "🧵", "和丝线有关"], "辶": ["走之底", "走路", "🚶", "和走路有关"], "宀": ["宝盖头", "房子", "🏠", "和房子有关"], "土": ["提土旁", "泥土", "🟫", "和泥土有关"], "⺮": ["竹字头", "竹子", "🎋", "和竹子有关"], "心": ["心字底", "心情", "❤️", "和心情、想法有关"], "忄": ["竖心旁", "心情", "❤️", "和心情有关"], "虫": ["虫字旁", "虫子", "🐛", "和虫子有关"], "火": ["火字旁", "火", "🔥", "和火有关"], "灬": ["四点底", "火", "🔥", "和火有关"], "目": ["目字旁", "眼睛", "👁️", "和眼睛有关"], "钅": ["金字旁", "金属", "🔩", "和金属有关"], "刂": ["立刀旁", "刀", "🔪", "和刀有关"], "石": ["石字旁", "石头", "🪨", "和石头有关"], "页": ["页字旁", "头", "🙂", "和头有关"], "⺼": ["月字旁", "身体", "🦵", "和身体有关"], "王": ["王字旁", "玉", "💎", "和玉有关"], "冫": ["两点水", "冰冷", "🧊", "和冰冷有关"], "门": ["门字框", "门", "🚪", "和门有关"], "鸟": ["鸟字旁", "鸟", "🐦", "和鸟有关"], "禾": ["禾木旁", "庄稼", "🌾", "和庄稼有关"], "犭": ["反犬旁", "动物", "🐺", "和动物有关"], "足": ["足字旁", "脚", "🦶", "和脚有关"], "雨": ["雨字头", "天气", "🌧️", "和天气有关"], "贝": ["贝字旁", "钱", "💰", "和钱有关"], "米": ["米字旁", "米粮", "🍚", "和米粮有关"], "衤": ["衣字旁", "衣服", "👕", "和衣服有关"], "饣": ["食字旁", "吃的", "🍜", "和吃有关"], "疒": ["病字旁", "生病", "🤒", "和生病有关"], "鱼": ["鱼字旁", "鱼", "🐟", "和鱼有关"], "马": ["马字旁", "马", "🐴", "和马有关"], "巾": ["巾字旁", "布", "🧣", "和布有关"], "力": ["力字旁", "力气", "💪", "和力气有关"], "彳": ["双人旁", "走路", "🚶", "和走路有关"], "山": ["山字旁", "山", "⛰️", "和山有关"], "田": ["田字旁", "田地", "🟩", "和田地有关"], "车": ["车字旁", "车", "🚗", "和车有关"], "礻": ["示字旁", "祈福", "🙏", "和祈福有关"], "皿": ["皿字底", "器皿", "🥣", "和碗盆有关"], "舟": ["舟字旁", "船", "⛵", "和船有关"], "走": ["走字旁", "走路", "🚶", "和走路有关"], "穴": ["穴宝盖", "洞", "🕳️", "和洞有关"]};
+const RSHOW=r=>r==="⺼"?"月":r;
+const BS="习冫----丶冫|什亻L亻十i一丨亻十|仍亻L亻乃-丿乃亻|他亻L亻也i乚也亻|仗亻---s一丈亻又|付亻L亻寸i亻寸|仙亻L亻山p丨亻凵山|代亻---i亻弋|们亻L亻门p丨丶亻门|件亻L亻牛i亻牛|价亻----人亻介|任亻---s丿亻士壬|份亻L亻分i丿亻八刀分|仿亻L亻方p一丶亠亻方|休亻L亻木i一丨亻八十木|优亻---s丶乚亻尢尤|伙亻L亻火p丶丷人亻火|传亻L亻专p一专亻|伦亻---i丿乚人亻仑匕|估亻L亻古p一丨亻冂十口古|伴亻L亻半p丶丷亻半牛|伸亻---i一丨亻冂口日申|似亻L亻以i人亻以|但亻----一丨亻冂口日旦|位亻L亻立i一丶丷亠亻立|低亻----丶亻氏氐|住亻L亻主i一丨丶主亻十土王|体亻L亻本-一丨亻八十木本|何亻L亻可-一丁丨亻冂口可|佛亻---s丨亻弓弗|作亻---i一下丨丶丿乍亻卜|你亻L亻尔i⺈亅亻八小尔|使亻---i一丈丨亻冂又口吏|例亻L亻列p一丨丶丿亅亻刂列勹夕歹|依亻L亻衣p一丶亠亻衣|侦亻---s⺊丨人亻冂贝贞|便亻L亻更-一丨丿乂亻冂口曰更|保亻---s一丨亻八冂十口呆木|信亻L亻言-一丨丶二亠亻冂口言|俭亻---s⺍一人亻亼佥|修亻----丨丿乂亻彡攵攸|俱亻L亻具p一丨二亻八具冂口目|倍亻----一丨丶丷亠亻冂口咅立|倒亻L亻到p一丨亅亻刂到十厶土至|候亻---s⺈一丿人亻厂厃大天矢矦|借亻---s一丨亻冂口廾廿日昔|值亻L亻直p一丨二亻冂十口目直|假亻---i亻又叚|做亻L亻故i一丨丿乂亻冂十口古攵故|停亻---s一丁丨丶亠亭亻冂冖口|健亻L亻建i丨二亻廴建彐聿肀|偶亻---s一丨亻冂厶口日禸禺|傅亻---i一丨亻冂十寸尃用甫|傍亻L亻旁i一丶丷亠亻方旁立|像亻L亻象p⺈一丨丿亻冂勹勿口豕象|冰冫L冫水i丶亅冫水|冲冫L冫中p一丨中丶冂冫口|决冫----一丶人冫大夬|况冫L冫兄-一丨丶丿乚儿兄冂冫口|冷冫---s丶人令冫|净冫---s⺈一丶亅争二冫彐|准冫---s丶亻冫隹|减冫---s一丨丶丿冂冫口咸戈戊|凑冫L冫奏p一丶人冫大天奏|划刂----丨亅刂戈|列刂---s一丨丶丿亅刂勹夕歹|刘刂L文刂q一丨丶丿乂亅亠刂文|则刂L贝刂i丨亅人冂刂贝|刚刂---s丨丿乂亅冂冈刂|创刂---s㔾丨亅人仓刂|删刂---i一丨亅冂册刂|判刂L半刂q丨丶丷亅刂半牛|别刂L另刂i一丨丿亅冂刂力口另|到刂L至刂-一丨亅刂十厶土至|制刂---s丨亅冂刂巾|刷刂---i丨丿亅冂刂尸巾|刻刂---s一丨丶亅亠亥刂|前刂----一丨丶丷亅二冂刂刖月|剩刂L乘刂q一丨丿乘乚亅八刂匕北十木禾|副刂---s一丨亅冂刂十口土田畐|办力---s丿八力|功力L工力i一丄丨丿力工|加力L力口i一丨丿冂力口|动力L云力s一丿二云力厶|助力---s一且丨丿二冂力月|励力L厉力q一万丿力厂厉|劲力---s丿力|劳力---i丿冖力艹|勇力---s丨丿冂力用甬|勒力---s一丿力廾廿革|勤力---s一丨丿八冂力十土堇田由黄|古口T十口i一丨冂十口|句口---i一丨丿冂勹口|另口T口力-一丨丿冂力口|只口T口八i一丨八冂口|叫口---s一丨丩冂口|可口----一丁丨冂口|台口----一丨冂厶口|史口---i一丨丿乂冂口|右口----一丨冂口|叶口L口十-一丨冂十口|号口---s一丂丨冂口|司口---i一丨冂口|吃口---s一丨乙乞冂口|各口---i一丨丿冂又口夂|合口----一丨人亼冂口|吉口T士口i一丨冂口士|同口---i一丨丶丿乙冂几凡口|名口---i一丨丶丿冂勹口夕|后口----一丨冂口|吐口L口土p一丨冂十口土|向口----一丨冂口|吓口L口下p一下丨丶冂卜口|吗口L口马p一丨冂口马|吟口L口今p一丨人今冂口|吧口L口巴p一丨乚冂口巳巴|含口T今口q一丨人今冂口|听口---i一下丨丶冂卜厂口斤|启口---i一丨丶丿冂口尸户|吴口T口天-一丨人冂口大天|吵口L口少p一丨丿亅八冂口小少|吸口L口及p一丨冂又及口|吹口---s⺈一丨人冂口欠|呀口L口牙p一丨冂口牙|告口T牛口i一丨冂口牛|员口T口贝-一丨人冂口贝|呢口---s一丨丿乚冂匕口尸尼|周口---i一丨冂十口土|呼口L口乎p一丨丶丷丿乎冂口|命口---i一丨人令冂口|和口L禾口q一丨丿八冂十口木禾|咏口L口永p一丨亅冂口水永|咔口L口卡p⺊一上丨丶冂卜卡口|咩口L口羊i一丨丶丷冂口羊|咪口L口米p一丨丶丷八冂十口木米|咬口L口交p一丨丶丿乂亠交八六冂口|哀口---s一丨丶亠冂口衣|品口---i一丨冂口|哈口L口合p一丨人亼冂口合|响口L口向p一丨冂口向|哥口T可可i一丁丨冂口可|哦口L口我p一丨亅二冂口戈我扌|哪口L口那p一丨冂口那阝|哭口---i一丨丶人冂口大犬|唐口---i一丨丶二冂厂口广彐肀|唱口---s一丨冂口日昌曰|啃口---s⺊⺼一上丨冂口止肯|啊口---s一丁丨冂口可阝阿|啦口L口拉p一丨丶丷亅二亠冂口扌拉立|啼口L口帝p一丨丶丷亠冂口巾帝立|善口---i一丨丶丷冂口羊|喊口---s一丨丿冂口咸戈戊|喔口L口屋p一丨丿冂十厶口土尸屋至|喜口---i一丨冂十口土壴|喝口---s一丨冂口日曷|喷口---s一丨人冂十卉口艹贝贲|嗅口---i一丨丶二人冂口大犬目自臭|嗒口---s一丨人亼冂口合艹荅|嘀口---s一丨丶丷亠冂十口古啇|嘘口L口虚p一七业丨乚冂口虍虚|嘴口---s⺈⺊一上丨丿乚冂匕口止此用角觜|嘿口L口黑p一丨冂口灬黑|器口---i一丨丶人冂口大犬|嚏口---s一丨冂冖十口土田疋疐|在土---s一丨亅二十土扌才|地土L土也-一丨乚也十土|场土---s一丨丿勹勿十土|圾土L土及p一丨十又及土|均土---s一丨丶丿冫勹匀十土|坏土L土不p一不丨十土|坐土---i一丨人从十土|块土---s一丨人十土大夬|坚土----一丨十又土|坝土L土贝p一丨人冂十土贝|坡土L土皮p⺊一丨十又土攴皮|垃土L土立p一丨丶丷亠十土立|城土L土成p一丁丨十土戈成|基土T其土q一丨二八其十卄土甘|堆土---s一丨亻十土隹|堡土T保土i一丨亻保八冂十口呆土木|堤土L土是p一丨冂十口土日是疋|塘土L土唐p一丨丶二冂十厂口唐土广彐肀|填土L土真p一丨丿乙二冂几十口土目直真|墙土---s一丨丶丷冂十口啬囗回土|增土---s一丨丶丷冂十口土日曾|奶女L女乃p丿乃女|她女L女也i乚也女|好女L女子i一乛亅了女子|如女L女口i一丨冂口女|妆女---s丨丬丶冫女|妈女L女马p一女马|妙女L女少p丿亅八女小少|始女L女台p一丨冂厶口台女|姑女L女古i一丨冂十口古女|威女---i一丿女戈戊戌|娥女L女我p一亅二女戈我扌|婀女---s一丁丨冂口可女阝阿|婷女---s一丁丨丶亠亭冂冖口女|嫦女L女常p⺌一丨冂口女尚巾常|它宀----丶丿乚冖匕宀|宇宀T宀于p一丶亅二于冖宀|守宀T宀寸i丶冖宀寸|安宀T宀女i丶冖女宀|宋宀T宀木i一丨丶八冖十宀木|完宀T宀元p一丶丿乚二儿元冖宀|宗宀T宀示i一丶亅二八冖宀小示|官宀----㠯丶乚冖宀己|宙宀T宀由p一丨丶冂冖十土宀田由|定宀---i丶冖宀疋|宜宀---i一且丨丶二冂冖宀月|宝宀T宀玉i一丨丶冖十土宀玉王|实宀T宀头-⺀一丶人冖大头宀|客宀T宀各i一丨丶丿冂冖又口各夂宀|室宀T宀至p一丨丶冖十厶土宀至|害宀----一三丨丰丶二冂冖口宀|家宀---s一丶丿冖勹勿宀豕|容宀---s一丨丶人八冂冖口宀谷|宽宀---s丨丶丿乚儿冂冖宀艹苋见|宾宀T宀兵i一下丘丶八兵冖卜厂宀斤|密宀---i丨丶丿冖凵宀宓山心必|寒宀----丶冖宀|察宀---s⺼一丶亅二八冖宀寸小示祭|岁山----丨丶丿凵勹夕山|岛山---i丨凵山鸟|岩山T山石i一丨冂凵厂口山石|岭山---s丨人令凵山|岸山---i一丨凵十厂山干|峤山---i一丨丿乔人凵大夭山|峰山---s一三丨丰丿二凵又夂夆山|币巾---i丨丿冂巾|市巾----一丨丶亠冂巾|布巾---i丨冂巾|师巾---i一丨亅冂刂巾帀|希巾----丨丿乂冂巾布|帝巾T立巾-一丨丶丷亠冂巾立|带巾---i一丨丿冂冖卅川巾|帮巾---i一三丨丰二冂巾邦阝|常巾---s⺌一丨冂口尚巾|幅巾---i一丨冂十口土巾田畐|往彳---s一丨十土彳王|征彳L彳正p⺊一上丨彳止正|径彳---s一丄丨又工彳|待彳L彳寺i一丨十土寸寺彳|很彳----丨彳艮|律彳---i一丨二彐彳聿肀|得彳----一丨冂口寸彳日旦|微彳----一丨丿乂乚儿兀凵山彳攵|忘心---s一丶亠亡心|忙忄---i一丨丶亠亡八忄|快忄---i一丨人八大夬忄|念心T今心i人今心|忽心---s丿勹勿心|怀忄L忄不p一不丨八忄|怎心---s一下丨丶丿乍卜心|怕忄L忄白p一丨八冂口忄日白|思心T田心i一丨冂十土心田|急心---s⺈一二刍彐心|性忄L忄生p一丨八十土忄生|总心---i一丨丶丷冂口心|恐心---s一丄丨丶丿乙几凡工巩心|恢忄L忄灰p丨丶丷人八忄火灰|恩心T因心q一丨人冂囗因大心|息心T自心i一丨二冂口心目自|悄忄---s⺌⺼丨八忄肖|悯忄---s一丨丶丿乂亠八忄文门闵|情忄L忄青p一丨二八冂忄月青龶|惊忄L忄京p一丨丶亅亠京八冂口小忄|惜忄---i一丨八冂口廾廿忄日昔|想心T相心q一丨二八冂十口心木目相|愁心T秋心q一丨丶丷丿人八十心木火禾秋|意心T音心q一丨丶丷亠冂口心日立音|感心---i一丨丿冂口咸心戈戊|愿心---s一亅厂原口心日水泉白|慈心---s一八兹幺心|慌忄---s一丨丶丿亠亡八川忄艹芒荒|慢忄---s一丨八冂又口忄日曼罒|懂忄---s一丨丿八冂十千土忄田艹董里重|懒忄---s一丨亅人八冂刂剌十口忄木束贝赖|才扌---i一亅二扌|扎扌---i一乚亅二扌|打扌---s一丁亅二扌|扣扌L扌口p一丨亅二冂口扌|扬扌---s一丿亅二冂勹勿口扌日旦昜|扭扌---s一丑丿亅二刀扌|扮扌L扌分p一丿亅二八刀分扌|找扌---i一亅二戈扌|抄扌L扌少p一丿亅二八小少扌|把扌L扌巴p一乚亅二巳巴扌|抓扌L扌爪i一丨亅二扌爪|抖扌L扌斗p一丨亅二十扌斗|折扌---i一下丨丶亅二卜厂扌斤|护扌L扌户i一丶丿亅二尸户扌|报扌---i一丨亅二卩又扌|抬扌L扌台p一丨亅二冂厶口台扌|抱扌L扌包i一丿乚亅二勹包巳扌|押扌---s一丨亅二冂扌甲|抽扌L扌由p一丨亅二冂十土扌田由|拂扌---s一丨亅二弓弗扌|担扌---s一丨亅二冂口扌日旦|拆扌---s一下丨丶亅二卜厂扌斤斥|拉扌L扌立p一丶丷亅二亠扌立|拍扌L扌白p一丨亅二冂口扌日白|拐扌L扌另i一丨丿亅二冂力口另扌|拔扌---s一丶亅二人大扌犬犮|招扌---i一丨丿亅二冂刀口召扌|拨扌L扌发i一亅二又发扌|择扌----一亅二扌|括扌L扌舌p一丨丿亅二冂十千口扌舌|拼扌L扌并p一丶丷亅二并廾开扌|持扌L扌寺p一丨亅二十土寸寺扌|挂扌---s一丨亅二十土圭扌|指扌---i一丨丿乚亅二冂匕口扌日旨|按扌L扌安p一丶亅二冖女宀安扌|挑扌---s一丿乚亅二儿兆扌|振扌---s一亅二厂扌辰|挺扌---s一丿亅二士壬廴廷扌|捉扌L扌足p一丨亅二冂口扌足|捏扌---s一丨亅二冂十口土圼扌日|捕扌L扌甫p一丨亅二冂十扌用甫|捡扌---s⺍一亅二人亼佥扌|换扌---s⺈一丨亅二人冂大央奂扌|据扌L扌居p一丨丶丿亅二冂十口古尸居户扌|掀扌---s⺈一下丨丶亅二人卜厂扌斤欠欣|掉扌L扌卓p⺊一丨亅二冂十卓口扌日早|排扌---s一亅二扌非|探扌---s一丨亅二八十扌木|接扌---s一丨丶丷亅二亠十女妾扌立辛|控扌L扌空p一丄丨丶亅二八冖宀工扌穴空|推扌---s一亅二亻扌隹|掩扌---s一乚亅二人冂口大奄扌曰电|描扌L扌苗p一丨亅二冂十土扌田艹苗|提扌L扌是p一丨亅二冂口扌日是疋|搞扌L扌高p一丨丶亅二亠冂冋口扌高|搬扌---s一丿乙亅二几又扌殳舟般|摆扌---s一丨亅二冂十厶去口土扌罒罢|摇扌---s䍃一丨亅二凵山扌爫缶|摔扌L扌率p一丨丶亅二亠十幺扌率|摸扌---s一亅二人冂口大扌日旲艹莫|撤扌----⺼一丶丿乂亅二亠厶扌攵育|播扌---i一丨丶丷亅二八冂十土扌木田番米|擀扌---s一丨亅二人冂十口干幹扌日龺|操扌---s一丨亅二八冂十口品喿扌木|擦扌L扌察p⺼一丶亅二八冖宀察寸小扌示祭|攒扌---s一丨丿乚亅二人儿先兟冂十土扌贝赞|旧日---i一丨冂口日|早日T日十i一丨冂十口日|时日L日寸s一丨冂口寸日|明日L日月i一丨二冂口日月|易日----一丨丿冂勹勿口日|星日T日生p一丨冂十口土日生|映日---s一丨人冂口大央日|春日---s一丨冂口日|昨日---s一下丨丶丿乍冂卜口日|是日---i一丨冂口日疋|显日T日业p一业丨冂口日|晒日L日西p一丨丿乚儿兀冂口囗日西|晓日---s一丨丿乚儿兀冂口尧戈日|晕日---s一七丨乚冂冖军十口日车|晖日---s一七丨乚冂冖军十口日车|晚日L日免i⺈一丨丿乚儿免冂口日|普日---i一业並丨丶丷亚冂口日|景日T日京i一丨丶亅亠京八冂口小日|晴日L日青p一丨二冂口日月青龶|晶日---i一丨冂口日|暖日---s一丨冂又友口日爫爰|未木---i一丨八十木|末木---i一丨八十木|本木---i一丨八十木|术木----一丨丶八十木|朵木T几木i一丨丿乙八几十木|机木L木几i一丨丿乙八几十木|权木L木又s一丨八十又木|李木T木子p一丨乛亅了八十子木|村木L木寸p一丨八十寸木|杜木L木土p一丨八十土木|束木---i一丨八冂十口木|条木----一丨丿八十又夂木|来木---i一丨丶丷八十木未|杨木---s一丨丿八冂勹勿十口日旦昜木|杯木L木不p一不丨八十木|杰木T木灬-一丨八十木灬|松木L木公p一丨八公十厶木|板木L木反p一丨八十厂又反木|极木L木及p一丨八十又及木|构木---s一丨丿八勹勾十厶木|析木---i一下丨丶八十卜厂斤木|林木L木木i一丨八十木|枚木---s一丨丿乂八十攵木|果木T田木i一丨八冂十土木田|枝木L木支p一丨八十又支木|枫木L木风p一丨丿乂乙八几十木风|架木T加木q一丨丿八冂力加十口木|柔木---i一丨八十木矛|查木----一丨八冂十口日旦木|柱木L木主p一丨丶主八十土木王|柳木---s一丨八十卩卯木|标木L木示s一丨亅二八十小木示|树木L木对p一丨八十又寸对木|校木L木交p一丨丶丿乂亠交八六十木|株木---s一丨八十木朱|样木L木羊p一丨丶丷八十木羊|根木---s一丨八十木艮|格木L木各p一丨丿八冂十又口各夂木|框木---s一丨八匚匡十土木王|案木T安木q一丨丶八冖十女宀安木|桥木---s一丨丿乔人八十大夭木|检木---s⺍一丨人亼佥八十木|棒木---s一丨人八十大奉木|森木---i一丨八十木|椅木L木奇p一丁丨人八冂十口可大奇木|植木L木直p一丨二八冂十口木目直|楚木----一丨八十木林疋|楼木---s一丨丶丷八十女娄木米|模木---s一丨人八冂十口大日旲木艹莫|横木L木黄p一丨八冂十土木田由黄|樾木L木越p⺊一上丨八十土戈戉木止走越|汁氵L氵十p一丨十氵|汇氵---i一匚氵|汉氵L氵又i又氵|汗氵L氵干p一丨十干氵|江氵L氵工p一丄丨工氵|池氵L氵也p乚也氵|汽氵L氵气i亻气氵|沉氵---i丿乙冖冗几氵|沙氵L氵少p丿亅八小少氵|没氵---s丿乙几又殳氵|河氵L氵可p一丁丨冂口可氵|油氵L氵由p一丨冂十土氵田由|治氵L氵台i一丨冂厶口台氵|沿氵---s一丨丿乙冂几口氵|泊氵L氵白p一丨冂口日氵白|法氵L氵去i一丨十厶去土氵|波氵L氵皮p⺊丨又攴氵皮|泣氵L氵立p一丶丷亠氵立|泥氵---s丿乚匕尸尼氵|注氵L氵主p一丨丶主十土氵王|泳氵L氵永p亅水氵永|洁氵L氵吉p一丨冂口吉士氵|洋氵L氵羊p丶丷氵羊|洗氵L氵先p一丨丿乚儿先十土氵|洞氵L氵同p一丨丶丿乙冂几凡口同氵|洲氵L氵州i丨丿川州氵|活氵L氵舌p一丨丿冂十千口氵舌|流氵---s㐬一丨丶丿亠厶川氵|浇氵---s一丿乚儿兀尧戈氵|测氵L氵则p丨亅人冂刂则氵贝|浏氵L氵刘p一丨丶丿乂亅亠刂刘文氵|浑氵---s一七丨乚冖军十氵车|浩氵L氵告p一丨冂口告氵牛|浪氵L氵良p丶氵艮良|浮氵---s一乛亅了子孚氵爫|海氵L氵每p母每氵|涂氵L氵余p人余氵|消氵---s⺌⺼氵肖|涣氵---s⺈一丨人冂大央奂氵|润氵---s一丨丶十土氵王门闰|淇氵L氵其p一丨二八其十卄氵甘|淋氵L氵林p一丨八十木林氵|深氵---i⺳一丨八冖十木氵罙|添氵---s⺗一人大天忝氵|清氵L氵青p一丨二冂月氵青龶|渐氵---s一七下丨丶乚十卜厂斤斩氵车|渔氵L氵鱼i⺈一丨冂十土氵田鱼|温氵---s一丨冂口日昷氵皿|港氵---s一乚八共巳巷廾氵|渴氵---s一丨冂口日曷氵|游氵---i一丶乛亅了亠子方斿氵|湖氵---s⺼一丨冂十口古氵胡|湿氵L氵显p一业丨冂口日显氵|滋氵---s一八兹幺氵|滑氵L氵骨p⺼丨冂冎氵骨|滚氵---s一丶亠八公厶氵衣衮|满氵---s一两丨人从冂氵艹|滴氵---s一丨丶丷亠冂十口古啇氵|漂氵L氵票p一亅二八小氵示票覀|演氵---s一丨丶八冂冖十土宀寅氵田由|漠氵---s一人冂口大日旲氵艹莫|潜氵L氵替p一丨人冂口大夫日替氵|潭氵---s一丨冂十口日早氵覀覃|瀑氵---i一丨亅八共冂口廾日暴水氵|灭火T一火i一丶丷人火|灯火---s一丁丶丷人火|灰火---i丶丷人火|炉火L火户i丶丷丿人尸户火|炎火T火火i丶丷人火|炮火L火包p丶丷丿乚人勹包巳火|炸火---i一下丨丶丷丿乍人卜火|点灬T占灬q⺊一丨冂占口灬|烈灬T列灬q一丨丶丿亅刂列勹夕歹灬|烛火L火虫p一丨中丶丷人冂口火虫|烟火L火因p一丨丶丷人冂囗因大火|烤火L火考p一丂丨丶丷丿人十土火耂考|烦火L火页p丨丶丷人冂火贝页|烧火---s一丶丷丿乚人儿兀尧戈火|烫火---s一丶丷丿人勹勿口日旦昜氵汤火|热灬---s一丶丸丿乙九亅二扌执灬|焚火T林火i一丨丶丷人八十木林火|然灬---s⺼一丶人大灬犬肰|照灬---s一丨丿冂刀口召日昭灬|熊灬T能灬i⺼丿乚匕厶灬能|熟灬---s一丨丶丸丿乙乛九亅了亠享冂口子孰灬|燮火----一丨丶丷二亠人冂又口火言|狐犭L犭瓜p厶犭瓜|狗犭L犭句p一丨丿冂勹口句犭|独犭L犭虫p一丨中冂口犭虫|狮犭L犭师p一丨亅冂刂巾帀师犭|狸犭L犭里p一丨冂十土犭田里|狼犭L犭良p丶犭艮良|猜犭L犭青p一丨二冂月犭青龶|猪犭L犭者p一丨丿冂十口土日犭耂者|猫犭L犭苗p一丨冂十土犭田艹苗|猴犭---s⺈一丿亻侯厂厃大天犭矢矦|玛王L王马p一丨十土王马|玩王L王元p一丨丿乚二儿元十土王|现王L王见i一丨丿乚儿冂十土王见|玻王L王皮p⺊一丨十又土攴王皮|珊王---s一丨冂册十土王|班王---i一丨亅刂十土王|球王L王求p一丨亅十土氺求王|理王L王里p一丨冂十土王田里|琴王---i一丨人今十土王玨|瑶王---s䍃一丨凵十土山爫王缶|由田---i一丨冂十土田|男田T田力i一丨丿冂力十土田|甸田----一丨丿冂勹十土田|画田---i一丨冂凵十土田|界田---s一丨人介冂十土田|留田----一丨冂十卩卯土田|略田L田各p一丨丿冂十又口各土夂田|疵疒---s⺊一上丨丶丿乚冫匕厂广止此疒|瘦疒---s丨丶冫厂又叟广疒臼|盆皿T分皿q一丿八刀分皿|盒皿T合皿q一丨人亼冂口合皿|盖皿T羊皿i一丶丷皿羊|盗皿T次皿-⺈一丶人冫欠次皿|盘皿T舟皿s一皿舟|直目---i一丨二冂十口目|相目L木目i一丨二八冂十口木目|省目T少目q一丨丿亅二八冂口小少目|眉目---i一丨丿二冂口尸目|看目T手目i一丨二冂口手目|真目T直几i一丨丿乙二冂几十口目直|眠目L目民p一丨乚二冂口巳戈民目|眨目---i一丨丶丿之乏二冂口目|眼目---s一丨二冂口目艮|着目----一丨丶丷二冂口目羊|睛目L目青p一丨二冂口月目青龶|睡目L目垂p一丨二冂十卄口垂士目|码石L石马p一丨冂厂口石马|破石L石皮p⺊一丨冂厂又口攴皮石|砸石---s一丨冂匚匝厂口巾石|础石L石出p一丨冂凵出厂口屮石|硬石L石更p一丨丿乂冂厂口曰更石|确石L石角p⺈一丨冂厂口用石角|碎石---s一丨丶亠人从冂十卒厂口石|碗石---s㔾一丨丶丿冂冖勹厂口夕夗宀宛石|碧石---i一丨冂十厂口土日王珀白石|磁石---s一丨八兹冂厂口幺石|磕石---s一丨冂十厂厶去口土皿盍石|磨石---s一丨丶八冂十厂口广木林石麻|礼礻---s丨丶乚卜礻|社礻L礻土i一丨丶十卜土礻|祝礻L礻兄i一丨丶丿乚儿兄冂卜口礻|神礻---s一丨丶冂卜口日申礻|祥礻L礻羊p丨丶丷卜礻羊|福礻---s一丨丶冂十卜口土田畐礻|秀禾T禾乃s一丨丿乃八十木禾|秋禾L禾火i一丨丶丷丿人八十木火禾|种禾L禾中p一丨中丿八冂十口木禾|科禾L禾斗i一丨丿八十斗木禾|秒禾L禾少p一丨丿亅八十小少木禾|积禾L禾只p一丨丿八冂十口只木禾|称禾L禾尔-⺈一丨丿亅八十小尔木禾|程禾---s一丨丿八冂十口呈土木王禾|稻禾---s一丨丿八十木爫禾臼舀|穷穴T穴力-丶丿八冖力宀穴|空穴T穴工p一丄丨丶八冖宀工穴|穿穴T穴牙-丶八冖宀牙穴|突穴---i一丶人八冖大宀犬穴|窗穴---s一丨丶丿八冂冖又囗囱夂宀穴|竿⺮T⺮干p⺮一丨十干|笑⺮---i⺮一丿人大夭|笔⺮T⺮毛i⺮一七丿乇乚毛|笠⺮T⺮立p⺮一丶丷亠立|符⺮T⺮付p⺮亻付寸|第⺮T⺮弟i⺮丶丷弓弟|笼⺮T⺮龙p⺮丶丿乚尢尤龙|等⺮T⺮寺i⺮一丨十土寸寺|筑⺮---i⺮一丄丨丶丿乙几凡工巩|答⺮T⺮合-⺮一丨人亼冂口合|策⺮---s⺮一丨八冂十木朿|筝⺮---s⺈⺮一亅争二彐|简⺮T⺮间p⺮一丨丶冂口日门间|算⺮T⺮具i⺮一丨二八具冂口目|管⺮T⺮官p⺮㠯丶乚冖宀官己|箭⺮T⺮前p⺮一丨丶丷亅二冂刂刖前月|箱⺮T⺮相p⺮一丨二八冂十口木目相|篇⺮---i⺮丶丿尸户扁|粉米L米分p一丨丶丷丿八刀分十木米|粒米L米立p一丨丶丷亠八十木立米|粗米---s一且丨丶丷二八冂十月木米|粘米L米占p⺊一丨丶丷八冂十占口木米|粽米L米宗p一丨丶丷亅二八冖十宀宗小木示米|糕米L米羔p一丨丶丷八十木灬米羊羔|糖米L米唐p一丨丶丷二八冂十厂口唐广彐木米肀|红纟L纟工p一丄丨工纟|约纟L纟勺s一丶丿勹勺纟|级纟L纟及p一又及纟|纸纟---s一氏纟|线纟---s一戈戋纟|练纟---s一丨八冂十口木束柬纟|组纟---s一且丨二冂月纟|绅纟---s一丨冂口日申纟|细纟L纟田p一丨冂十土田纟|终纟L纟冬p⺀一丿冬又夂纟|经纟---s一丄丨工纟|结纟L纟吉p一丨冂口吉士纟|给纟L纟合p一丨人亼冂口合纟|绝纟L纟色p⺈一乚巳巴纟色|统纟L纟充p一丶丿乚亠儿允充厶纟|绦纟L纟条p一丨丿八十又夂木条纟|继纟---s一丨丶丷八十木米纟|绩纟L纟责i一丨人冂纟贝责龶|续纟L纟卖p⺀一丨乛买人十卖大头纟|绳纟---s一丨乚冂口曰电纟黾|维纟---s一亻纟隹|绸纟L纟周p一丨冂十口周土纟|综纟L纟宗p一丶亅二八冖宀宗小示纟|绿纟L纟录p一亅二彐录氺纟|缀纟---i一又叕纟|缎纟L纟段p一丿乙几又殳段纟|编纟---s一丶丿尸户扁纟|缝纟---s一三丨丰丿二又夂夆纟辶逢|肩⺼---i⺼丶丿尸户|肮⺼---s⺼一丶丿乙亠亢几|胆⺼---s⺼一丨冂口日旦|背⺼T北⺼q⺼丿乚匕北|胖⺼L⺼半p⺼丶丷半牛|能⺼----⺼丿乚匕厶|脖⺼---s⺼一丨乛亅了冖十子孛|脚⺼L⺼却p⺼一丨十卩却厶去土|脸⺼---s⺍⺼一人亼佥|腰⺼L⺼要p⺼女覀要|腿⺼L⺼退i⺼艮辶退|膀⺼L⺼旁i⺼一丶丷亠方旁立|航舟---s一丶丿乙亠亢几舟|船舟---s一丨丿乙冂几口舟|节艹---i艹|花艹T艹化i丿乚亻匕化艹|芽艹T艹牙p牙艹|苏艹T艹办s丿八力办艹|苗艹T艹田i一丨冂十土田艹|若艹T艹右-一丨冂口右艹|苦艹T艹古p一丨冂十口古艹|英艹---s一丨人冂大央艹|苹艹T艹平p一丨丶丷十干平艹|茶艹---s一丨人八十木艹|草艹T艹早p一丨冂十口日早艹|荐艹T艹存i一乛亅了二子存扌才艹|荡艹---i一丿勹勿口日旦昜氵汤艹|荷艹T艹何p一丁丨亻何冂口可艹|莉艹---s一丨丿亅八刂利十木禾艹|莲艹T艹连p一七丨乚十艹车辶连|获艹----一丶人大犬犭犾艹|莺艹---i冖艹鸟|菇艹T艹姑p一丨冂十口古女姑艹|菜艹T艹采p一丨八十木爫艹采|萨艹----一丨丶丷亠产厂艹阝|落艹---s一丨丿冂又口各夂氵洛艹|蓑艹---s一丨丶亠冂口艹衣衰|蓝艹---s一皿监艹|薄艹---s一丨冂十寸尃氵溥用甫艹|藏艹---s一丨丩匚厂戈戕爿臣臧艹|蘑艹T艹磨p一丨丶八冂十厂口广木林石磨艹麻|虹虫L虫工p一丄丨中冂口工虫|虽虫T口虫-一丨中冂口虫|蚁虫L虫义p一丨中丶丿乂义冂口虫|蚂虫L虫马p一丨中冂口虫马|蛇虫L虫它p一丨中丶丿乚冂冖匕口宀它虫|蛋虫---s一丨中冂口疋虫|蛙虫---s一丨中冂十口土圭虫|蜂虫---s一三丨中丰丿二冂又口夂夆虫|蜓虫---s一丨中丿冂口士壬廴廷虫|蜜虫---s一丨中丶丿冂冖口宀宓心必虫|蜡虫---s一丨中冂口廾廿日昔虫|蜻虫L虫青p一丨中二冂口月虫青龶|蝉虫L虫单p一丨中丶丷冂单口虫|蝶虫---s一世丨中八冂十口廾廿木枼虫|螺虫L虫累p一丨中亅八冂十口土小幺田糸累虫|补衤---s丨丶卜衤|被衤L衤皮p⺊丨又攴皮衤|计讠L讠十p一丨十讠|认讠L讠人p人讠|讨讠L讠寸i寸讠|让讠L讠上p⺊一上丨讠|训讠L讠川p丨丿川讠|议讠L讠义p丶丿乂义讠|记讠L讠己i乚己讠|讲讠L讠井p一二井讠|讷讠L讠内p丨人冂内讠|许讠L讠午p一丨丿十午干讠|论讠---i丿乚人仑匕讠|设讠---s丿乙几又殳讠|诀讠---i一人大夬讠|证讠L讠正i⺊一上丨止正讠|评讠L讠平p一丨丶丷十干平讠|识讠L讠只p一丨八冂口只讠|诉讠---i一下丨丶卜厂斤斥讠|词讠L讠司p一丨冂口司讠|试讠L讠式p一丄丨工弋式讠|诗讠L讠寺p一丨十土寸寺讠|诚讠L讠成p一丁戈成讠|话讠L讠舌i一丨丿冂十千口舌讠|该讠---s一丶亠亥讠|语讠---s一丨二五冂口吾讠|说讠L讠兑p一丨丶丷丿乚儿兄兑冂口讠|诶讠---i一丿人厶大天矢矣讠|请讠L讠青p一丨二冂月讠青龶|读讠L讠卖i⺀一丨乛买人十卖大头讠|课讠L讠果p一丨八冂十土木果田讠|谁讠---s亻讠隹|调讠L讠周p一丨冂十口周土讠|谜讠L讠迷i一丨丶丷八十木米讠辶迷|谢讠---s寸射讠身|谦讠L讠兼p一丨丶丷丿二八兼十彐木禾讠|谱讠L讠普p一业並丨丶丷亚冂口日普讠|责贝---i丨人冂贝龶|败贝----丨丿乂人冂攵贝|贴贝L贝占p⺊一丨人冂占口贝|费贝---s丨人冂弓弗贝|贺贝T加贝i一丨丿人冂力加口贝|资贝T次贝q⺈丨丶人冂冫欠次贝|赛贝---s丨丶人冂冖宀贝|赢贝---s⺼一丨丶亠亡人冂口吂贝|赶走---s⺊一上丨十土干止走|起走---s⺊一上丨乚十土己止走|趁走---s⺊㐱一上丨丿人十土彡止走|超走---s⺊一上丨丿冂刀十口召土止走|越走---s⺊一上丨十土戈戉止走|跑足L足包p一丨丿乚冂勹包口巳足|跟足---s一丨冂口艮足|路足L足各p一丨丿冂又口各夂足|跳足---s一丨丿乚儿兆冂口足|踢足L足易p一丨丿冂勹勿口日易足|踪足L足宗p一丨丶亅二八冂冖口宀宗小示足|踮足L足店p⺊一丨丶冂占厂口广店足|蹲足---s一丨丶丷儿兀冂口寸尊日足酉酋|转车L车专p一七专丨乚十车|轮车---s一七丨丿乚人仑匕十车|轴车L车由p一七丨乚冂十土田由车|轻车---s一七丄丨乚十又工车|较车L车交p一七丨丶丿乂乚亠交八六十车|辅车L车甫p一七丨乚冂十用甫车|辆车L车两i一七两丨乚人从冂十车|输车---s一七丨乚亅二人亼俞冂刂刖十月车|边辶---s丿力辶|达辶---s一人大辶|迂辶---s一亅二于辶|过辶---s寸辶|迎辶---s丨丿乚匕卩卬辶|运辶---s一二云厶辶|近辶---s一下丨丶卜厂斤辶|返辶---i厂又反辶|还辶---i一不辶|这辶----一丶丿乂亠文辶|进辶---s一二井辶|远辶---s一丿乚二儿元辶|连辶---i一七丨乚十车辶|迟辶---s丿乚尸尺辶|迷辶---s一丨丶丷八十木米辶|退辶---s艮辶|送辶---i一丶丷人关大天辶|适辶---s一丨丿冂十千口舌辶|逆辶---i丨凵屮屰辶|选辶---s一丨丿乚儿先十土辶|逐辶---s一丿勹勿豕辶|通辶---s丨冂用甬辶|速辶---s一丨八冂十口木束辶|造辶---s一丨冂口告牛辶|遍辶---s丶丿尸户扁辶|道辶---s一丶丷二冂口目自辶首|遥辶---s䍃丨凵山爫缶辶|针钅L钅十i一丨十钅|钓钅L钅勺i丶丿勹勺钅|钟钅L钅中p一丨中冂口钅|钢钅---s丨丿乂冂冈钅|钱钅---s一戈戋钅|钻钅L钅占p⺊一丨冂占口钅|铁钅L钅失p一丿人大夫失钅|铃钅---s人令钅|铅钅---s一丨丿乙冂几口钅|铛钅L钅当p⺌一二彐当钅|铜钅L钅同p一丨丶丿乙冂几凡口同钅|银钅---s艮钅|销钅---s⺌⺼肖钅|锁钅---s⺌丨人冂贝钅|锄钅L钅助i一且丨丿二冂力助月钅|错钅---i一丨冂口廾廿日昔钅|锡钅L钅易p一丨丿冂勹勿口日易钅|锤钅L钅垂p一丨十卄垂士钅|锥钅---s亻钅隹|锦钅---i一丨冂口巾帛日白钅|键钅L钅建p丨二廴建彐聿肀钅|镜钅---s一丶丷丿乚亠儿冂口日立竟钅音|闪门---i丨丶人门|闭门---i一丨丶亅二扌才门|问门----一丨丶冂口门|闯门---i一丨丶门马|闲门---i一丨丶八十木门|间门---i一丨丶冂口日门|闹门---i一丨丶亠冂巾市门|闻门----一丨丶二耳门|阅门----一丨丶丷丿乚儿兄兑冂口门|雪雨---s一丨二冂巾帀彐雨|零雨---s一丨人令冂巾帀雨|雷雨T雨田i一丨冂十土巾帀田雨|雾雨T雨务p一丨丿冂力务又夂巾帀雨|需雨T雨而i一丨冂巾帀而雨|霜雨T雨相p一丨二八冂十口巾帀木目相雨|露雨T雨路p一丨丿冂又口各夂巾帀足路雨|顶页---s一丁丨人冂贝页|项页L工页q一丄丨人冂工贝页|顺页L川页q丨丿人冂川贝页|顾页---s㔾丨人冂厂厄贝页|颂页L公页q丨人八公冂厶贝页|预页---s一丁丨予人冂贝页|领页---s丨人令冂贝页|频页L步页-⺊一上丨人冂止步贝页|颗页L果页-一丨人八冂十土木果田贝页|题页---s一丨人冂口日是疋贝页|颜页---s一丨丶丷丿亠产人冂厂彡彦贝页|额页L客页q一丨丶丿人冂冖又口各夂宀客贝页|饭饣L饣反p乚厂又反饣|饺饣L饣交p一丶丿乂乚亠交八六饣|饼饣L饣并p一丶丷乚并廾开饣|饿饣L饣我i一乚亅二戈我扌饣|馅饣---i⺈乚臼臽饣|馆饣L饣官i㠯丶乚冖宀官己饣|驶马L马史p一丨丿乂冂口史马|骆马L马各p一丨丿冂又口各夂马|验马---s⺍一人亼佥马|骑马L马奇p一丁丨人冂口可大奇马|鲸鱼L鱼京p⺈一丨丶亅亠京八冂十口土小田鱼|鸡鸟L又鸟i又鸟|鸢鸟---s弋鸟|鸣口L口鸟i一丨冂口鸟|鸦鸟L牙鸟q牙鸟|鸭鸟---s丨冂甲鸟|鹂鸟L丽鸟q一丨丶丽冂鸟|鹅鸟L我鸟q一亅二戈我扌鸟|鹭鸟T路鸟q一丨丿冂又口各夂足路鸟|鹰鸟---s丶亻倠厂广隹鸟|鹳鸟---s亻艹隹雚鸟".split("|").map(s=>{const a=[...s];return {c:a[0],r:a[1],t:a[2],a:a[3],b:a[4],k:a[5],cs:a.slice(6).join("")};});
+const BSOF={}; BS.forEach(x=>{(BSOF[x.r]=BSOF[x.r]||[]).push(x);});
+const RADLV={1:[["氵","扌","口","亻","木","日","女","艹"]],2:[["讠","纟","辶","宀","土","⺮"],["心","忄","虫","火","灬","目"]],3:[["钅","刂","石","页","⺼","王","冫","门"],["鸟","禾","犭","足","雨","贝","米","饣","力","巾"]]};
+const HUI={明:"太阳和月亮一起照，就很明亮。",林:"两棵树在一起，就是树林。",森:"三棵树，是大森林。",休:"一个人靠着大树，在休息。",好:"女和子在一起，就是好。",
+ 男:"在田里出力气干活的人。",尖:"上面小，下面大，就是尖。",从:"一个人跟着另一个人走。",众:"三个人，就是很多人。",晶:"三个太阳，亮晶晶。",炎:"两个火，很热很热。",
+ 尘:"小小的土，就是灰尘。",笔:"竹子做杆，加上毛，就是毛笔。",歪:"不正，就是歪。",灭:"火上盖一块板，火就灭了。",岩:"山上的大石头。",泪:"眼睛里流出来的水。",
+ 鸣:"鸟张开口在叫。",信:"人说的话要算数，就是信。",看:"把手搭在眼睛上，往远处看。",坐:"两个人坐在土上。",品:"三个口，一起来品尝。",双:"两只手，就是一双。",
+ 孙:"子女的子女，是小小的孙子。",体:"人的根本，就是身体。",仙:"住在山里的人，是神仙。",们:"亻表示人，门表示读音。",闪:"人在门里一闪就不见了。",
+ 拿:"合起手来，把东西拿住。",掰:"两只手，把东西分开。",甜:"舌头尝到了甘甜。",鲜:"鱼和羊，都很鲜美。",朋:"两个月并排，像好朋友。",出:"两座山叠起来，表示走出来。",
+ 吠:"狗张开口叫。",田:"一块块的田地。",解:"用刀把牛角分开。",香:"禾苗晒在太阳下，很香。",秋:"禾苗遇上火红的季节。",苗:"田里长出的小草，就是苗。",
+ 宝:"家里的玉，就是宝贝。",安:"女子在屋里，很安全。",家:"屋子里养着猪，就是家。",聪:"耳朵会听，就很聪明。",灾:"屋子着了火，就是灾。",采:"手在树上摘果子。"};
+const BSKNOWN=()=>{const g=Math.max(S.grade||1,startOf("zh"))+1; return new Set(ALLHAN.filter(h=>h.gr<=g).map(h=>h.c));};
+const bsHas=(x,g)=>x.c===g||x.r===g||x.cs.includes(g)||(g==="⺼"&&x.cs.includes("月"))||(g==="月"&&x.cs.includes("⺼"));
+function bsPick(list){const k=BSKNOWN(),kn=list.filter(x=>k.has(x.c));return pick(kn.length&&Math.random()<.75?kn:list);}
+function bsOthers(n,ok,pref){const k=BSKNOWN(),pool=shuffle(BS.filter(ok)),a=pool.filter(x=>k.has(x.c)),b=pool.filter(x=>!k.has(x.c));const out=[],seen=new Set();
+  for(const x of [...(pref?a:[]),...a,...b]){if(!seen.has(x.c)){seen.add(x.c);out.push(x);}if(out.length>=n)break;}return out;}
+const radsUpTo=g=>{const out=[];for(let i=1;i<=Math.min(3,g);i++)RADLV[i].forEach(s=>out.push(...s));return out;};
+const radOK=r=>(BSOF[r]||[]).length>=3;
+const sayBS=c=>{const h=ALLHAN.find(x=>x.c===c);h?sayHan(h):say(c,"zh");};
+function bsFamily(rset){
+  const r=pick(rset.filter(radOK)), R=RADS[r], t=bsPick(BSOF[r]), o=bsOthers(3,x=>!bsHas(x,r)&&!bsHas(x,RSHOW(r)));
+  return {zh:`哪个字有「${RSHOW(r)}」？`,en:`Which character has “${RSHOW(r)}”?`,key:"r:"+r,lang:"zh",cls:"han",
+    vis:`<div class="bsrad">${RSHOW(r)}</div><p class="bsname">${R[2]} ${R[0]} · ${R[3]}</p>`,
+    opts:shuffle([t,...o]).map(x=>x.c),ans:t.c,speak:()=>say(`哪个字有${R[0]}？${R[0]}，${R[3]}。`,"zh"),
+    after:()=>say(`${t.c}。${R[0]}，${R[3]}。`,"zh")};
+}
+function bsGuess(rset){
+  const rs=rset.filter(r=>(BSOF[r]||[]).some(x=>x.k!=="-")); if(!rs.length) return bsFamily(rset);
+  const r=pick(rs), R=RADS[r], t=bsPick(BSOF[r].filter(x=>x.k!=="-"));
+  const lab=x=>`${RADS[x][2]} ${RADS[x][1]}`; const used=new Set([RADS[r][1]]), o=[];
+  for(const x of shuffle(Object.keys(RADS))){ if(!used.has(RADS[x][1])&&!bsHas(t,x)){used.add(RADS[x][1]);o.push(x);} if(o.length>=3)break; }
+  return {zh:`「${t.c}」的部首是「${RSHOW(r)}」，它可能和什么有关？`,en:`The radical of “${t.c}” is “${RSHOW(r)}”. What is it about?`,key:"r:"+r,lang:"zh",cls:"emo",
+    vis:`<div class="bigword">${t.c}</div>`,opts:shuffle([r,...o]).map(lab),ans:lab(r),
+    speak:()=>say(`${t.c}，部首是${R[0]}，它可能和什么有关？`,"zh"),
+    explain:`${t.c}：${R[0]}，${R[3]}。${HUI[t.c]||""}`};
+}
+const bsSplitPool=rset=>BS.filter(x=>x.t!=="-"&&(!rset||rset.includes(x.r)));
+function bsSplit(rset){
+  let pool=bsSplitPool(rset); if(pool.length<3) pool=bsSplitPool();
+  const t=bsPick(pool), A=RSHOW(t.a), B=RSHOW(t.b), fmt=(a,b)=>`${RSHOW(a)} + ${RSHOW(b)}`, ans=fmt(t.a,t.b);
+  const set=new Set([ans]); const same=shuffle(bsSplitPool().filter(x=>x.c!==t.c));
+  for(const x of same){ if(set.size>=4)break; const f=Math.random()<.5?fmt(t.a,x.b):fmt(x.a,t.b); if(f!==fmt(t.a,t.b)&&!(x.a===t.a&&x.b===t.b)) set.add(f); }
+  let ex=HUI[t.c]||""; if(!ex&&t.k==="p") ex=`${A} 表示意思，${B} 表示读音。`; if(!ex&&t.k==="q") ex=`${B} 表示意思，${A} 表示读音。`;
+  return {zh:`「${t.c}」可以拆成哪两部分？`,en:`Split “${t.c}” into two parts.`,key:"c:"+t.c,lang:"zh",cls:"emo",
+    vis:`<div class="bigword">${t.c}</div><p class="bsname">${t.t==="L"?"⬅️ 左右结构 ➡️":"⬆️ 上下结构 ⬇️"}</p>`,opts:shuffle([...set]),ans,
+    speak:()=>say(`${t.c}，可以拆成哪两部分？`,"zh"),explain:`${t.c} = ${ans}${ex?"。"+ex:""}`};
+}
+function bsJoin(){
+  const k=BSKNOWN(), pool=BS.filter(x=>x.t!=="-"&&k.has(x.a)&&k.has(x.b)); const all=BS.filter(x=>x.t!=="-"&&!RADS[x.a]&&!RADS[x.b]);
+  const t=bsPick(pool.length>=5?pool:all), A=t.a, B=t.b;
+  const near0=shuffle(BS.filter(x=>x.c!==t.c&&(x.cs.includes(A)||x.cs.includes(B)))), near=[...near0.filter(x=>k.has(x.c)),...shuffle(BS.filter(x=>k.has(x.c))),...near0], o=[];
+  for(const x of [...near,...shuffle(BS)]){ if(x.c!==t.c&&!o.includes(x.c)&&!(x.cs.includes(A)&&x.cs.includes(B))) o.push(x.c); if(o.length>=3)break; }
+  return {zh:`${A} + ${B} = ？`,en:`${A} + ${B} = ?`,key:"c:"+t.c,lang:"zh",cls:"han",
+    vis:`<p class="bsname">${t.t==="L"?"左边 "+A+"，右边 "+B:"上面 "+A+"，下面 "+B}</p>`,opts:shuffle([t.c,...o]),ans:t.c,
+    speak:()=>say(`${A}加${B}，是什么字？`,"zh"),explain:`${A} + ${B} = ${t.c}${HUI[t.c]?"。"+HUI[t.c]:""}`};
+}
+const genBushou=()=>{const rs=radsUpTo(Math.max(S.grade||1,2)+1); return Math.random()<.55?bsFamily(rs):bsGuess(rs);};
+const genChai=()=>Math.random()<.5?bsSplit(null):bsJoin();
+function radQ(lv,target){ const rs=target?[target]:lv.items; const k=Math.random(); return k<.45?bsFamily(rs):k<.75?bsGuess(rs):bsSplit(rs); }
+function radCards(lv){ return `<div class="lgrid">${lv.items.map((r,i)=>{const R=RADS[r],ex=(BSOF[r]||[]),k=BSKNOWN(),eg=[...ex.filter(x=>k.has(x.c)&&x.k!=="-"),...ex.filter(x=>x.k!=="-"),...ex].map(x=>x.c);
+  return `<button class="lcard" data-i="${i}"><span class="c" style="color:var(--red)">${RSHOW(r)}</span><span class="e">${R[2]} ${R[0]}</span><small>${R[3]}<br>${[...new Set(eg)].slice(0,4).join(" ")}</small></button>`;}).join("")}</div>`; }
+function radSay(r){ const R=RADS[r], k=BSKNOWN(), ex=(BSOF[r]||[]); const eg=[...new Set([...ex.filter(x=>k.has(x.c)&&x.k!=="-"),...ex.filter(x=>x.k!=="-"),...ex].map(x=>x.c))].slice(0,3); say(`${R[0]}，${R[3]}。比如：${eg.join("，")}。`,"zh"); }
+/* ================= end 部首 ================= */
+
 let LEVELS=null;
 function buildLevels(){
   const L={zh:[],en:[],math:[]};
@@ -2901,6 +2974,8 @@ function buildLevels(){
         {key:"zh-py-y1",title:"韵母（一）",sub:"a o e …",icon:"ai",items:YUN.slice(0,12),kind:"韵母"},{key:"zh-py-y2",title:"韵母（二）",sub:"an en …",icon:"ang",items:YUN.slice(12),kind:"韵母"}].map(x=>({...x,type:"py",gr:1}));
       main=[]; chars.forEach((c,i)=>{if(py[i])main.push(py[i]);main.push(c);});
     }
+    if(RADLV[g]){ const rl=RADLV[g].map((rs,k)=>({type:"rad",gr:g,bonus:true,key:`zh-rad-${g}-${k}`,title:"部首一家人"+(RADLV[g].length>1?["（一）","（二）"][k]:""),sub:"Radicals",icon:RSHOW(rs[0]),items:rs}));
+      main=main.slice(); rl.forEach((x,k)=>main.splice(Math.round(main.length*(k+1)/(rl.length+1)),0,x)); }
     const st=DATA.stories.filter(x=>x.gr===g), po=DATA.poems.filter(x=>x.gr===g), rh=DATA.rhymes.filter(x=>x.gr===g);
     const ex=[]; for(let i=0;i<Math.max(st.length,po.length);i++){ if(po[i])ex.push({type:"poem",gr:g,key:"zh-poem-"+po[i].id,title:po[i].title,sub:"古诗",icon:"🎵",poem:po[i],lang:"zh"}); if(st[i])ex.push({type:"story",gr:g,key:"zh-story-"+st[i].id,title:st[i].title[0],sub:"阅读",icon:"📖",story:st[i],lang:"zh"}); }
     L.zh.push(...interleave(main,ex,2),{type:"boss",gr:g,key:"zh-boss-"+g,title:GRADES[g][0]+"大复习",sub:"Boss 关",icon:"🐉"});
@@ -2922,7 +2997,7 @@ const passed=lv=>(S.lv[lv.key]||0)>0;
 /* Each subject has its own starting grade (S.start). Grades below it stay open for review;
    the first level of the starting grade is open; after that the usual chain applies. */
 const startOf=subj=>Math.min(6,Math.max(1,(S.start&&S.start[subj])||1));
-function isOpen(lv){ if(S.unlockAll||lv.i===0||lv.custom||passed(lv)) return true; const st=startOf(lv.subj), prev=LEVELS[lv.subj][lv.i-1];
+function isOpen(lv){ if(S.unlockAll||lv.i===0||lv.custom||passed(lv)) return true; let pi=lv.i-1; while(pi>0&&LEVELS[lv.subj][pi].bonus) pi--; const st=startOf(lv.subj), prev=LEVELS[lv.subj][pi];
   if(lv.gr<st||(lv.gr===st&&prev.gr<st)) return true; return passed(prev); }
 function gradeOpen(g){ return g===1||S.unlockAll||g<=Math.max(startOf("zh"),startOf("en"),startOf("math"))||BOSSKEY(g-1).every(k=>(S.lv[k]||0)>0); }
 function currentLevel(subj){ const L=LEVELS[subj], st=startOf(subj); return L.find(lv=>lv.gr>=st&&!passed(lv)&&isOpen(lv))||L.find(lv=>!passed(lv)&&isOpen(lv))||L[L.length-1]; }
@@ -2932,6 +3007,7 @@ function withGrade(g,range,fn){const o=[S.grade,S.mRange];S.grade=g;S.mRange=ran
 function fill4(pool,key,t,extra){ let o=distinctBy(pool,key,t,3); if(o.length<3) o=o.concat(distinctBy(extra.filter(x=>!o.some(y=>y[key]===x[key])),key,t,3-o.length)); return shuffle([t,...o]); }
 function levelQ(lv,target){
   if(lv.type==="phon") return phonQ(lv,target);
+  if(lv.type==="rad") return radQ(lv,target);
   if(lv.type==="han"){
     const t=target||pick(lv.items); const kind=pick(lv.custom?["listen","py","listen"]:lv.gr===1?["listen","pic","py","listen"]:["listen","pic","py","en"]);
     const pool=lv.items.filter(x=>x.e!==t.e||x===t); const opts=fill4(pool,"c",t,ALLHAN).map(x=>x.c);
@@ -2980,7 +3056,7 @@ function poemNextQs(lv,n){
     const others=shuffle([...new Set(lines)].filter(t=>t!==ans&&t!==lines[i])).concat(shuffle(pool).filter(t=>t!==ans&&t!==lines[i]));
     return {zh:`“${lines[i]}”的下一句是？`,en:`What comes after “${lines[i]}”?`,opts:shuffle([ans,...[...new Set(others)].slice(0,2)]),ans,cls:zh?"han line":"eng line",lang:lv.lang,speak:()=>say(lines[i],lv.lang),after:()=>say(ans,lv.lang)};});
 }
-const itemKeyOf=(lv,it)=>lv.type==="phon"?"ph:"+it[0]:lv.type==="han"?"h:"+it.c:lv.type==="py"?"p:"+it[0]:lv.type==="abc"?"a:"+it[0]:lv.type==="words"?"w:"+it.w:null;
+const itemKeyOf=(lv,it)=>lv.type==="phon"?"ph:"+it[0]:lv.type==="han"?"h:"+it.c:lv.type==="py"?"p:"+it[0]:lv.type==="abc"?"a:"+it[0]:lv.type==="words"?"w:"+it.w:lv.type==="rad"?"r:"+it:null;
 function reviewQ(lv,pool){
   // prefer items she got wrong before; otherwise any earlier passed level
   const weak=[]; pool.forEach(p=>(p.items||[]).forEach(it=>{const k=itemKeyOf(p,it);if(k&&S.weak[k])weak.push([p,it,S.weak[k]]);}));
@@ -3653,6 +3729,9 @@ function learnStep(lv){
     body=`<div class="phnote"><b>${esc(u.title)}</b> · ${esc(u.sub)}<p>${esc(u.note[0])}</p><p class="men">${esc(u.note[1])}</p><button class="btn" id="phEx">🔊 ${esc(u.ex)}</button></div>
       <div class="learntr" id="qtr"></div><div class="btnrow" style="justify-content:center;margin:-6px 0 10px">${raBtn(u.items[0][0],"en").replace('class="btn mic"','class="btn mic" id="phRa"')}</div>
       <div class="lgrid">${lv.items.map((t,i)=>`<button class="lcard" data-i="${i}"><span class="e" style="font-size:40px">${t[1]}</span><span class="c phw">${phHighlight(u,t[0])}</span></button>`).join("")}</div>`;
+  } else if(lv.type==="rad"){
+    tip="部首是字的“家”。同一个家的字，意思常常有关系。点一点，听一听！";
+    body=radCards(lv);
   } else if(lv.type==="py"){
     tip=`认识${lv.kind}：点一点，先听${lv.kind}本身怎么读，再听例字。`;
     body=`<div class="lgrid">${lv.items.map((t,i)=>`<button class="lcard" data-i="${i}"><span class="c" style="font-family:var(--f-en);color:var(--red)">${t[0]}</span><span class="e">读 <b>${pyRead(t[0])[1]}</b></span><small>例字：${t[1]} ${t[2]}</small></button>`).join("")}</div>`;
@@ -3683,6 +3762,7 @@ function learnStep(lv){
     grid.querySelectorAll(".lcard").forEach(x=>x.classList.remove("seen-now")); b.classList.add("seen","seen-now");
     if(lv.type==="han"){ sayHan(t); ensureChars([t.c]).then(()=>{mountWriter(t.c,$("#qhw"),$("#qhwTip")); if(STROKES[t.c])setTimeout(()=>rainbowAnimate(t.c),300);}); }
     else if(lv.type==="py") sayPy(t);
+    else if(lv.type==="rad") radSay(t);
     else if(lv.type==="phon"){ say(t[0],"en"); const tr=tracerPanel($("#qtr"),t[0]); tr.animate(); const r=$("#phRa"); if(r) r.dataset.raT=t[0]; }
     else if(lv.type==="abc"){ say(`${t[0]}. ${t[1]}`,"en"); const tr=tracerPanel($("#qtr"),t[0]+t[0].toLowerCase()); tr.animate(); }
     else { sayChain([{text:t.w,lang:"en",pause:400},{text:t.s,lang:"en"}]); const tr=tracerPanel($("#qtr"),t.w); tr.animate(); }
@@ -4377,7 +4457,7 @@ function renderSettings(){
     <div class="row"><label for="stBrk" style="min-width:auto">护眼提醒</label><select id="stBrk">${[0,15,20,30].map(m=>`<option value="${m}" ${(S.breakMin??20)===m?"selected":""}>${m?"每 "+m+" 分钟":"关闭"}</option>`).join("")}</select>
       <label for="stBrkS" style="min-width:auto">每次休息</label><select id="stBrkS">${[[30,"30 秒"],[60,"1 分钟"],[120,"2 分钟"],[180,"3 分钟"]].map(([v,t])=>`<option value="${v}" ${(S.breakSec||120)===v?"selected":""}>${t}</option>`).join("")}</select></div>
     <div class="row"><label for="stReg">地区 / 钱币</label><select id="stReg"><option value="cn" ${S.region==="cn"?"selected":""}>中国 · 人民币（元角）</option><option value="ca" ${S.region==="ca"?"selected":""}>加拿大 · 加元（$ ¢）</option></select></div>
-    <div class="row"><label for="stSimple">界面</label><select id="stSimple"><option value="1" ${isSimple()?"selected":""}>简洁模式（推荐）：只显示常用的</option><option value="0" ${!isSimple()?"selected":""}>全部内容：显示所有板块和游戏</option></select></div>
+    <div class="row"><label for="stSimple">界面</label><select id="stSimple"><option value="1" ${isSimple()?"selected":""}>简洁模式（推荐）：只显示常用的</option><option value="0" ${!isSimple()?"selected":""}>全部内容：显示所有板块和游戏</option></select></div><p class="note" style="font-size:12px;opacity:.7">开源致谢：笔顺 Hanzi Writer (MIT)；部首·拆字数据 Make Me a Hanzi dictionary (LGPL-3.0)。</p>
     <div class="row"><label for="stEb">English 难度</label><select id="stEb">${[[0,"和年级一样"],[1,"比年级高 1 级（默认）"],[2,"比年级高 2 级"]].map(([v,t])=>`<option value="${v}" ${(S.enBoost??1)===v?"selected":""}>${t}</option>`).join("")}</select><span class="note">现在英文游戏按 ${GRADES[EG()][0]} 的单词出题</span></div>
     <div class="row"><label for="stEn">英文名</label><input id="stEn" value="${esc(S.enNm||"")}" maxlength="16" placeholder="例如 Lily（不填就用拼音）" style="width:200px"><span class="note">英文故事里会用这个名字</span></div>
     <div class="row"><label for="stBd">生日（月-日）</label><input type="text" id="stBd" value="${esc(S.bday||"")}" style="width:90px" placeholder="例如 05-21"><button class="btn" id="stBdP">预览生日彩蛋</button></div>`;
