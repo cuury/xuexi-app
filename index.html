@@ -361,6 +361,17 @@ body.simple .adv{display:none!important}.more-x{display:none!important}
 .pgate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pgate b{font-family:var(--f-display);font-weight:400;font-size:20px}
 .timepill{display:flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;margin-left:auto}
+.fbbtn{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;display:grid;place-items:center;flex:none}
+.fbbtn[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#FF6B6B;color:#fff;font:700 11px/18px var(--f-en);text-align:center;padding:0 4px}
+.fbsheet{position:fixed;inset:0;background:rgba(20,28,45,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.fbcard{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media (min-width:700px){.fbsheet{align-items:center}.fbcard{border-radius:26px}}
+.fbtop{display:flex;justify-content:space-between;align-items:center}.fbtop h3{margin:0;font-size:22px}
+.fbchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.fbchips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:16px}.fbchips button.on{background:#FFF1C9;border-color:#FFB627}
+.fbmic{width:100%;margin-bottom:10px;font-size:20px;padding:14px}.fbmic.rec{background:#FF6B6B;animation:pulse 1s infinite}
+#fbTxt{width:100%;box-sizing:border-box;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:10px;font-family:inherit}
+.fbwho{display:flex;gap:16px;margin:10px 0 14px;font-size:15px}
+.fblist{display:flex;flex-direction:column;gap:6px;margin:10px 0}.fbitem{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#F6F8FC;border-radius:12px;padding:8px 10px}.fbitem small{display:block;color:var(--muted);font-size:12px}
 .timepill.low{border-color:#FF6B6B;color:#D63B3B}
 .pinbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
 .pinbox input{width:120px;font-size:22px;text-align:center;letter-spacing:.3em}
@@ -663,6 +674,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
   <header class="top">
     <h1><span id="siteName">汉宝宝</span> <span class="brand-en">Hanbaobao</span><small>中文 · English · 数学 · Grades 1–6</small></h1>
     <div class="timepill" id="timePill" hidden></div>
+    <button class="fbbtn" id="fbBtn" aria-label="反馈" title="反馈">💬</button>
     <div class="starpill" aria-label="星星总数">⭐ <span id="starTotal">0</span></div>
   </header>
   <div class="gradebar adv" id="gradebar"></div>
@@ -795,6 +807,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
     </div>
     <div class="sec-title"><h2>家人录音</h2><span>Family voices</span></div>
     <div class="panel" id="famRec"></div>
+    <div class="sec-title"><h2>💬 反馈</h2><span>Feedback</span></div>
+    <div class="panel" id="fbBox"></div>
     <div class="sec-title"><h2>📊 使用情况</h2><span>Usage</span></div>
     <div class="panel" id="usageBox"></div>
     <div class="sec-title"><h2>🎁 兑换奖励设置</h2><span>Rewards</span></div>
@@ -809,7 +823,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.13-1013</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.13-1347</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -3295,6 +3309,70 @@ function moreize(el,n,keep){ if(!el||!isSimple()) return; const kids=[...el.chil
   const keepEl=keep?el.querySelector(keep):null; let shown=0; kids.forEach(c=>{ const show=c===keepEl||shown<n&&(!keepEl||c!==keepEl); if(show&&c!==keepEl) shown++; if(!show&&c!==keepEl) c.classList.add("more-x"); });
   const hidden=kids.filter(c=>c.classList.contains("more-x")).length; if(!hidden) return;
   const b=document.createElement("button"); b.className="morebtn"; b.textContent=`更多 ▾（${hidden}）`; b.onclick=()=>{ el.querySelectorAll(".more-x").forEach(c=>c.classList.remove("more-x")); b.remove(); }; el.appendChild(b); }
+/* ================= 反馈 · feedback queue → private GitHub issue ================= */
+const FB_CHIPS=[["fun","😀 好玩"],["bore","😴 无聊"],["hard","😣 太难"],["easy","😌 太简单"],["bug","🐞 有错"],["voice","🔊 声音不对"],["idea","💡 想要新玩法"]];
+const fbRepo=()=>S.fbRepo||"cuury/hanbao-feedback";
+function fbContext(){
+  const sec=curSection(); let q="";
+  const a=document.querySelector(".view.on .stage .ask, .view.on .exstage .ask, .view.on .q > p");
+  if(a) q=a.textContent.replace(/\s+/g," ").trim().slice(0,120);
+  const opts=[...document.querySelectorAll(".view.on .stage .opt")].slice(0,6).map(b=>b.textContent.trim()).filter(Boolean);
+  return {sec, where:secName(sec), q, opts:opts.join(" / ").slice(0,120), grade:S.grade, ver:($("#appVer")||{}).textContent||"", dev:/iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?"iPad":/iPhone/.test(navigator.userAgent)?"iPhone":"other"};
+}
+function openFb(){
+  const ctx=fbContext(); let tags=new Set(), rec=null;
+  const d=document.createElement("div"); d.className="fbsheet"; d.innerHTML=`<div class="fbcard" role="dialog" aria-label="反馈">
+    <div class="fbtop"><h3>💬 说说你的想法</h3><button class="btn" id="fbX" aria-label="关闭">✕</button></div>
+    <p class="note">现在在：<b>${esc(ctx.where)}</b>${ctx.q?`<br>题目：${esc(ctx.q)}`:""}</p>
+    <div class="fbchips">${FB_CHIPS.map(([k,t])=>`<button data-t="${k}">${t}</button>`).join("")}</div>
+    ${SRec?`<button class="btn say fbmic" id="fbMic">🎤 点一下，说给我听</button>`:""}
+    <textarea id="fbTxt" rows="3" placeholder="也可以打字：哪里不好玩？哪里错了？想要什么？"></textarea>
+    <div class="fbwho"><label><input type="radio" name="fbWho" value="kid" checked> 孩子说的</label><label><input type="radio" name="fbWho" value="parent"> 家长写的</label></div>
+    <button class="btn write" id="fbOk" style="width:100%">📮 记下来</button></div>`;
+  document.body.appendChild(d);
+  const close=()=>{ try{rec&&rec.stop();}catch(e){} d.remove(); };
+  d.onclick=e=>{ if(e.target===d) close(); }; $("#fbX").onclick=close;
+  d.querySelector(".fbchips").onclick=e=>{ const b=e.target.closest("[data-t]"); if(!b) return; const k=b.dataset.t; tags.has(k)?tags.delete(k):tags.add(k); b.classList.toggle("on"); };
+  const mic=$("#fbMic"); if(mic) mic.onclick=()=>{ if(rec){ try{rec.stop();}catch(e){} return; }
+    rec=new SRec(); rec.lang="zh-CN"; rec.interimResults=true; rec.continuous=true; const base=$("#fbTxt").value; mic.textContent="⏹ 说完了，点这里"; mic.classList.add("rec");
+    rec.onresult=e=>{ let t=""; for(const r of e.results) t+=r[0].transcript; $("#fbTxt").value=(base?base+" ":"")+t; };
+    rec.onend=rec.onerror=()=>{ rec=null; mic.textContent="🎤 再说一段"; mic.classList.remove("rec"); }; try{ rec.start(); }catch(e){ rec=null; } };
+  $("#fbOk").onclick=()=>{ const txt=$("#fbTxt").value.trim(); if(!txt&&!tags.size){ $("#fbTxt").focus(); return; }
+    S.fb=S.fb||[]; S.fb.push({t:Date.now(),who:(d.querySelector("[name=fbWho]:checked")||{}).value||"kid",tags:[...tags],txt,ctx}); save();
+    d.querySelector(".fbcard").innerHTML=`<div style="text-align:center;padding:24px 8px"><div style="font-size:64px">📮</div><h3>记下来啦，谢谢你！</h3><p class="note">爸爸妈妈在家长区一点，就能送给小助手去改。</p><button class="btn say" id="fbDone">好的</button></div>`;
+    say("记下来啦，谢谢你！","zh"); $("#fbDone").onclick=close; fbBadge(); };
+}
+function fbBadge(){ const b=$("#fbBtn"); if(!b) return; const n=(S.fb||[]).filter(x=>!x.sent).length; b.dataset.n=n||""; }
+function fbBody(list){
+  const lab=Object.fromEntries(FB_CHIPS);
+  return list.map((x,i)=>{ const c=x.ctx||{}; const dt=new Date(x.t);
+    return `### ${i+1}. ${x.who==="parent"?"家长":"孩子"} · ${ymd(dt)} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}\n`+
+      (x.tags.length?`**${x.tags.map(t=>lab[t]||t).join("，")}**\n\n`:"")+(x.txt?`> ${x.txt.replace(/\n/g,"\n> ")}\n\n`:"")+
+      `- 位置：${c.where||""} \`${c.sec||""}\`\n`+(c.q?`- 题目：${c.q}\n`:"")+(c.opts?`- 选项：${c.opts}\n`:"")+`- 年级 ${c.grade||""} · ${c.dev||""} · 版本 ${c.ver||""}\n`; }).join("\n");
+}
+function renderFbBox(){
+  const el=$("#fbBox"); if(!el) return; const all=S.fb||[], todo=all.filter(x=>!x.sent);
+  el.innerHTML=`<p class="note">孩子或家长点右上角 <b>💬</b> 记下的反馈，会先存在这台设备上。点「发送」会打开 GitHub，把它们合成一条，存进你的私有仓库 <b>${esc(fbRepo())}</b>。小助手下次就能直接读到。第一次发送需要在浏览器里登录 GitHub。</p>
+    ${todo.length?`<div class="fblist">${todo.map(x=>{const i=all.indexOf(x);return `<div class="fbitem"><span>${x.who==="parent"?"👨":"🧒"} ${esc([(x.tags||[]).map(t=>(FB_CHIPS.find(c=>c[0]===t)||[,t])[1]).join(" "),x.txt].filter(Boolean).join(" · "))}<small>${esc((x.ctx||{}).where||"")}</small></span><button class="btn mlx" data-fbdel="${i}" aria-label="删除">✕</button></div>`;}).join("")}</div>
+      <div class="btnrow"><button class="btn write" id="fbSend">📤 发送 ${todo.length} 条到 GitHub</button><button class="btn" id="fbCopy">📋 复制文字</button></div>`
+    :`<p class="note">现在没有待发送的反馈。</p>`}
+    <div class="btnrow"><button class="btn" id="fbNew">✍️ 家长写一条</button>${S.fbLast&&all.some(x=>x.sent===S.fbLast)?`<button class="btn" id="fbRe">↺ 重新发送上一批</button>`:""}<span class="note">已发送 ${all.length-todo.length} 条</span></div>
+    <div class="row"><label for="fbRepoIn">仓库</label><input id="fbRepoIn" value="${esc(fbRepo())}" style="flex:1;min-width:180px"></div><p class="note" id="fbMsg"></p>`;
+  el.querySelectorAll("[data-fbdel]").forEach(b=>b.onclick=()=>{ all.splice(+b.dataset.fbdel,1); save(); renderFbBox(); fbBadge(); });
+  $("#fbNew").onclick=()=>{ openFb(); setTimeout(()=>{ const r=document.querySelector("[name=fbWho][value=parent]"); if(r) r.checked=true; },0); };
+  $("#fbRepoIn").onchange=e=>{ S.fbRepo=e.target.value.trim()||undefined; save(); renderFbBox(); };
+  const go=list=>{ const title=`反馈 ${ymd(new Date())}（${list.length} 条）`, body=fbBody(list)+`\n\n---\n_来自汉宝宝 App 的「💬 反馈」_`;
+    window.open(`https://github.com/${fbRepo()}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body.slice(0,6000))}`,"_blank");
+    const ts=Date.now(); list.forEach(x=>x.sent=ts); S.fbLast=ts; S.fb=all.filter(x=>!x.sent||Date.now()-x.sent<30*864e5); save(); fbBadge();
+    $("#fbMsg").textContent="已经打开 GitHub。在那个页面点绿色的「Create」就送到了。"; setTimeout(renderFbBox,4000); };
+  if($("#fbRe")) $("#fbRe").onclick=()=>go(all.filter(x=>x.sent===S.fbLast));
+  if(!todo.length) return;
+  $("#fbSend").onclick=()=>go(todo);
+  const title=`反馈 ${ymd(new Date())}（${todo.length} 条）`, body=fbBody(todo);
+  $("#fbCopy").onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(title+"\n\n"+body):Promise.reject()).then(()=>$("#fbMsg").textContent="已复制，可以粘贴到微信发给自己，或者直接粘贴给小助手。").catch(()=>$("#fbMsg").textContent="这台设备不让复制，请用「发送」。"); };
+}
+/* ================= end 反馈 ================= */
+
 /* ---------- usage analytics for parents: minutes, opens and accuracy per section ---------- */
 let curGame=null, curExamSubj=null;
 function curSection(){
@@ -4155,7 +4233,7 @@ function renderPGate(){ const g=$("#pGate"), z=$("#parentZone"); if(!g) return;
   z.classList.toggle("locked",!parentOpen);
   if(parentOpen){ g.innerHTML=`<b>🔓 家长区已打开</b><span class="note">离开这一页或 10 分钟后自动锁上</span><button class="btn" id="pLock">锁上</button>`; $("#pLock").onclick=()=>{parentOpen=false;renderPGate();}; return; }
   g.innerHTML=`<b>🔒 家长区</b><span class="note">学习报告、每天使用时间、设置 · For parents</span><div id="pGateIn" style="flex-basis:100%"></div>`;
-  pinBox($("#pGateIn"),()=>{ parentOpen=true; clearTimeout(parentT); parentT=setTimeout(()=>{parentOpen=false;renderPGate();},600000); renderPGate(); renderSettings(); renderParentLock(); renderSync(); voiceInfo(); renderShopEdit(); renderUsage(7); });
+  pinBox($("#pGateIn"),()=>{ parentOpen=true; clearTimeout(parentT); parentT=setTimeout(()=>{parentOpen=false;renderPGate();},600000); renderPGate(); renderSettings(); renderParentLock(); renderSync(); voiceInfo(); renderShopEdit(); renderUsage(7); renderFbBox(); });
 }
 const EYE_STEPS=[["🪟","看看窗外最远的地方","Look far out the window"],["😉","慢慢眨眨眼睛，眨 10 下","Blink slowly 10 times"],["🔄","眼睛转圈圈：上、右、下、左","Roll your eyes in a circle"],["🙈","闭上眼睛，深呼吸","Close your eyes and breathe"],["🤸","站起来，伸个大懒腰","Stand up and stretch"],["🌳","再看看远处的树和天空","Look at trees and sky far away"]];
 function showBreak(){
@@ -4424,7 +4502,7 @@ function renderSaga(){
 
 /* ---------- first run: whose app is this? ---------- */
 /* ---------- move / merge one child's progress between devices (no server needed) ---------- */
-const SYNC_SKIP=["planSkip","dayQ","capTold","voice","pin","extra","limitMin","limitWe","hours","breakMin","breakSec","day","dayStars","dayHan","dayWord","dayGame","dayMath","lastSync"];
+const SYNC_SKIP=["fb","fbLast","planSkip","dayQ","capTold","voice","pin","extra","limitMin","limitWe","hours","breakMin","breakSec","day","dayStars","dayHan","dayWord","dayGame","dayMath","lastSync"];
 function syncPick(st){ const o={}; for(const k in st) if(!SYNC_SKIP.includes(k)) o[k]=st[k]; return o; }
 const b64e=u8=>{let b="";for(let i=0;i<u8.length;i+=8192)b+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(b);};
 const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -4689,6 +4767,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
   if(location.hash==="#"+view)route(); else location.hash=view;
 });
 window.addEventListener("hashchange",route);
+$("#fbBtn").onclick=openFb; fbBadge();
 enTab="s"+sightLevels()[0].i; wl=sightLevels()[0].i;
 mMode=MODES[S.grade][0][0];
 buildLevels(); fixGrade(); renderGradebar(); setTimeout(()=>{ const yr=new Date().getFullYear(); if(location.hash==="#birthday"){showBirthday(true);} else if(!S.onboarded&&!S.name){showWelcome();} else if(isBirthday()&&!(S.bdayDone||{})[yr]) showBirthday(false); },800); renderPinyin(); refreshTop(); resetGameStage(); route(); voiceInfo();
