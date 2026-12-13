@@ -210,6 +210,7 @@ nav a.on{background:#EAF0FE;color:var(--sky)}
 .note-rmb b{font-size:30px}.note-rmb small{font-size:15px}
 .note-rmb.r50{background:linear-gradient(135deg,#E9D8F2,#B892CF)}.note-rmb.r100{background:linear-gradient(135deg,#DCEAF8,#8DB3DE)}.note-rmb.r200{background:linear-gradient(135deg,#F3E6CF,#CFA86A)}
 .pzone.locked{display:none}
+.qtip,.lzh,.stage > .ask,.exstage .ask{cursor:pointer}.qtip::after{content:" 🔊";font-size:.85em;opacity:.6}
 body.simple .adv{display:none!important}.more-x{display:none!important}
 .morebtn{border:2px dashed var(--line);background:none;border-radius:14px;padding:10px 14px;color:var(--muted);font-weight:700;cursor:pointer}
 .gamepick .morebtn,.tasks .morebtn{grid-column:1/-1}
@@ -382,6 +383,8 @@ ruby rt{font-family:var(--f-en);font-size:.42em;color:var(--red);font-weight:400
 .q p{margin:0 0 8px;font-size:19px;font-weight:700}
 .q.solved{background:#E2F6EC}
 .qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qsay{border:none;background:#E6EEFE;border-radius:50%;width:34px;height:34px;margin-right:8px;font-size:17px;cursor:pointer;vertical-align:middle}
+.q p .speaking,.qo.speaking{background:#FFF2B3}
 .qo{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:18px}
 .qo.right{border-color:var(--leaf);background:#C9EFD9}
 .qo.wrong{animation:shake .4s}
@@ -785,7 +788,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.12-2032</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.12-2036</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -2445,7 +2448,7 @@ function renderRead(lang){
      </div>
      ${text}
      <p class="note" style="text-align:center">${lang==="zh"?"点一句话，听这一句。":"Tap a sentence or a word to hear it."}</p>
-     <div class="qbox">${qs.map((q,qi)=>`<div class="q" data-qi="${qi}"><p>${lang==="zh"?"想一想":"Think"} ${qi+1}：${esc(q[0])}</p><div class="qopts">${shuffle(q[1].map((o,oi)=>({o,oi}))).map(x=>`<button class="qo" data-ok="${x.oi===0}">${esc(x.o)}</button>`).join("")}</div></div>`).join("")}</div>
+     <div class="qbox">${qs.map((q,qi)=>`<div class="q" data-qi="${qi}"><p><button class="qsay" data-qs="${qi}" aria-label="读题">🔊</button>${lang==="zh"?"想一想":"Think"} ${qi+1}：${esc(q[0])}</p><div class="qopts">${shuffle(q[1].map((o,oi)=>({o,oi}))).map(x=>`<button class="qo" data-ok="${x.oi===0}">${esc(x.o)}</button>`).join("")}</div></div>`).join("")}</div>
    </div>`;
   const sents=[...box.querySelectorAll(".sent")];
   box.querySelector('[data-act="all"]').onclick=()=>sayChain(sents.map((el,i)=>({el,text:lang==="zh"?plain(st.zh[i]):st.en[i],lang,pause:350})));
@@ -2457,7 +2460,10 @@ function renderRead(lang){
     const s=e.target.closest(".sent"); if(!s)return; const i=+s.dataset.i;
     sayChain([{el:s,text:lang==="zh"?plain(st.zh[i]):st.en[i],lang}]);
   };
+  const readQ=qel=>{ const qi=+qel.dataset.qi, opts=[...qel.querySelectorAll(".qo")];
+    sayChain([{el:qel.querySelector("p"),text:qs[qi][0],lang,pause:450},...opts.map(o=>({el:o,text:o.textContent,lang,pause:300}))]); };
   box.querySelector(".qbox").onclick=e=>{
+    const sb=e.target.closest(".qsay"); if(sb){ readQ(sb.closest(".q")); return; }
     const b=e.target.closest(".qo"); if(!b)return; const q=b.closest(".q"); if(q.classList.contains("solved"))return;
     if(b.dataset.ok==="true"){q.classList.add("solved");b.classList.add("right");
       if(!q.dataset.miss)addStar(1,b); say(lang==="zh"?"答对了！":"That's right!",lang);
@@ -3041,6 +3047,13 @@ $("#qMap").onclick=e=>{
   openLevel(lv);
 };
 
+/* ---------- tap instruction text to hear it read aloud (many characters are still new) ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".qtip, .lzh, .q > p, .stage > .ask, .exstage .ask, .advq .ask"); if(!t||e.target.closest("button,a,input,select")) return;
+  const txt=(t.innerText||"").replace(/[🔊💡⚡📝✍️🎯]/gu,"").trim(); if(!txt) return;
+  const parts=txt.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  sayChain(parts.map(x=>({el:t,text:x,lang:hasHan(x)?"zh":"en",pause:250})));
+});
 /* ---------- 简洁模式: fewer choices on screen; parents can switch to show everything ---------- */
 const isSimple=()=>S.simple!==false;
 function applySimple(){ document.body.classList.toggle("simple",isSimple()); }
