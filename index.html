@@ -228,6 +228,23 @@ body.simple .adv{display:none!important}.more-x{display:none!important}
 .drumpad{display:flex;flex-direction:column;align-items:center;justify-content:center;width:200px;height:200px;border-radius:50%;margin:12px auto;font-size:90px;background:radial-gradient(#FFF6DC,#F2C76E);border:6px solid #C98A00;touch-action:manipulation}
 .drumpad small{font-size:15px}.drumpad.hit{transform:scale(.95)}
 .seq{display:grid;grid-template-columns:auto repeat(8,1fr);gap:5px;max-width:520px;margin:10px auto;align-items:center}.seq b{font:700 16px var(--f-en);padding-right:6px}
+.mlbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:10px 0}
+.mlsl{display:flex;align-items:center;gap:6px;font-size:22px}.mlsl input{width:140px}
+.mlseg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.mlseg button{padding:9px 12px;font-size:15px;border:0;background:none}.mlseg button.on{background:#1F2B45;color:#fff}
+.smwrap{overflow-x:auto;margin:6px -6px;padding:0 6px}
+.smgrid{display:grid;grid-template-columns:34px repeat(var(--n),minmax(26px,1fr));gap:3px;min-width:560px;touch-action:none;user-select:none;-webkit-user-select:none}
+.smgrid b{font:700 13px var(--f-en);display:grid;place-items:center}
+.smc{display:block;aspect-ratio:1/1;border-radius:7px;background:#F1F4F9;border:1px solid #E3E8F0}.smc.bar{border-left:2px solid #C8D1E0}
+.smc.on{background:var(--kc);border-color:var(--kc)}.smc.perc{background:#FFF4E5}.smc.perc.on{background:#1F2B45;border-color:#1F2B45;border-radius:50%}
+.smc.cur{box-shadow:inset 0 0 0 3px rgba(31,43,69,.55)}
+.mlchip{padding:6px 10px;font-size:14px}.mlx{padding:6px 8px;font-size:12px;opacity:.6}
+.bandst{display:flex;justify-content:center;gap:12px;margin:8px 0 12px;flex-wrap:wrap}.bandst button{background:#fff;border:2px solid var(--line);border-radius:20px;padding:8px 14px;display:flex;flex-direction:column;align-items:center}
+.bandst span{font-size:52px;line-height:1.1;display:block}.bandst small{font-size:14px;color:var(--muted)}
+.bandst .hit span{animation:bhit .25s ease}@keyframes bhit{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-12px) scale(1.18)}100%{transform:none}}
+.bandgrid{display:grid;grid-template-columns:44px repeat(var(--n),1fr);gap:5px;max-width:640px;margin:0 auto}.bandgrid b{font-size:28px;display:grid;place-items:center}
+.bc{display:grid;place-items:center;aspect-ratio:1/1;border-radius:50%;background:#F1F4F9;border:2px solid #E3E8F0;font:700 12px var(--f-en);color:#9AA6BA;font-style:normal;cursor:pointer}.bc.bar{border-color:#C8D1E0}
+.bc.on{background:#FFB627;border-color:#E39A00;color:#fff}.bc.cur{box-shadow:0 0 0 3px #1F2B45}
+.kancv{display:block;width:100%;height:min(56vh,420px);background:#fff;border:2px solid var(--line);border-radius:20px;touch-action:none}
 .sq{aspect-ratio:1/1;border-radius:10px;border:2px solid #DDE3EE;background:#fff}.sq.on{background:var(--kc);border-color:var(--kc)}.sq.cur{outline:3px solid #1F2B45}
 .phlv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.phlv .btn{font-size:14px;padding:6px 10px}
 .segbox{display:flex;gap:8px;justify-content:center;margin:8px 0}.segbox span{width:46px;height:46px;border-radius:12px;background:#FFF2B3;display:grid;place-items:center;font-weight:800;font-size:22px}
@@ -792,7 +809,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.13-1002</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.13-1013</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -1717,10 +1734,151 @@ function musMaker(el){
     $("#mkRand").onclick=()=>{ grid=rows.map(()=>Array(N).fill(0)); for(let c=0;c<N;c++) grid[R(0,rows.length-1)][c]=1; S.musGrid=grid; save(); draw(); };
   }; draw();
 }
-const MUSGAMES=[["piano","🎹","弹钢琴 · 跟弹儿歌","Piano & songs",musPiano],["ear","👂","听音训练","Ear training: high/low, do re mi",musEar],["rhythm","🥁","节奏","Rhythm: listen & tap",musRhythm],["read","🎼","认识五线谱和音符","Reading notes",musRead],["dyn","🔊","强弱快慢","Loud/soft, fast/slow",musDyn],["instr","🎻","认识乐器","Instruments",musInstr],["maker","🎨","小作曲家","Music maker",musMaker]];
+/* ================= 音乐实验室 · ideas from Google Chrome Music Lab (Apache-2.0), re-implemented with plain Web Audio ================= */
+let NOISE=null;
+function noiseBuf(){ const c=actx(); if(!c) return null; if(!NOISE){ NOISE=c.createBuffer(1,c.sampleRate*.5,c.sampleRate); const d=NOISE.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; } return NOISE; }
+function perc(kind,when=0,vol=.6){
+  const c=actx(); if(!c) return; const t=c.currentTime+Math.max(0,when), out=c.createGain(); out.connect(c.destination);
+  const noise=(dur,type,freq,v)=>{ const s=c.createBufferSource(); s.buffer=noiseBuf(); const f=c.createBiquadFilter(); f.type=type; f.frequency.value=freq; const g=c.createGain(); s.connect(f); f.connect(g); g.connect(out);
+    g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); s.start(t); s.stop(t+dur+.02); };
+  const osc=(f0,f1,dur,type,v)=>{ const o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur); o.connect(g); g.connect(out);
+    g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.start(t); o.stop(t+dur+.02); };
+  if(kind==="kick"){ osc(150,42,.35,"sine",vol*1.4); }
+  else if(kind==="snare"){ noise(.18,"bandpass",1800,vol); osc(220,140,.1,"triangle",vol*.5); }
+  else if(kind==="hat"){ noise(.06,"highpass",7000,vol*.5); }
+  else if(kind==="wood"){ osc(1000,800,.08,"sine",vol); osc(1500,1200,.05,"sine",vol*.4); }
+  else if(kind==="clap"){ [0,.012,.024].forEach(d=>{ const s=c.createBufferSource(); s.buffer=noiseBuf(); const f=c.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1200; const g=c.createGain(); s.connect(f); f.connect(g); g.connect(out); g.gain.setValueAtTime(vol*.8,t+d); g.gain.exponentialRampToValueAtTime(.001,t+d+.12); s.start(t+d); s.stop(t+d+.14); }); }
+}
+function inst(type,note,dur=.4,when=0,vol=.3){
+  if(type==="piano") return tone(note,dur,Math.max(0,when),vol);
+  const c=actx(); if(!c) return; const t=c.currentTime+Math.max(0,when), f=nfreq(note), g=c.createGain(); g.connect(c.destination);
+  if(type==="marimba"){ [[1,"sine",1],[4,"sine",.25]].forEach(([h,ty,a])=>{ const o=c.createOscillator(); o.type=ty; o.frequency.value=f*h; const og=c.createGain(); og.gain.value=a; o.connect(og); og.connect(g); o.start(t); o.stop(t+.7); });
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol*1.3,t+.005); g.gain.exponentialRampToValueAtTime(.0005,t+.6); return; }
+  if(type==="pluck"){ const o=c.createOscillator(); o.type="sawtooth"; o.frequency.value=f; const lp=c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.setValueAtTime(f*8,t); lp.frequency.exponentialRampToValueAtTime(f*1.2,t+.4); o.connect(lp); lp.connect(g);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol*.7,t+.005); g.gain.exponentialRampToValueAtTime(.0005,t+dur+.5); o.start(t); o.stop(t+dur+.6); return; }
+  const o=c.createOscillator(); o.type="square"; o.frequency.value=f; const lp=c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=f*4; o.connect(lp); lp.connect(g);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol*.35,t+.01); g.gain.setValueAtTime(vol*.35,t+dur*.8); g.gain.exponentialRampToValueAtTime(.0005,t+dur+.15); o.start(t); o.stop(t+dur+.2);
+}
+/* look-ahead loop: cb(step, secondsFromNow) */
+function loopSched(stepSec,count,cb,alive){
+  const c=actx(); if(!c) return null; let step=0, next=c.currentTime+.08; const t0=next;
+  const id=setInterval(()=>{ if(!alive()){ clearInterval(id); return; } while(next<c.currentTime+.12){ cb(step,next-c.currentTime); step=(step+1)%count(); next+=stepSec(); } },25); ARENA.push(id);
+  return {id,t0,stop:()=>clearInterval(id)};
+}
+const alive=el=>()=>document.body.contains(el)&&el.offsetParent!==null;
+const later=(w,fn)=>{ const id=setTimeout(fn,Math.max(0,w*1000)); ARENA.push(id); };
+const INSTS=[["piano","🎹","钢琴"],["marimba","🪵","木琴"],["pluck","🎸","吉他"],["synth","🤖","电子琴"]];
+const SCALES={penta:["C","D","E","G","A"],major:["C","D","E","F","G","A","B"]};
+function smRows(st){ const out=[], sc=SCALES[st.scale]; for(let o=4;o<4+st.oct;o++) sc.forEach(n=>out.push(n+o)); out.push("C"+(4+st.oct)); return out.reverse(); }
+const smLabel=n=>keyLabel(n)+(+n[1]>4?"˙":"");
+/* ---------- Song Maker · 作曲家 ---------- */
+function musSong(el){
+  const N=16; const st=Object.assign({notes:[],inst:"piano",bpm:110,scale:"penta",oct:1},S.smk||{});
+  let has=new Set(st.notes), play=null, cur=-1;
+  const keep=()=>{ st.notes=[...has]; S.smk=st; save(); };
+  const draw=()=>{ const rows=smRows(st);
+    el.innerHTML=`<p class="ask">🎼 作曲家 <span class="en-ask">点格子或拖一拖，写你自己的歌 · Song Maker</span></p>
+      <div class="mlbar"><button class="btn say" id="smPlay">${play?"⏹ 停":"▶ 播放"}</button>
+        <label class="mlsl">🐢<input type="range" id="smBpm" min="60" max="200" step="5" value="${st.bpm}">🐇</label>
+        <span class="mlseg">${INSTS.map(i=>`<button class="${st.inst===i[0]?"on":""}" data-inst="${i[0]}">${i[1]} ${i[2]}</button>`).join("")}</span></div>
+      <div class="smwrap"><div class="smgrid" style="--n:${N}">${rows.map(n=>`<b style="color:${KCOL[n[0]]}">${smLabel(n)}</b>${Array.from({length:N},(_,c)=>`<i class="smc ${has.has(n+"@"+c)?"on":""} ${c%4===0?"bar":""}" data-k="${n}@${c}" style="--kc:${KCOL[n[0]]}"></i>`).join("")}`).join("")}
+        ${[["kick","🥁"],["clap","👏"]].map(([k,ic])=>`<b>${ic}</b>${Array.from({length:N},(_,c)=>`<i class="smc perc ${has.has(k+"@"+c)?"on":""} ${c%4===0?"bar":""}" data-k="${k}@${c}"></i>`).join("")}`).join("")}</div></div>
+      <div class="mlbar"><span class="mlseg"><button class="${st.scale==="penta"?"on":""}" data-sc="penta">五个音（怎么排都好听）</button><button class="${st.scale==="major"?"on":""}" data-sc="major">七个音</button></span>
+        <span class="mlseg"><button class="${st.oct===1?"on":""}" data-oct="1">一个八度</button><button class="${st.oct===2?"on":""}" data-oct="2">两个八度</button></span></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn" id="smRand">🎲 随机一首</button><button class="btn" id="smDemo">⭐ 示例：小星星</button><button class="btn" id="smClear">🗑 清空</button><button class="btn write" id="smSave">💾 存为我的作品</button></div>
+      ${(S.smSaved||[]).length?`<p class="note">我的作品：${S.smSaved.map((s,i)=>`<button class="btn mlchip" data-ld="${i}">🎵 ${esc(s.name)}</button><button class="btn mlx" data-del="${i}" aria-label="删除">✕</button>`).join(" ")}</p>`:""}`;
+    const grid=el.querySelector(".smgrid"); let paint=null;
+    const hit=x=>{ if(!x||!x.classList.contains("smc")) return; const k=x.dataset.k, on=has.has(k); if(paint===null) paint=!on; if(paint===on) return;
+      paint?has.add(k):has.delete(k); x.classList.toggle("on",paint); if(paint){ const [n]=k.split("@"); n==="kick"||n==="clap"?perc(n):inst(st.inst,n,.3); } };
+    grid.onpointerdown=e=>{ paint=null; hit(e.target); grid.setPointerCapture&&grid.setPointerCapture(e.pointerId); };
+    grid.onpointermove=e=>{ if(paint===null) return; hit(document.elementFromPoint(e.clientX,e.clientY)); };
+    grid.onpointerup=grid.onpointercancel=()=>{ if(paint!==null) keep(); paint=null; };
+    $("#smPlay").onclick=()=>{ if(play){ play.stop(); play=null; cur=-1; draw(); return; } play=loopSched(()=>60/st.bpm/2,()=>N,(s,w)=>{ const rows=smRows(st);
+        rows.forEach(n=>{ if(has.has(n+"@"+s)) inst(st.inst,n,60/st.bpm*.45,w); }); if(has.has("kick@"+s)) perc("kick",w); if(has.has("clap@"+s)) perc("clap",w);
+        later(w,()=>{ el.querySelectorAll(".smc.cur").forEach(x=>x.classList.remove("cur")); el.querySelectorAll(`.smc[data-k$="@${s}"]`).forEach(x=>x.classList.add("cur")); }); },alive(el)); draw(); };
+    $("#smBpm").oninput=e=>{ st.bpm=+e.target.value; keep(); };
+    el.querySelectorAll("[data-inst]").forEach(b=>b.onclick=()=>{ st.inst=b.dataset.inst; keep(); inst(st.inst,"C5",.4); draw(); });
+    el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{ st.scale=b.dataset.sc; keep(); draw(); });
+    el.querySelectorAll("[data-oct]").forEach(b=>b.onclick=()=>{ st.oct=+b.dataset.oct; keep(); draw(); });
+    $("#smClear").onclick=()=>{ has=new Set(); keep(); draw(); };
+    $("#smRand").onclick=()=>{ has=new Set(); const rows=smRows({...st,scale:"penta"}).filter(n=>+n[1]<=5); st.scale="penta"; let r=R(2,rows.length-2);
+      for(let c=0;c<N;c++){ if(c%8!==7||Math.random()<.4){ r=Math.max(0,Math.min(rows.length-1,r+R(-2,2))); has.add(rows[r]+"@"+c); } if(c%4===0) has.add("kick@"+c); if(c%4===2) has.add("clap@"+c); } keep(); draw(); };
+    $("#smDemo").onclick=()=>{ st.scale="major"; st.oct=1; st.bpm=100; has=new Set();
+      "C4 C4 G4 G4 A4 A4 G4 - F4 F4 E4 E4 D4 D4 C4 -".split(" ").forEach((n,c)=>{ if(n!=="-") has.add(n+"@"+c); if(c%4===0) has.add("kick@"+c); if(c%4===2) has.add("clap@"+c); }); keep(); draw(); };
+    $("#smSave").onclick=()=>{ if(!has.size) return; S.smSaved=S.smSaved||[]; const name=`作品 ${S.smSaved.length+1}`; S.smSaved.push({name,notes:[...has],inst:st.inst,bpm:st.bpm,scale:st.scale,oct:st.oct}); if(S.smSaved.length>8) S.smSaved.shift(); save(); addStar(1,$("#smSave")); draw(); };
+    el.querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{ const s=S.smSaved[+b.dataset.ld]; Object.assign(st,{inst:s.inst,bpm:s.bpm,scale:s.scale,oct:s.oct}); has=new Set(s.notes); keep(); draw(); });
+    el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ S.smSaved.splice(+b.dataset.del,1); save(); draw(); });
+  };
+  draw();
+}
+/* ---------- Rhythm · 动物鼓手 ---------- */
+const BAND=[["🐘","大鼓","kick"],["🐰","小军鼓","snare"],["🐵","镲","hat"],["🐸","木鱼","wood"]];
+const BEATS={rock:{m:4,bpm:100,name:"🎸 摇滚",g:{kick:[0,4],snare:[2,6],hat:[0,1,2,3,4,5,6,7]}},waltz:{m:3,bpm:120,name:"💃 华尔兹",g:{kick:[0,3],hat:[1,2,4,5]}},
+  march:{m:4,bpm:110,name:"🎺 进行曲",g:{kick:[0,2,4,6],snare:[1,3,5,7],wood:[7]}},dance:{m:4,bpm:120,name:"🕺 跳舞",g:{kick:[0,2,4,6],hat:[1,3,5,7],snare:[2,6],wood:[3]}}};
+function musBand(el){
+  const st=Object.assign({m:4,bpm:100,on:[]},S.rhy||{}); let has=new Set(st.on), play=null;
+  const N=()=>st.m*2; const keep=()=>{ st.on=[...has]; S.rhy=st; save(); };
+  const bounce=i=>{ const a=el.querySelector(`.bandst [data-a="${i}"]`); if(a){ a.classList.remove("hit"); void a.offsetWidth; a.classList.add("hit"); } };
+  const draw=()=>{
+    el.innerHTML=`<p class="ask">🥁 动物鼓手 <span class="en-ask">点格子，让小动物一起打节奏 · Rhythm</span></p>
+      <div class="bandst">${BAND.map((b,i)=>`<button data-a="${i}"><span>${b[0]}</span><small>${b[1]}</small></button>`).join("")}</div>
+      <div class="bandgrid" style="--n:${N()}">${BAND.map((b,i)=>`<b>${b[0]}</b>${Array.from({length:N()},(_,c)=>`<i class="bc ${has.has(b[2]+"@"+c)?"on":""} ${c%st.m===0?"bar":""}" data-k="${b[2]}@${c}" data-a="${i}">${c%st.m===0?c/st.m+1:""}</i>`).join("")}`).join("")}</div>
+      <div class="mlbar"><button class="btn say" id="rbPlay">${play?"⏹ 停":"▶ 播放"}</button><label class="mlsl">🐢<input type="range" id="rbBpm" min="60" max="180" step="5" value="${st.bpm}">🐇</label>
+        <span class="mlseg"><button class="${st.m===4?"on":""}" data-m="4">每小节 4 拍</button><button class="${st.m===3?"on":""}" data-m="3">每小节 3 拍</button></span></div>
+      <div class="btnrow" style="justify-content:center">${Object.entries(BEATS).map(([k,b])=>`<button class="btn" data-beat="${k}">${b.name}</button>`).join("")}<button class="btn" id="rbClear">🗑 清空</button></div>
+      <p class="note">数一数：每个格子是半拍。大数字 1、2 是每一小节的开头。</p>`;
+    el.querySelector(".bandst").onclick=e=>{ const b=e.target.closest("[data-a]"); if(!b) return; perc(BAND[+b.dataset.a][2]); bounce(+b.dataset.a); };
+    el.querySelector(".bandgrid").onclick=e=>{ const x=e.target.closest(".bc"); if(!x) return; const k=x.dataset.k; if(has.has(k)) has.delete(k); else { has.add(k); perc(k.split("@")[0]); bounce(+x.dataset.a); } x.classList.toggle("on"); keep(); };
+    $("#rbPlay").onclick=()=>{ if(play){ play.stop(); play=null; draw(); return; } play=loopSched(()=>60/st.bpm/2,N,(s,w)=>{ BAND.forEach((b,i)=>{ if(has.has(b[2]+"@"+s)){ perc(b[2],w); later(w,()=>bounce(i)); } });
+        later(w,()=>{ el.querySelectorAll(".bc.cur").forEach(x=>x.classList.remove("cur")); el.querySelectorAll(`.bc[data-k$="@${s}"]`).forEach(x=>x.classList.add("cur")); }); },alive(el)); draw(); };
+    $("#rbBpm").oninput=e=>{ st.bpm=+e.target.value; keep(); };
+    el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ st.m=+b.dataset.m; has=new Set([...has].filter(k=>+k.split("@")[1]<N())); keep(); draw(); });
+    el.querySelectorAll("[data-beat]").forEach(b=>b.onclick=()=>{ const B=BEATS[b.dataset.beat]; st.m=B.m; st.bpm=B.bpm; has=new Set(); Object.entries(B.g).forEach(([k,cs])=>cs.forEach(c=>has.add(k+"@"+c))); keep(); draw(); });
+    $("#rbClear").onclick=()=>{ has=new Set(); keep(); draw(); };
+  };
+  draw();
+}
+/* ---------- Kandinsky · 画画变音乐 ---------- */
+const KAN_NOTES=["C4","D4","E4","G4","A4","C5","D5","E5","G5","A5","C6"], KAN_COL=["#FF6B6B","#2EB5E8","#FFB627","#3CC47C","#9B5DE5"], KAN_INST=["piano","marimba","pluck","piano","marimba"];
+function musKan(el){
+  const COLS=32; let strokes=[], cur=null, play=null, speed=4, ci=0;
+  el.innerHTML=`<p class="ask">🎨 画画变音乐 <span class="en-ask">画一条线，听听它唱歌 · Kandinsky</span></p>
+    <canvas class="kancv" id="kanCv"></canvas>
+    <div class="mlbar"><button class="btn say" id="knPlay">▶ 播放</button><span class="mlseg"><button data-sp="6">🐢 慢</button><button class="on" data-sp="4">中</button><button data-sp="2.5">🐇 快</button></span>
+      <button class="btn" id="knUndo">↩ 撤销</button><button class="btn" id="knClear">🗑 清空</button></div>
+    <p class="note">线画得越高，声音越高；从左往右唱。点一个小点，就是鼓声。</p>`;
+  const cv=$("#kanCv"), ctx=cv.getContext("2d"); let W=0,H=0;
+  const fit=()=>{ const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); };
+  const prep=s=>{ s.cols={}; const dot=s.pts.length<4; s.dot=dot; s.pts.forEach(([x,y])=>{ const c=Math.min(COLS-1,Math.floor(x*COLS)); (s.cols[c]=s.cols[c]||[]).push(y); }); };
+  const noteOf=y=>KAN_NOTES[Math.max(0,Math.min(KAN_NOTES.length-1,Math.round((1-y)*(KAN_NOTES.length-1))))];
+  const drumOf=y=>y<.33?"hat":y<.66?"snare":"kick";
+  const lit=new Map();
+  const render=()=>{ ctx.clearRect(0,0,W,H); ctx.strokeStyle="#EEF2F8"; ctx.lineWidth=1; for(let i=1;i<KAN_NOTES.length;i++){ const y=H*i/KAN_NOTES.length; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    const now=performance.now();
+    strokes.concat(cur?[cur]:[]).forEach(s=>{ const on=(lit.get(s)||0)>now; ctx.strokeStyle=s.col; ctx.fillStyle=s.col; ctx.lineCap=ctx.lineJoin="round"; ctx.lineWidth=on?16:9; ctx.shadowColor=s.col; ctx.shadowBlur=on?18:0;
+      if(s.pts.length<4){ ctx.beginPath(); ctx.arc(s.pts[0][0]*W,s.pts[0][1]*H,on?18:12,0,7); ctx.fill(); }
+      else { ctx.beginPath(); s.pts.forEach(([x,y],i)=>i?ctx.lineTo(x*W,y*H):ctx.moveTo(x*W,y*H)); ctx.stroke(); } ctx.shadowBlur=0; });
+    if(play){ const c=actx(), p=(((c.currentTime-play.t0)/speed)%1+1)%1; ctx.strokeStyle="rgba(31,43,69,.35)"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(p*W,0); ctx.lineTo(p*W,H); ctx.stroke(); } };
+  const loop=()=>{ if(!alive(el)()) return; render(); requestAnimationFrame(loop); };
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]; };
+  cv.onpointerdown=e=>{ cv.setPointerCapture&&cv.setPointerCapture(e.pointerId); cur={pts:[pos(e)],col:KAN_COL[ci%5],inst:KAN_INST[ci%5]}; const [,y]=cur.pts[0]; inst(cur.inst,noteOf(y),.25); };
+  cv.onpointermove=e=>{ if(!cur) return; const p=pos(e), l=cur.pts[cur.pts.length-1], d=Math.hypot((p[0]-l[0])*W,(p[1]-l[1])*H); if(d<3) return;
+    const k=Math.ceil(d/4); for(let i=1;i<=k;i++) cur.pts.push([l[0]+(p[0]-l[0])*i/k,l[1]+(p[1]-l[1])*i/k]); if(!play) render(); };
+  cv.onpointerup=cv.onpointercancel=()=>{ if(!cur) return; prep(cur); strokes.push(cur); if(cur.dot) perc(drumOf(cur.pts[0][1])); ci++; cur=null; if(!play) render(); };
+  const startPlay=()=>{ play=loopSched(()=>speed/COLS,()=>COLS,(s,w)=>{ strokes.forEach(st=>{ const ys=st.cols&&st.cols[s]; if(!ys) return; const y=ys.reduce((a,b)=>a+b,0)/ys.length;
+        if(st.dot) perc(drumOf(y),w); else inst(st.inst,noteOf(y),speed/COLS*1.4,w,.25); later(w,()=>lit.set(st,performance.now()+160)); }); },alive(el)); requestAnimationFrame(loop); };
+  $("#knPlay").onclick=()=>{ if(play){ play.stop(); play=null; $("#knPlay").textContent="▶ 播放"; render(); return; } startPlay(); $("#knPlay").textContent="⏹ 停"; };
+  el.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{ speed=+b.dataset.sp; el.querySelectorAll("[data-sp]").forEach(x=>x.classList.toggle("on",x===b)); if(play){ play.stop(); startPlay(); } });
+  $("#knUndo").onclick=()=>{ strokes.pop(); render(); };
+  $("#knClear").onclick=()=>{ strokes=[]; render(); };
+  fit(); render(); const ro=()=>{ if(!alive(el)()){ window.removeEventListener("resize",ro); return; } fit(); render(); }; window.addEventListener("resize",ro);
+}
+/* ================= end 音乐实验室 ================= */
+
+const MUSGAMES=[["song","🎼","作曲家","Song Maker",musSong],["band","🥁","动物鼓手","Rhythm band",musBand],["kan","🎨","画画变音乐","Draw music",musKan],["piano","🎹","弹钢琴 · 跟弹儿歌","Piano & songs",musPiano],["ear","👂","听音训练","Ear training: high/low, do re mi",musEar],["rhythm","🥁","节奏","Rhythm: listen & tap",musRhythm],["read","🎼","认识五线谱和音符","Reading notes",musRead],["dyn","🔊","强弱快慢","Loud/soft, fast/slow",musDyn],["instr","🎻","认识乐器","Instruments",musInstr]];
 function renderMusic(){
   const box=$("#musPick"); if(!box) return;
-  box.innerHTML=MUSGAMES.map(([k,ic,t,d])=>`<button class="task" data-mus="${k}"><div class="ic" style="background:#FDE7F3">${ic}</div><div><h3>${t}</h3><p>${d}${k==="piano"&&S.songsDone?` · 弹完 ${Object.keys(S.songsDone).length}/${SONGS.length} 首`:""}</p></div></button>`).join("");
+  box.innerHTML=MUSGAMES.map(([k,ic,t,d])=>`<button class="task" data-mus="${k}"><div class="ic" style="background:#FDE7F3">${ic}</div><div><h3>${t}</h3><p>${d}${k==="piano"&&S.songsDone?` · 弹完 ${Object.keys(S.songsDone).length}/${SONGS.length} 首`:""}</p></div></button>`).join(""); moreize(box,4);
   box.onclick=e=>{ const b=e.target.closest("[data-mus]"); if(!b) return; actx(); clearArena(); curGame=b.dataset.mus; useOpen("music:"+curGame); const g=MUSGAMES.find(x=>x[0]===curGame); const st=$("#musStage"); st.onpointerdown=null; g[4](st); st.scrollIntoView({behavior:"smooth",block:"start"}); };
 }
 /* ================= 二年级数学 · follows the unit order of the Grade 2 workbook the family uses (original questions) ================= */
@@ -4457,7 +4615,7 @@ function renderSettings(){
     <div class="row"><label for="stBrk" style="min-width:auto">护眼提醒</label><select id="stBrk">${[0,15,20,30].map(m=>`<option value="${m}" ${(S.breakMin??20)===m?"selected":""}>${m?"每 "+m+" 分钟":"关闭"}</option>`).join("")}</select>
       <label for="stBrkS" style="min-width:auto">每次休息</label><select id="stBrkS">${[[30,"30 秒"],[60,"1 分钟"],[120,"2 分钟"],[180,"3 分钟"]].map(([v,t])=>`<option value="${v}" ${(S.breakSec||120)===v?"selected":""}>${t}</option>`).join("")}</select></div>
     <div class="row"><label for="stReg">地区 / 钱币</label><select id="stReg"><option value="cn" ${S.region==="cn"?"selected":""}>中国 · 人民币（元角）</option><option value="ca" ${S.region==="ca"?"selected":""}>加拿大 · 加元（$ ¢）</option></select></div>
-    <div class="row"><label for="stSimple">界面</label><select id="stSimple"><option value="1" ${isSimple()?"selected":""}>简洁模式（推荐）：只显示常用的</option><option value="0" ${!isSimple()?"selected":""}>全部内容：显示所有板块和游戏</option></select></div><p class="note" style="font-size:12px;opacity:.7">开源致谢：笔顺 Hanzi Writer (MIT)；部首·拆字数据 Make Me a Hanzi dictionary (LGPL-3.0)。</p>
+    <div class="row"><label for="stSimple">界面</label><select id="stSimple"><option value="1" ${isSimple()?"selected":""}>简洁模式（推荐）：只显示常用的</option><option value="0" ${!isSimple()?"selected":""}>全部内容：显示所有板块和游戏</option></select></div><p class="note" style="font-size:12px;opacity:.7">开源致谢：笔顺 Hanzi Writer (MIT)；部首·拆字数据 Make Me a Hanzi dictionary (LGPL-3.0)；音乐实验室的玩法参考 Google Chrome Music Lab (Apache-2.0)。</p>
     <div class="row"><label for="stEb">English 难度</label><select id="stEb">${[[0,"和年级一样"],[1,"比年级高 1 级（默认）"],[2,"比年级高 2 级"]].map(([v,t])=>`<option value="${v}" ${(S.enBoost??1)===v?"selected":""}>${t}</option>`).join("")}</select><span class="note">现在英文游戏按 ${GRADES[EG()][0]} 的单词出题</span></div>
     <div class="row"><label for="stEn">英文名</label><input id="stEn" value="${esc(S.enNm||"")}" maxlength="16" placeholder="例如 Lily（不填就用拼音）" style="width:200px"><span class="note">英文故事里会用这个名字</span></div>
     <div class="row"><label for="stBd">生日（月-日）</label><input type="text" id="stBd" value="${esc(S.bday||"")}" style="width:90px" placeholder="例如 05-21"><button class="btn" id="stBdP">预览生日彩蛋</button></div>`;
