@@ -210,6 +210,18 @@ nav a.on{background:#EAF0FE;color:var(--sky)}
 .note-rmb b{font-size:30px}.note-rmb small{font-size:15px}
 .note-rmb.r50{background:linear-gradient(135deg,#E9D8F2,#B892CF)}.note-rmb.r100{background:linear-gradient(135deg,#DCEAF8,#8DB3DE)}.note-rmb.r200{background:linear-gradient(135deg,#F3E6CF,#CFA86A)}
 .pzone.locked{display:none}
+.phlv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.phlv .btn{font-size:14px;padding:6px 10px}
+.segbox{display:flex;gap:8px;justify-content:center;margin:8px 0}.segbox span{width:46px;height:46px;border-radius:12px;background:#FFF2B3;display:grid;place-items:center;font-weight:800;font-size:22px}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:10px auto}.bcell{aspect-ratio:1/1;border-radius:16px;border:3px solid #FFB627;background:#FFF6DC;font-size:44px}.bcell b{font:700 34px var(--f-en)}
+.bcell.hit{background:#3CC47C;border-color:#1E9E5A}.bcell.hit b{color:#fff}.bcell.win{box-shadow:0 0 0 4px #F5B700}.bcell.hint{outline:3px dashed #FF6B6B}
+.rword{font:700 34px var(--f-en);color:#2D6FD8}.rword.big{font-size:52px;text-align:center;margin:6px 0}
+.sndrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}.sndrow>div{display:flex;flex-direction:column;gap:6px}.btn.pickme.right{background:#EAF8F0;border-color:#3CC47C}.btn.pickme.wrong{background:#FFF0F0;border-color:#FF6B6B}
+.space{position:relative;height:380px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2B3A7A,#0B1030);margin-top:8px}
+.space .ship{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:40px}
+.rock{position:absolute;top:-70px;width:84px;height:64px;border-radius:40%;background:#8C7A6B;border:3px solid #5E5045;color:#fff;font:700 28px var(--f-en);animation:fall linear forwards}
+.rock.boom{background:none;border:none;font-size:44px;animation-play-state:paused}@keyframes fall{to{top:330px}}
+.casewrap{display:flex;gap:40px;justify-content:center}.ccol{display:flex;flex-direction:column;gap:8px}.ctile{width:70px;height:56px;border-radius:14px;border:3px solid #9B5DE5;background:#F3EBFF;font:700 30px var(--f-en)}
+.ctile.sel{background:#FFE08A;border-color:#F5B700}.ctile.done{background:#EAF8F0;border-color:#3CC47C;opacity:.6}
 .nline{width:100%;max-width:440px;display:block;margin:6px auto}.ruler{width:100%;max-width:420px;display:block;margin:6px auto}
 .fracpick{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.fracpick>div{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px}
 .coins.sm .coin{transform:scale(.7);margin:-8px}
@@ -695,12 +707,16 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 
   <section class="view" id="v-en">
     <div class="subtabs" data-for="en">
-      <button data-sub="games">🎮 Games</button><button data-sub="words">📝 Words</button><button data-sub="abc">ABC</button>
+      <button data-sub="phonics">🔤 Phonics</button><button data-sub="games">🎮 Games</button><button data-sub="words">📝 Words</button><button data-sub="abc">ABC</button>
     </div>
     <div class="sub" id="en-abc"><div id="abcBody"></div></div>
     <div class="sub" id="en-words"><div class="chips" id="enTabs"></div><div id="enBody"></div></div>
     <div class="sub" id="en-read"><div id="enReadBody"></div></div>
     <div class="sub" id="en-rhyme"><div id="enRhymeBody"></div></div>
+    <div class="sub" id="en-phonics">
+      <div id="enPhPick"></div>
+      <div class="stage" id="enPhStage"></div>
+    </div>
     <div class="sub" id="en-games">
       <div class="gamepick" id="enGames"></div>
       <div class="stage" id="enStage"></div>
@@ -748,7 +764,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.12-1940</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.12-2010</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -1430,6 +1446,116 @@ const MODES={
  5:[["mulbig","两位数乘两位数","2-digit × 2-digit"],["longdiv","长除法","Long division"],["fadd","分数加减","Add & subtract fractions"],["fcmp","比较分数","Compare fractions"],["decadd","小数加减","Decimals + −"],["factor","因数","Factors"],["prime","质数","Prime numbers"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]],
  6:[["order","运算顺序","Order of operations"],["pct","百分数","Percent"],["ratio","比","Ratios"],["mixed","带分数","Mixed numbers"],["tri","三角形面积","Triangle area"],["mean","平均数","Mean"],["decmul","小数乘法","Decimal ×"],["word","应用题","Word problems"],["obs","🔍 观察力","Observation"],["rule","🧩 规律·数独","Patterns & sudoku"],["reason","🕵️ 推理","Reasoning"],["mix","综合","Mix"]]
 };
+/* ================= 🔤 Phonics games (original versions of common phonics game types) ================= */
+/* how each sound is voiced: TTS can only read text, so each phoneme is spelled the way it sounds */
+const PHS={a:"aah",e:"eh",i:"ih",o:"aw",u:"uh",b:"buh",c:"kuh",k:"kuh",ck:"kuh",d:"duh",f:"fff",g:"guh",h:"huh",j:"juh",l:"lll",m:"mmm",n:"nnn",p:"puh",q:"kwuh",r:"rrr",s:"sss",t:"tuh",v:"vvv",w:"wuh",x:"ks",y:"yuh",z:"zzz",
+  ll:"lll",ss:"sss",sh:"shhh",ch:"chuh",th:"thh",ng:"ng",qu:"kwuh",wh:"wuh",a_e:"ay",i_e:"eye",o_e:"oh",u_e:"you",ai:"ay",ay:"ay",ee:"ee",ea:"ee",oa:"oh",ow:"oh",oo:"oo",igh:"eye",ar:"ar",or:"or",ir:"er",ur:"er",er:"er"};
+const PHLV=[
+ {n:"Short vowels · CVC",zh:"短元音",w:[["cat","🐱","c a t"],["dog","🐶","d o g"],["pig","🐷","p i g"],["sun","☀️","s u n"],["hat","🎩","h a t"],["bus","🚌","b u s"],["bed","🛏️","b e d"],["cup","🥤","c u p"],["fox","🦊","f o x"],["bat","🦇","b a t"],["map","🗺️","m a p"],["pen","🖊️","p e n"],["net","🥅","n e t"],["web","🕸️","w e b"],["bug","🐛","b u g"],["hen","🐔","h e n"],["rat","🐀","r a t"],["box","📦","b o x"],["log","🪵","l o g"],["van","🚐","v a n"],["can","🥫","c a n"],["six","6️⃣","s i x"],["ten","🔟","t e n"],["jet","🛩️","j e t"]]},
+ {n:"Digraphs · sh ch th ck",zh:"双字母音",w:[["ship","🚢","sh i p"],["fish","🐟","f i sh"],["shell","🐚","sh e ll"],["chick","🐤","ch i ck"],["chimp","🐒","ch i m p"],["chips","🍟","ch i p s"],["thumb","👍","th u m"],["bath","🛁","b a th"],["duck","🦆","d u ck"],["sock","🧦","s o ck"],["rock","🪨","r o ck"],["shop","🏪","sh o p"],["dish","🍽️","d i sh"],["cash","💵","c a sh"],["lock","🔒","l o ck"],["truck","🚚","t r u ck"]]},
+ {n:"Blends · fr st cl",zh:"辅音连缀",w:[["frog","🐸","f r o g"],["flag","🚩","f l a g"],["drum","🥁","d r u m"],["crab","🦀","c r a b"],["plant","🪴","p l a n t"],["sled","🛷","s l e d"],["clap","👏","c l a p"],["swim","🏊","s w i m"],["nest","🪺","n e s t"],["tent","⛺","t e n t"],["hand","✋","h a n d"],["milk","🥛","m i l k"],["stop","🛑","s t o p"],["glass","🥛","g l a ss"],["skunk","🦨","s k u n k"],["plum","🍑","p l u m"]]},
+ {n:"Magic e · cake kite",zh:"魔法 e",w:[["cake","🎂","c a_e k"],["kite","🪁","k i_e t"],["bike","🚲","b i_e k"],["rose","🌹","r o_e s"],["cube","🧊","c u_e b"],["bone","🦴","b o_e n"],["snake","🐍","s n a_e k"],["nine","9️⃣","n i_e n"],["plane","✈️","p l a_e n"],["grapes","🍇","g r a_e p s"],["home","🏠","h o_e m"],["mule","🫏","m u_e l"],["five","5️⃣","f i_e v"],["gate","🚧","g a_e t"]]},
+ {n:"Vowel teams · ai ee oa oo",zh:"元音组合",w:[["rain","🌧️","r ai n"],["train","🚆","t r ai n"],["snail","🐌","s n ai l"],["tree","🌳","t r ee"],["bee","🐝","b ee"],["feet","🦶","f ee t"],["boat","⛵","b oa t"],["goat","🐐","g oa t"],["soap","🧼","s oa p"],["moon","🌙","m oo n"],["spoon","🥄","s p oo n"],["sheep","🐑","sh ee p"],["seal","🦭","s ea l"],["night","🌃","n igh t"],["light","💡","l igh t"],["road","🛣️","r oa d"]]},
+ {n:"R-controlled · ar or ir",zh:"r 控制元音",w:[["car","🚗","c ar"],["star","⭐","s t ar"],["shark","🦈","sh ar k"],["bird","🐦","b ir d"],["corn","🌽","c or n"],["fork","🍴","f or k"],["horse","🐴","h or s"],["girl","👧","g ir l"],["turtle","🐢","t ur t l"],["barn","🛖","b ar n"],["jar","🫙","j ar"],["shirt","👕","sh ir t"],["storm","⛈️","s t or m"],["burger","🍔","b ur g er"]]}];
+const phLv=()=>Math.min(PHLV.length-1,S.phLv??Math.max(0,EG()-1));
+const phWords=()=>PHLV[phLv()].w.map(([w,e,seg])=>({w,e,seg:seg.split(" ")}));
+const phGraphs=()=>[...new Set(phWords().flatMap(x=>x.seg))].filter(g=>PHS[g]);
+const gDisp=g=>g.includes("_")?g.replace("_","_")+"":g;
+function saySegs(x,done){ sayChain([...x.seg.map(g=>({text:PHS[g]||g,lang:"en",slow:.75,pause:250})),{text:x.w,lang:"en",pause:200}],done); }
+const sayG=g=>say(PHS[g]||g,"en");
+/* generic 3×3 bingo */
+function bingo(el,cells,render,nextTarget,isHit,title){
+  const marked=Array(9).fill(false); let target=null, done=false, misses=0;
+  el.innerHTML=`<p class="ask">${title}</p><div class="btnrow" style="justify-content:center"><button class="btn say" id="bgSay">🔊 Again</button></div><div class="bingo">${cells.map((c,i)=>`<button class="bcell" data-i="${i}">${render(c)}</button>`).join("")}</div>`;
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const next=()=>{ const left=cells.map((c,i)=>i).filter(i=>!marked[i]); target=nextTarget(cells.filter((_,i)=>!marked[i])); };
+  $("#bgSay").onclick=()=>target&&target.say();
+  el.querySelector(".bingo").onclick=e=>{ const b=e.target.closest(".bcell"); if(!b||done) return; const i=+b.dataset.i; if(marked[i]) return;
+    if(isHit(cells[i],target)){ marked[i]=true; b.classList.add("hit"); if(!misses) addStar(1,b); misses=0;
+      const win=lines.find(l=>l.every(k=>marked[k]));
+      if(win){ done=true; win.forEach(k=>el.querySelectorAll(".bcell")[k].classList.add("win")); say("Bingo!","en"); setTimeout(()=>{ el.insertAdjacentHTML("beforeend",`<div class="win">🎉 BINGO!</div><div class="btnrow" style="justify-content:center"><button class="btn say" data-replay>Play again</button></div>`); el.querySelector("[data-replay]").onclick=()=>el._replay(); },700); return; }
+      setTimeout(()=>{ next(); target.say(); },700); }
+    else { misses++; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),450); if(misses>=2){ const k=cells.findIndex((c,j)=>!marked[j]&&isHit(c,target)); el.querySelectorAll(".bcell")[k]?.classList.add("hint"); } } };
+  next(); setTimeout(()=>target.say(),300);
+}
+function startPhonics(type,el){
+  clearArena(); el._replay=()=>startPhonics(type,el); const W=phWords(), G=phGraphs();
+  if(type==="soundout"||type==="blend"){ let k=0; runQuiz(el,()=>{ const t=pick(W), opts=shuffle([t,...shuffle(W.filter(x=>x.w!==t.w&&x.e!==t.e)).slice(0,type==="blend"?2:3)]);
+      return {zh:type==="blend"?"把声音拼起来，是哪个？":"听拼读，选出图片",en:type==="blend"?"Blend the sounds. Which word is it?":"Listen to the sounds, then pick the picture.",vis:`<div class="segbox">${t.seg.map(()=>`<span>?</span>`).join("")}</div>`,
+        opts:opts.map(x=>x.e),ans:t.e,cls:"emo",lang:"en",key:"ph:"+t.w,speak:()=>sayChain(t.seg.map(g=>({text:PHS[g]||g,lang:"en",slow:.75,pause:300})).concat(type==="blend"?[]:[{text:t.w,lang:"en"}])),after:()=>say(t.w,"en")}; },{lang:()=>"en",total:10}); return; }
+  if(type==="slmatch"){ runQuiz(el,()=>{ const g=pick(G), opts=shuffle([g,...shuffle(G.filter(x=>x!==g)).slice(0,2)]);
+      return {zh:"听声音，选字母",en:"Hear a sound, then find its letters.",vis:`<div class="mvis" style="font-size:60px">👂</div>`,opts:opts.map(gDisp),ans:gDisp(g),cls:"eng",lang:"en",key:"phg:"+g,speak:()=>sayG(g),after:()=>sayG(g)}; },{lang:()=>"en",total:10}); return; }
+  if(type==="lsmatch"){ let k=0, right=0; const round=()=>{ if(k>=8){ finishScreen(el,right,8,()=>startPhonics(type,el)); return; }
+      const g=pick(G), opts=shuffle([g,...shuffle(G.filter(x=>x!==g&&PHS[x]!==PHS[g])).slice(0,2)]); let first=true;
+      el.innerHTML=`<p class="ask">See the letters, then choose its sound. <span class="en-ask">看字母，选出它的声音 · ${k+1}/8</span></p><div class="bigword" style="font-family:var(--f-en)">${gDisp(g)}</div>
+        <div class="sndrow">${opts.map((o,i)=>`<div><button class="btn say snd" data-i="${i}">🔊 ${i+1}</button><button class="btn pickme" data-p="${i}">✓ This one</button></div>`).join("")}</div>`;
+      el.querySelector(".sndrow").onclick=e=>{ const s=e.target.closest(".snd"); if(s){ sayG(opts[+s.dataset.i]); return; } const p=e.target.closest(".pickme"); if(!p) return; const o=opts[+p.dataset.p];
+        if(o===g){ p.classList.add("right"); if(first){ right++; addStar(1,p); } sayG(g); k++; setTimeout(round,900); } else { first=false; p.classList.add("wrong"); say("Try again","en"); } }; };
+    round(); return; }
+  if(type==="sbingo"){ const cells=shuffle(G).slice(0,9); while(cells.length<9) cells.push(pick(G));
+    bingo(el,cells,c=>`<b>${gDisp(c)}</b>`,left=>{ const g=pick(left); return {g,say:()=>sayG(g)}; },(c,t)=>PHS[c]===PHS[t.g],"Sound Bingo! Hear a sound, tap its letters. Get 3 in a row!"); return; }
+  if(type==="sobingo"){ const cells=shuffle(W).slice(0,9); while(cells.length<9) cells.push(pick(W));
+    bingo(el,cells,c=>c.e,left=>{ const t=pick(left); return {t,say:()=>saySegs(t)}; },(c,t)=>c.e===t.t.e,"Sound-it-out Bingo! Hear the sounds, find the picture."); return; }
+  if(type==="rbingo"){ const cells=shuffle(W).slice(0,9); while(cells.length<9) cells.push(pick(W)); let shown="";
+    bingo(el,cells,c=>c.e,left=>{ const t=pick(left); shown=t.w; const p=el.querySelector(".ask"); if(p) p.innerHTML=`Reading Bingo! Read the word: <span class="rword">${esc(t.w)}</span>`; return {t,say:()=>{}}; },(c,t)=>c.e===t.t.e,"Reading Bingo!");
+    el.querySelector("#bgSay").textContent="💡 Hear it"; el.querySelector("#bgSay").onclick=()=>say(shown,"en"); return; }
+  if(type==="readw"){ runQuiz(el,()=>{ const t=pick(W), opts=shuffle([t,...shuffle(W.filter(x=>x.e!==t.e)).slice(0,2)]);
+      return {zh:"读单词，选图片",en:"Read the word, then pick the picture.",vis:`<div class="rword big">${esc(t.w)}</div>`,opts:opts.map(x=>x.e),ans:t.e,cls:"emo",lang:"en",key:"phr:"+t.w,noAuto:true,speak:()=>say("Read it yourself!","en"),after:()=>say(t.w,"en")}; },{lang:()=>"en",total:10}); return; }
+  if(type==="missing"){ runQuiz(el,()=>{ const t=pick(W); const vi=t.seg.findIndex(g=>/^[aeiou]|_e|ai|ee|oa|oo|igh|ar|or|ir|ur|ea/.test(g)&&PHS[g]), i=vi>=0?vi:R(0,t.seg.length-1), g=t.seg[i];
+      const show=t.seg.map((s,j)=>j===i?"_":s.replace(/(.)_e/,"$1")).join("")+(g.includes("_e")||t.seg.some(s=>s.includes("_e"))?"e":"");
+      const pool=[...new Set(G.filter(x=>x!==g&&x.length===g.length))]; const opts=shuffle([g,...shuffle(pool).slice(0,3)]);
+      return {zh:"缺了哪个音？",en:"Which sound is missing?",vis:`<div class="mvis" style="font-size:70px">${t.e}</div><div class="rword big">${esc(show.replace("_","▢"))}</div>`,opts:opts.map(gDisp),ans:gDisp(g),cls:"eng",lang:"en",key:"phm:"+t.w,speak:()=>say(t.w,"en"),after:()=>saySegs(t)}; },{lang:()=>"en",total:10}); return; }
+  if(type==="spell"){ let k=0, right=0; const list=shuffle(W).slice(0,8); const round=()=>{ if(k>=list.length){ finishScreen(el,right,list.length,()=>startPhonics(type,el)); return; }
+      const t=list[k]; el.innerHTML=`<p class="ask">Spell the word! <span class="en-ask">听音拼写 · ${k+1}/${list.length}</span></p><div id="phSp"></div>`;
+      beeBoard($("#phSp"),t.w,t.e,(ok,miss)=>{ if(ok&&!miss){ right++; addStar(1,$("#phSp .slots")); } say(ok?`Yes! ${t.w}`:t.w,"en"); k++; setTimeout(round,1200); },{decoys:2}); }; round(); return; }
+  if(type==="blaster"){ startBlaster(el,G); return; }
+  if(type==="case"){ startCase(el); return; }
+  if(type==="cvsort"){ runQuiz(el,()=>{ const vow=Math.random()<.4, L=vow?pick(["a","e","i","o","u"]):pick([..."bcdfghjklmnpqrstvwxz"]);
+      return {zh:"这是元音还是辅音？",en:"Is this letter a vowel or a consonant?",vis:`<div class="bigword" style="font-family:var(--f-en)">${L}</div><div class="legend"><span>vowels: a e i o u</span></div>`,opts:["vowel","consonant"],ans:vow?"vowel":"consonant",cls:"eng",lang:"en",key:"cv:"+L,speak:()=>say(L,"en")}; },{lang:()=>"en",total:10}); return; }
+  if(type==="abcorder"){ startAbcOrder(el); return; }
+}
+function startBlaster(el,G){
+  let lives=3, score=0, round=0, alive=true;
+  el.innerHTML=`<div class="beehead"><span>❤️ <b id="blL">3</b></span><span>⭐ <b id="blS">0</b></span><button class="btn say" id="blSay">🔊</button></div><div class="space" id="blSp"><div class="ship">🚀</div></div>`;
+  const sp=$("#blSp"); let target=null;
+  const next=()=>{ if(!alive) return; if(lives<=0||round>=12){ alive=false; finishScreen(el,score,12,()=>startPhonics("blaster",el)); return; }
+    round++; sp.querySelectorAll(".rock").forEach(r=>r.remove()); target=pick(G); const opts=shuffle([target,...shuffle(G.filter(x=>PHS[x]!==PHS[target])).slice(0,2)]); const dur=Math.max(4,9-round*.4);
+    opts.forEach((g,i)=>{ const r=document.createElement("button"); r.className="rock"; r.textContent=gDisp(g); r.style.left=`${12+i*30}%`; r.style.animationDuration=`${dur}s`; r.dataset.g=g;
+      r.addEventListener("animationend",()=>{ if(!alive||r.dataset.done) return; if(g===target){ lives--; $("#blL").textContent=lives; say("Missed it!","en"); setTimeout(next,500); } r.remove(); }); sp.appendChild(r); });
+    sayG(target); };
+  $("#blSay").onclick=()=>target&&sayG(target);
+  sp.onclick=e=>{ const r=e.target.closest(".rock"); if(!r||!alive) return; if(PHS[r.dataset.g]===PHS[target]){ sp.querySelectorAll(".rock").forEach(x=>x.dataset.done=1); r.classList.add("boom"); r.textContent="💥"; score++; $("#blS").textContent=score; addStar(1,r); setTimeout(next,600); }
+    else { r.classList.add("shake"); lives--; $("#blL").textContent=lives; if(lives<=0){ alive=false; finishScreen(el,score,12,()=>startPhonics("blaster",el)); } } };
+  ARENA.push(setInterval(()=>{ if(!document.body.contains(sp)) alive=false; },1000)); next();
+}
+function startCase(el){
+  const letters=shuffle([..."abcdefghijklmnopqrstuvwxyz"]).slice(0,6); let sel=null, found=0, miss=0;
+  const caps=shuffle([...letters]);
+  el.innerHTML=`<p class="ask">Match lowercase to capitals! <span class="en-ask">小写配大写：先点小写，再点大写</span></p><div class="casewrap"><div class="ccol">${letters.map(l=>`<button class="ctile lo" data-l="${l}">${l}</button>`).join("")}</div><div class="ccol">${caps.map(l=>`<button class="ctile up" data-u="${l}">${l.toUpperCase()}</button>`).join("")}</div></div>`;
+  el.querySelector(".casewrap").onclick=e=>{ const lo=e.target.closest(".lo"), up=e.target.closest(".up");
+    if(lo&&!lo.classList.contains("done")){ el.querySelectorAll(".lo").forEach(x=>x.classList.remove("sel")); lo.classList.add("sel"); sel=lo; say(lo.dataset.l,"en"); return; }
+    if(up&&sel&&!up.classList.contains("done")){ if(up.dataset.u===sel.dataset.l){ up.classList.add("done"); sel.classList.add("done"); sel.classList.remove("sel"); found++; if(!miss) addStar(1,up); miss=0; sel=null;
+        if(found===letters.length) setTimeout(()=>finishScreen(el,letters.length,letters.length,()=>startCase(el)),500); } else { miss++; up.classList.add("shake"); setTimeout(()=>up.classList.remove("shake"),450); } } };
+}
+function startAbcOrder(el){
+  let k=0, right=0; const round=()=>{ if(k>=6){ finishScreen(el,right,6,()=>startAbcOrder(el)); return; }
+    const st=R(0,20), n=Math.min(5,26-st), set=shuffle([..."abcdefghijklmnopqrstuvwxyz"].slice(st,st+8)).slice(0,n).sort(), tiles=shuffle([...set]); let pos=0, clean=true;
+    el.innerHTML=`<p class="ask">Put the letters in ABC order! <span class="en-ask">按字母表顺序点 · ${k+1}/6</span></p><div class="sbuilt"></div><div class="tiles">${tiles.map((t,i)=>`<button class="tile" data-i="${i}">${t}</button>`).join("")}</div>`;
+    el.querySelector(".tiles").onclick=e=>{ const b=e.target.closest(".tile"); if(!b||b.classList.contains("used")) return; const t=tiles[+b.dataset.i];
+      if(t===set[pos]){ b.classList.add("used"); el.querySelector(".sbuilt").insertAdjacentHTML("beforeend",`<span>${t}</span> `); say(t,"en"); pos++; if(pos===set.length){ if(clean){ right++; addStar(1,b); } k++; setTimeout(round,700); } }
+      else { clean=false; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),450); } }; };
+  round();
+}
+const PHGAMES=[["soundout","🔊","Sound It Out","听拼读，选图片"],["sobingo","🎯","Sound-it-out Bingo","听拼读，在宾果板上找"],["blend","🧩","Sound Blending","把分开的音拼成单词"],["slmatch","👂","Sound → Letter","听声音，找字母"],["blaster","🚀","Sound Blaster","听声音，炸掉对的字母"],["sbingo","🅱️","Sound Bingo","字母和声音宾果"],
+  ["lsmatch","🔤","Letter → Sound","看字母，选声音"],["readw","📖","Reading Words","读单词，选图片"],["rbingo","🏆","Reading Bingo","读单词宾果"],["spell","✏️","Spelling","听音拼单词"],["missing","🕳️","Missing Sound","补上缺的元音/音"],["case","🔠","Capital Match","小写配大写"],["cvsort","🗂️","Vowel or Consonant","元音还是辅音"],["abcorder","🔡","ABC Order","按字母表排序"]];
+function renderPhonics(){
+  const box=$("#enPhPick"); if(!box) return;
+  box.innerHTML=`<div class="phlv">${PHLV.map((l,i)=>`<button class="btn ${phLv()===i?"say":""}" data-lv="${i}">${i+1}. ${esc(l.n)}</button>`).join("")}</div>
+    <p class="note">现在练：<b>${esc(PHLV[phLv()].n)}</b>（${PHLV[phLv()].zh}）· 例词：${PHLV[phLv()].w.slice(0,6).map(x=>x[1]+" "+x[0]).join("　")}</p>
+    <div class="gamepick">${PHGAMES.map(([k,ic,t,d])=>`<button class="task" data-ph="${k}"><div class="ic" style="background:#FFF2D6">${ic}</div><div><h3>${t}</h3><p>${d}</p></div></button>`).join("")}</div>`;
+  box.querySelector(".phlv").onclick=e=>{ const b=e.target.closest("[data-lv]"); if(!b) return; S.phLv=+b.dataset.lv; save(); renderPhonics(); $("#enPhStage").innerHTML=""; toast(PHLV[S.phLv].n); };
+  box.querySelector(".gamepick").onclick=e=>{ const b=e.target.closest("[data-ph]"); if(!b) return; curGame="ph-"+b.dataset.ph; useOpen("en:phonics:"+b.dataset.ph); startPhonics(b.dataset.ph,$("#enPhStage")); $("#enPhStage").scrollIntoView({behavior:"smooth",block:"start"}); };
+}
 /* ================= 二年级数学 · follows the unit order of the Grade 2 workbook the family uses (original questions) ================= */
 const L2=(zh,en)=>S.mLang==="en"?en:zh;
 const ORD_EN=["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
@@ -2761,6 +2887,7 @@ let curGame=null, curExamSubj=null;
 function curSection(){
   const v=location.hash.slice(1)||"home";
   if(v==="quest"){ if(qRunning&&qRunning.exam) return "exam:"+(curExamSubj||qSubj); if(qRunning&&qRunning.dict) return "exam:dict"; if(qRunning&&qRunning.type) return `quest:${qRunning.subj}:${qRunning.type}`; if(qRunning&&(qRunning.multi||qRunning.placement)) return "quest:"+qSubj+":skip"; return "quest:"+qSubj+":map"; }
+  if(v==="en"&&SUBS.en==="phonics") return `en:phonics${curGame?":"+curGame.replace(/^ph-/,""):""}`;
   if(v==="zh"||v==="en") return `${v}:${SUBS[v]}${curGame?":"+curGame:""}${v==="en"&&SUBS.en==="read"&&advCur?":adv":""}`;
   if(v==="math") return "math:"+mMode;
   if(v==="home") return curGame?"home:games:"+curGame:"home";
@@ -2768,10 +2895,11 @@ function curSection(){
 }
 function useOpen(sec){ const L=dayLog(); L.op=L.op||{}; L.op[sec]=(L.op[sec]||0)+1; }
 function useAns(ok){ const sec=curSection(), L=dayLog(); L.ac=L.ac||{}; const a=L.ac[sec]=L.ac[sec]||[0,0]; a[1]++; if(ok) a[0]++; }
-const SUBNAME={zh:{cards:"汉字·笔顺",pinyin:"拼音",read:"阅读",poem:"古诗",games:"游戏"},en:{games:"游戏",words:"单词",abc:"ABC 字母"}};
+const SUBNAME={zh:{cards:"汉字·笔顺",pinyin:"拼音",read:"阅读",poem:"古诗",games:"游戏"},en:{phonics:"自然拼读",games:"游戏",words:"单词",abc:"ABC 字母"}};
 const QTYPE={han:"认字",py:"拼音",words:"单词",phon:"自然拼读",abc:"字母",math:"数学",story:"故事",poem:"诗歌",boss:"Boss 关",custom:"学校生字",map:"看地图",skip:"跳关/小测"};
 function secName(sec){
   const p=sec.split(":"), gname=t=>{ for(const k in GAMESET){ const g=GAMESET[k].find(x=>x[0]===t); if(g) return g[2]; } return t; };
+  if(p[0]==="en"&&p[1]==="phonics") return `English · 自然拼读${p[2]?" · "+((PHGAMES.find(g=>g[0]===p[2].replace(/^ph-/,""))||[])[2]||p[2]):""}`;
   if(p[0]==="zh"||p[0]==="en") return `${SUBJ[p[0]][0]} · ${SUBNAME[p[0]][p[1]]||p[1]}${p[2]==="adv"?" · 冒险故事":p[2]?" · "+gname(p[2]):""}`;
   if(p[0]==="math"){ const m=Object.values(MODES).flat().find(x=>x[0]===p[1]); return `数学练习 · ${m?m[1]:p[1]}`; }
   if(p[0]==="quest") return `闯关 · ${SUBJ[p[1]][0]} · ${QTYPE[p[2]]||p[2]}`;
@@ -2780,7 +2908,7 @@ function secName(sec){
   return {saga:"豆豆的冒险",stars:"贴纸页"}[p[0]]||sec;
 }
 function allSections(){ const out=[]; ["zh","en"].forEach(v=>Object.keys(SUBNAME[v]).forEach(s=>{ if(s!=="games") out.push(`${v}:${s}`); }));
-  GAMESET.zh.forEach(g=>out.push("zh:games:"+g[0])); GAMESET.en.forEach(g=>out.push("en:games:"+g[0])); GAMESET.link.forEach(g=>out.push("home:games:"+g[0]));
+  GAMESET.zh.forEach(g=>out.push("zh:games:"+g[0])); GAMESET.en.forEach(g=>out.push("en:games:"+g[0])); PHGAMES.forEach(g=>out.push("en:phonics:"+g[0])); GAMESET.link.forEach(g=>out.push("home:games:"+g[0]));
   MODES[Math.max(1,S.grade)].filter(m=>m[0]!=="mix").forEach(m=>out.push("math:"+m[0])); ["zh","en","math"].forEach(k=>out.push(`quest:${k}:map`)); out.push("saga"); return out; }
 function renderUsage(days=7){
   const el=$("#usageBox"); if(!el) return;
@@ -4102,14 +4230,14 @@ function renderSettings(){
 
 /* ================= ROUTING ================= */
 const VIEWS=["home","quest","saga","zh","en","math","stars"];
-const SUBS={zh:"cards",en:"games"};
+const SUBS={zh:"cards",en:"phonics"};
 function showSub(view){
   document.querySelectorAll(`.subtabs[data-for="${view}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.sub===SUBS[view]));
   document.querySelectorAll(`#v-${view} .sub`).forEach(d=>d.classList.toggle("on",d.id===`${view}-${SUBS[view]}`));
   const sub=SUBS[view];
   stopChain();
   if(view==="zh"){ if(sub==="cards")renderHan(); if(sub==="read")renderRead("zh"); if(sub==="poem")renderPoem("zh"); if(sub==="games")renderGames("zh"); }
-  if(view==="en"){ if(sub==="abc")renderAbc(); if(sub==="words")renderEn(); if(sub==="read"){ if(!advCur) $("#enReadBody").innerHTML=""; renderRead("en"); } if(sub==="rhyme")renderPoem("en"); if(sub==="games")renderGames("en"); }
+  if(view==="en"){ if(sub==="abc")renderAbc(); if(sub==="words")renderEn(); if(sub==="read"){ if(!advCur) $("#enReadBody").innerHTML=""; renderRead("en"); } if(sub==="rhyme")renderPoem("en"); if(sub==="games")renderGames("en"); if(sub==="phonics")renderPhonics(); }
 }
 document.querySelectorAll(".subtabs").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;clearArena();curGame=null;useOpen(`${t.dataset.for}:${b.dataset.sub}`);SUBS[t.dataset.for]=b.dataset.sub;showSub(t.dataset.for);});
 function route(){
