@@ -836,7 +836,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.16-1822</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.17-1802</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -1822,7 +1822,21 @@ function renderPhonics(){
 }
 /* ================= 🎵 Music: piano & songs, ear training, rhythm, note reading, instruments, music maker (Web Audio, no files) ================= */
 let ACX=null;
-function actx(){ if(!ACX){ try{ ACX=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ACX&&ACX.state==="suspended") ACX.resume(); return ACX; }
+function actx(){ if(ACX&&ACX.state==="closed") ACX=null; if(!ACX){ try{ ACX=new (window.AudioContext||window.webkitAudioContext)(); NOISE=null; }catch(e){} } if(ACX&&ACX.state!=="running"){ try{ const r=ACX.resume(); r&&r.catch&&r.catch(()=>{}); }catch(e){} } return ACX; }
+/* iOS: play through the silent switch, and revive audio after speech / backgrounding "interrupts" it */
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+let SILENT=null;
+function audioKick(){
+  try{ if(navigator.audioSession&&navigator.audioSession.type!=="playback") navigator.audioSession.type="playback"; }catch(e){}
+  if(!SILENT){ const n=800, buf=new ArrayBuffer(44+n), v=new DataView(buf), w=(o,str)=>[...str].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+    w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true); for(let i=0;i<n;i++) v.setUint8(44+i,128);
+    SILENT=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"}))); SILENT.setAttribute("playsinline",""); SILENT.loop=true; SILENT.volume=0.01; }
+  if(SILENT.paused){ const r=SILENT.play(); r&&r.catch&&r.catch(()=>{}); }
+  if(ACX&&ACX.state!=="running"){ try{ ACX.resume(); }catch(e){} setTimeout(()=>{ if(ACX&&ACX.state!=="running"){ try{ ACX.close(); }catch(e){} ACX=null; } },400); }
+}
+["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,()=>{ if(location.hash.startsWith("#music")) audioKick(); else if(ACX&&ACX.state!=="running"){ try{ ACX.resume(); }catch(e){} } },{passive:true,capture:true}));
+window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#music")&&SILENT) SILENT.pause(); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&ACX&&ACX.state!=="running"){ try{ ACX.resume(); }catch(e){} } else if(document.visibilityState==="hidden"&&SILENT) SILENT.pause(); });
 const NOTE_IDX={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const nfreq=n=>{ const m=n.match(/^([A-G])(#?)(\d)$/); const midi=12*(+m[3]+1)+NOTE_IDX[m[1]]+(m[2]?1:0); return 440*Math.pow(2,(midi-69)/12); };
 function tone(note,dur=.45,when=0,vol=.35,type="piano"){
