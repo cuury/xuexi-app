@@ -371,6 +371,16 @@ body.simple .adv{display:none!important}.more-x{display:none!important}
 .wbank{max-width:640px;margin:8px auto}.wbank summary{cursor:pointer;font-size:16px;text-align:center}
 .wcheck{max-width:560px;margin:10px auto;background:#F6FBFF;border:2px dashed #9ED3F5;border-radius:18px;padding:12px 16px}.wck{display:block;font-size:18px;margin:6px 0}.wck small{color:var(--muted)}
 .swgrid{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.swc{font-family:var(--f-en);font-size:15px;padding:5px 10px;border-radius:10px;border:2px solid var(--line);background:#fff}.swc.k{background:#E3F8EC;border-color:#3CC47C}.swc.l{background:#FFF6D6;border-color:#FFD66B}
+.storybtn{border-color:#2EB5E8;background:#E9F7FF;box-shadow:0 4px 0 #1C8DC0}
+.storygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.storycard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;border-radius:22px;border:3px solid var(--line);background:var(--card);text-align:center}
+.storycard.on{border-color:#2EB5E8;box-shadow:0 0 0 4px rgba(46,181,232,.18)}.storycard .se{font-size:58px;line-height:1.1}.storycard b{font-size:19px}.storycard small{color:var(--muted);font-size:13px}
+.sphead{display:flex;align-items:center;gap:14px}.sphead .se{font-size:64px}.sphead h3{margin:0;font-size:24px}.sphead small{color:var(--muted)}
+.spctl{display:flex;justify-content:center;align-items:center;gap:16px;margin:16px 0 8px}.spbig{width:84px;height:84px;border-radius:50%;font-size:34px;padding:0;display:grid;place-items:center;line-height:1}
+.spbar{width:100%;accent-color:#2EB5E8}.sptime{display:flex;justify-content:space-between;font:14px var(--f-en);color:var(--muted)}
+.sptext{margin-top:14px;max-height:46vh;overflow:auto;font-size:20px;line-height:1.8;background:#FFFDF6;border-radius:16px;padding:12px 16px}.sptext p{margin:0 0 10px}
+.stadd summary{display:inline-block;list-style:none;cursor:pointer;margin:8px 0}.stadd summary::-webkit-details-marker{display:none}.stadd .row{flex-wrap:wrap;gap:8px;margin:8px 0}.stadd .chips{display:flex;flex-wrap:wrap;gap:6px}.stadd .chip.on{background:#1F2B45;color:#fff}
+.btn.warn{background:#FF6B6B;color:#fff;opacity:1}
 .fbbtn{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;display:grid;place-items:center;flex:none}
 .fbbtn[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#FF6B6B;color:#fff;font:700 11px/18px var(--f-en);text-align:center;padding:0 4px}
 .fbsheet{position:fixed;inset:0;background:rgba(20,28,45,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
@@ -704,6 +714,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
     </div>
     <div id="homePlan" class="homeplan"></div>
     <button class="selftest" id="homeSelf"><span>📝</span><b>随时测一测</b><small>考考学过的内容，马上打分 · Test yourself</small></button>
+    <button class="selftest storybtn" id="homeStory" onclick="location.hash='story'"><span>📻</span><b>故事屋</b><small>听爸爸妈妈讲故事 · Stories</small></button>
     <div id="homeGoals"></div>
     <div class="tasks adv" id="homePet" style="margin-top:14px"></div>
     <div class="sec-title"><h2>继续闯关</h2><span>Adventure map</span></div>
@@ -795,6 +806,10 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
     <div class="stage" id="mstage"></div>
   </section>
 
+  <section class="view" id="v-story">
+    <div class="sec-title"><h2>📻 故事屋</h2><span>Stories · 家人讲的故事</span></div>
+    <div id="storyBox"></div>
+  </section>
   <section class="view" id="v-music">
     <div class="sec-title"><h2>🎵 音乐</h2><span>Music · 打开声音，戴上耳机效果更好</span></div>
     <div class="gamepick" id="musPick"></div>
@@ -818,6 +833,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
     </div>
     <div class="sec-title"><h2>家人录音</h2><span>Family voices</span></div>
     <div class="panel" id="famRec"></div>
+    <div class="sec-title"><h2>📻 故事屋</h2><span>Stories</span></div>
+    <div class="panel" id="storyAdmin"></div>
     <div class="sec-title"><h2>🎯 英语重点</h2><span>Teacher focus</span></div>
     <div class="panel" id="enFocusBox"></div>
     <div class="sec-title"><h2>💬 反馈</h2><span>Feedback</span></div>
@@ -836,7 +853,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
       <div class="row"><label for="rate">朗读速度</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05"><span id="rateV"></span>
         <button class="btn" id="testZh">试听中文</button><button class="btn" id="testEn">Test English</button></div>
       <div class="note" id="voiceInfo"></div>
-      <p class="note">版本 Version：<b id="appVer">2026.12.17-1802</b></p>
+      <p class="note">版本 Version：<b id="appVer">2026.12.17-2211</b></p>
       <p class="note">年级说明：一年级 = 20 以内加减、硬币、规律；二年级 = 100 以内加减、数位、钟表、乘法入门；三年级 = 1000 以内加减、乘除、分数、四舍五入；四年级 = 多位数乘除、大数、等值分数、小数、面积；五年级 = 两位数乘两位数、长除法、分数加减与比较、小数加减、因数与质数；六年级 = 运算顺序、百分数、比、带分数、三角形面积、平均数、小数乘法。汉字参照部编版一至六年级常用字，英文从 Dolch sight words 到高年级学术词汇，并有拼读和构词法（前缀、后缀、词根），数学兼顾国内人教版与加拿大 BC 省课程（可在设置里切换人民币 / 加元）。<br>
       进度保存在这台设备的浏览器里，换设备不会同步。<b>让声音更自然（免费）：</b>iPad / iPhone 打开 设置 › 辅助功能 › 朗读内容 › 声音 › 中文（中国大陆），下载「婷婷（高级）」或「莉莉（高级）」；English 里下载「Ava（高级）」或「Samantha（增强）」。下载好后回到这里选带 ★ 的声音。Windows 在 设置 › 时间和语言 › 语音 里添加中文。</p>
       <div class="row" id="parentLock"></div>
@@ -3587,6 +3604,68 @@ function renderFbBox(){
 }
 /* ================= end 反馈 ================= */
 
+/* ================= 📻 故事屋 · family-voice stories, audio kept on this device only ================= */
+const STORY_EMO=["🚀","🌙","🐻","🦄","🐉","🌈","🏰","🌊","🐱","🍉","🌟","🎈"];
+const STORY_BY=["爸爸","妈妈","姥姥","姥爷","奶奶","爷爷"];
+let storyAud=null, storyCur=null, storyRaf=0;
+const fmtT=s=>!isFinite(s)?"0:00":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+function storyStop(){ if(storyAud){ storyAud.pause(); URL.revokeObjectURL(storyAud.src); storyAud=null; } cancelAnimationFrame(storyRaf); storyCur=null; }
+function renderStory(){
+  const el=$("#storyBox"); if(!el) return; const L=S.stories||[];
+  if(!L.length){ el.innerHTML=`<div class="panel" style="text-align:center"><div style="font-size:72px">📻</div><p class="ask">故事屋还是空的</p>
+    <p class="note">爸爸妈妈可以把讲故事的录音放进来：<b>贴纸 → 家长区 → 📻 故事屋</b>，点「添加故事」。</p></div>`; return; }
+  el.innerHTML=`<div class="storygrid">${L.map(s=>`<button class="storycard ${storyCur===s.id?"on":""}" data-st="${s.id}"><span class="se">${s.emo||"📖"}</span><b>${esc(s.title)}</b><small>🎙 ${esc(s.by||"")}讲 · ${fmtT(s.dur)}${(S.storyPlays||{})[s.id]?` · 听过 ${S.storyPlays[s.id]} 次`:""}</small></button>`).join("")}</div><div id="storyPlayer"></div>`;
+  el.querySelector(".storygrid").onclick=e=>{ const b=e.target.closest("[data-st]"); if(b) storyOpen(b.dataset.st); };
+  if(storyCur) storyOpen(storyCur,true);
+}
+async function storyOpen(id,keep){
+  const s=(S.stories||[]).find(x=>x.id===id); if(!s) return; const box=$("#storyPlayer");
+  if(!keep||!storyAud){ storyStop(); stopChain(); const b=await audGet("story:"+id).catch(()=>null);
+    if(!b){ box.innerHTML=`<div class="panel"><p class="note">这台设备上找不到「${esc(s.title)}」的录音，请在家长区重新导入。</p></div>`; return; }
+    storyAud=new Audio(URL.createObjectURL(b)); storyAud.preload="auto"; storyCur=id; useOpen("story:"+id); }
+  document.querySelectorAll(".storycard").forEach(c=>c.classList.toggle("on",c.dataset.st===id));
+  box.innerHTML=`<div class="panel splayer"><div class="sphead"><span class="se">${s.emo||"📖"}</span><div><h3>${esc(s.title)}</h3><small>🎙 ${esc(s.by||"")}讲给你听</small></div></div>
+    <div class="spctl"><button class="btn" data-back aria-label="后退 15 秒">⏪ 15</button><button class="btn say spbig" data-pp>▶</button><button class="btn" data-fwd aria-label="前进 15 秒">15 ⏩</button></div>
+    <input type="range" class="spbar" min="0" max="1000" value="0" aria-label="进度"><div class="sptime"><span data-tm>0:00</span><span>${fmtT(s.dur)}</span></div>
+    ${s.text?`<div class="sptext">${esc(s.text).split(/\n+/).map(p=>`<p>${p}</p>`).join("")}</div>`:""}</div>`;
+  const pp=box.querySelector("[data-pp]"), bar=box.querySelector(".spbar"), tt=box.querySelector("[data-tm]"), A=storyAud;
+  const sync=()=>{ if(!storyAud||storyAud!==A) return; const d=A.duration||s.dur||1; bar.value=Math.round(A.currentTime/d*1000); tt.textContent=fmtT(A.currentTime); pp.textContent=A.paused?"▶":"⏸"; if(!A.paused) storyRaf=requestAnimationFrame(sync); };
+  pp.onclick=()=>{ if(A.paused){ A.play().then(()=>{ storyRaf=requestAnimationFrame(sync); }).catch(()=>toast("播放失败，请再点一次")); } else { A.pause(); } sync(); };
+  A.onpause=sync; A.onended=()=>{ S.storyPlays=S.storyPlays||{}; S.storyPlays[id]=(S.storyPlays[id]||0)+1; save(); sync(); toast("故事讲完啦 🌙"); };
+  box.querySelector("[data-back]").onclick=()=>{ A.currentTime=Math.max(0,A.currentTime-15); sync(); };
+  box.querySelector("[data-fwd]").onclick=()=>{ A.currentTime=Math.min((A.duration||0)-0.5,A.currentTime+15); sync(); };
+  bar.oninput=()=>{ const d=A.duration||s.dur; if(d){ A.currentTime=bar.value/1000*d; tt.textContent=fmtT(A.currentTime); } };
+  sync(); if(!keep) box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderStoryAdmin(){
+  const el=$("#storyAdmin"); if(!el) return; const L=S.stories||[];
+  el.innerHTML=`<p class="note">把 VoiceStudio 导出的音频（mp3 / wav / m4a）放进来，孩子在首页「📻 故事屋」就能听。录音<b>只存在这台设备上</b>，不会上传到网上，换设备要再导入一次。</p>
+    ${L.length?`<div class="fblist">${L.map(s=>`<div class="fbitem"><span>${s.emo||"📖"} ${esc(s.title)}<small>${esc(s.by||"")} · ${fmtT(s.dur)}</small></span><button class="btn mlx" data-sdel="${s.id}" aria-label="删除">✕</button></div>`).join("")}</div>`:""}
+    <details class="stadd" ${L.length?"":"open"}><summary class="btn write">➕ 添加故事</summary>
+      <div class="row"><label>音频文件</label><input type="file" id="stFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg"></div>
+      <div class="row"><label for="stTitle">故事名</label><input id="stTitle" placeholder="例如：太空旅行" style="flex:1"></div>
+      <div class="row"><label>谁讲的</label><span class="chips">${STORY_BY.map((b,i)=>`<button class="chip ${i===0?"on":""}" data-by="${b}">${b}</button>`).join("")}</span><input id="stBy" value="${STORY_BY[0]}" style="width:90px"></div>
+      <div class="row"><label>封面</label><span class="chips">${STORY_EMO.map((e,i)=>`<button class="chip ${i===0?"on":""}" data-emo="${e}">${e}</button>`).join("")}</span></div>
+      <div class="row" style="align-items:flex-start"><label for="stText">故事文字</label><textarea id="stText" rows="4" placeholder="可选：贴上故事原文，播放时会显示出来" style="flex:1"></textarea></div>
+      <button class="btn write" id="stSave">💾 保存</button> <span class="note" id="stMsg"></span></details>`;
+  let emo=STORY_EMO[0];
+  el.querySelectorAll("[data-by]").forEach(b=>b.onclick=()=>{ el.querySelectorAll("[data-by]").forEach(x=>x.classList.toggle("on",x===b)); $("#stBy").value=b.dataset.by; });
+  el.querySelectorAll("[data-emo]").forEach(b=>b.onclick=()=>{ el.querySelectorAll("[data-emo]").forEach(x=>x.classList.toggle("on",x===b)); emo=b.dataset.emo; });
+  $("#stFile").onchange=e=>{ const f=e.target.files[0]; if(f&&!$("#stTitle").value) $("#stTitle").value=f.name.replace(/\.[^.]+$/,"").slice(0,30); };
+  $("#stSave").onclick=async()=>{ const f=$("#stFile").files[0], msg=$("#stMsg"); if(!f){ msg.textContent="请先选一个音频文件"; return; }
+    if(f.size>80*1024*1024){ msg.textContent="文件太大了（超过 80 MB），请导出成 mp3 再试"; return; }
+    msg.textContent="正在保存……"; const dur=await new Promise(ok=>{ const a=new Audio(), u=URL.createObjectURL(f); a.preload="metadata"; a.onloadedmetadata=()=>{ ok(a.duration); URL.revokeObjectURL(u); }; a.onerror=()=>{ ok(NaN); URL.revokeObjectURL(u); }; a.src=u; setTimeout(()=>ok(NaN),6000); });
+    if(!isFinite(dur)){ msg.textContent="这个文件这台设备播不了，请导出成 mp3 或 wav 再试"; return; }
+    const id=Date.now().toString(36);
+    try{ await audPut("story:"+id,f); }catch(e){ msg.textContent="保存失败：设备空间可能不够"; return; }
+    S.stories=S.stories||[]; S.stories.push({id,title:($("#stTitle").value.trim()||"新故事").slice(0,30),by:$("#stBy").value.trim().slice(0,8),emo,text:$("#stText").value.trim().slice(0,6000),dur:Math.round(dur)}); save();
+    renderStoryAdmin(); toast("故事已放进故事屋 📻"); };
+  el.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=async()=>{ const s=S.stories.find(x=>x.id===b.dataset.sdel); if(!s||!confirmInline(b,`删除「${s.title}」？`)) return;
+    await audDel("story:"+s.id).catch(()=>{}); S.stories=S.stories.filter(x=>x!==s); save(); renderStoryAdmin(); });
+}
+function confirmInline(b,q){ if(b.dataset.sure){ return true; } b.dataset.sure=1; b.textContent="再点一次删除"; b.classList.add("warn"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent="✕"; b.classList.remove("warn"); } },3000); return false; }
+/* ================= end 故事屋 ================= */
+
 /* ---------- usage analytics for parents: minutes, opens and accuracy per section ---------- */
 let curGame=null, curExamSubj=null;
 function curSection(){
@@ -3606,6 +3685,7 @@ const QTYPE={han:"认字",py:"拼音",words:"单词",phon:"自然拼读",abc:"�
 function secName(sec){
   const p=sec.split(":"), gname=t=>{ for(const k in GAMESET){ const g=GAMESET[k].find(x=>x[0]===t); if(g) return g[2]; } return t; };
   if(p[0]==="en"&&p[1]==="phonics") return `English · 自然拼读${p[2]?" · "+((PHGAMES.find(g=>g[0]===p[2].replace(/^ph-/,""))||[])[2]||p[2]):""}`;
+  if(p[0]==="story") return `📻 故事屋 · ${((S.stories||[]).find(x=>x.id===p[1])||{}).title||"故事"}`;
   if(p[0]==="en"&&p[1]==="daily") return `English · 每日重点${p[2]?" · "+((DSTEPS.find(x=>x[0]===p[2])||[])[2]||p[2]):""}`;
   if(p[0]==="zh"||p[0]==="en") return `${SUBJ[p[0]][0]} · ${SUBNAME[p[0]][p[1]]||p[1]}${p[2]==="adv"?" · 冒险故事":p[2]?" · "+gname(p[2]):""}`;
   if(p[0]==="math"){ const m=Object.values(MODES).flat().find(x=>x[0]===p[1]); return `数学练习 · ${m?m[1]:p[1]}`; }
@@ -4448,7 +4528,7 @@ function renderPGate(){ const g=$("#pGate"), z=$("#parentZone"); if(!g) return;
   z.classList.toggle("locked",!parentOpen);
   if(parentOpen){ g.innerHTML=`<b>🔓 家长区已打开</b><span class="note">离开这一页或 10 分钟后自动锁上</span><button class="btn" id="pLock">锁上</button>`; $("#pLock").onclick=()=>{parentOpen=false;renderPGate();}; return; }
   g.innerHTML=`<b>🔒 家长区</b><span class="note">学习报告、每天使用时间、设置 · For parents</span><div id="pGateIn" style="flex-basis:100%"></div>`;
-  pinBox($("#pGateIn"),()=>{ parentOpen=true; clearTimeout(parentT); parentT=setTimeout(()=>{parentOpen=false;renderPGate();},600000); renderPGate(); renderSettings(); renderParentLock(); renderSync(); voiceInfo(); renderShopEdit(); renderUsage(7); renderFbBox(); renderEnFocus(); });
+  pinBox($("#pGateIn"),()=>{ parentOpen=true; clearTimeout(parentT); parentT=setTimeout(()=>{parentOpen=false;renderPGate();},600000); renderPGate(); renderSettings(); renderParentLock(); renderSync(); voiceInfo(); renderShopEdit(); renderUsage(7); renderFbBox(); renderEnFocus(); renderStoryAdmin(); });
 }
 const EYE_STEPS=[["🪟","看看窗外最远的地方","Look far out the window"],["😉","慢慢眨眨眼睛，眨 10 下","Blink slowly 10 times"],["🔄","眼睛转圈圈：上、右、下、左","Roll your eyes in a circle"],["🙈","闭上眼睛，深呼吸","Close your eyes and breathe"],["🤸","站起来，伸个大懒腰","Stand up and stretch"],["🌳","再看看远处的树和天空","Look at trees and sky far away"]];
 function showBreak(){
@@ -4717,11 +4797,11 @@ function renderSaga(){
 
 /* ---------- first run: whose app is this? ---------- */
 /* ---------- move / merge one child's progress between devices (no server needed) ---------- */
-const SYNC_SKIP=["fb","fbLast","planSkip","dayQ","capTold","voice","pin","extra","limitMin","limitWe","hours","breakMin","breakSec","day","dayStars","dayHan","dayWord","dayGame","dayMath","lastSync"];
+const SYNC_SKIP=["stories","fb","fbLast","planSkip","dayQ","capTold","voice","pin","extra","limitMin","limitWe","hours","breakMin","breakSec","day","dayStars","dayHan","dayWord","dayGame","dayMath","lastSync"];
 function syncPick(st){ const o={}; for(const k in st) if(!SYNC_SKIP.includes(k)) o[k]=st[k]; return o; }
 const b64e=u8=>{let b="";for(let i=0;i<u8.length;i+=8192)b+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(b);};
 const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function packAudio(){ const out={}; for(const k of AUD){ try{ const b=await audGet(k); if(b) out[k]=[b.type||"audio/mp4",b64e(new Uint8Array(await b.arrayBuffer()))]; }catch(e){} } return out; }
+async function packAudio(){ const out={}; for(const k of AUD){ if(String(k).startsWith("story:")) continue; try{ const b=await audGet(k); if(b) out[k]=[b.type||"audio/mp4",b64e(new Uint8Array(await b.arrayBuffer()))]; }catch(e){} } return out; }
 async function packSync(withAudio){
   const json=JSON.stringify({app:"hanbaobao",v:1,at:Date.now(),from:DEV,s:syncPick(S),...(withAudio&&AUD.size?{aud:await packAudio()}:{})});
   if(window.CompressionStream){ try{ const st=new Blob([json]).stream().pipeThrough(new CompressionStream("deflate-raw")); return "HB1Z:"+b64e(new Uint8Array(await new Response(st).arrayBuffer())); }catch(e){} }
@@ -4943,7 +5023,7 @@ function renderSettings(){
 }
 
 /* ================= ROUTING ================= */
-const VIEWS=["home","quest","saga","zh","en","math","music","stars"];
+const VIEWS=["home","quest","saga","zh","en","math","music","stars","story"];
 const SUBS={zh:"cards",en:"daily"};
 function showSub(view){
   document.querySelectorAll(`.subtabs[data-for="${view}"] button`).forEach(b=>b.classList.toggle("on",b.dataset.sub===SUBS[view]));
@@ -4955,7 +5035,7 @@ function showSub(view){
 }
 document.querySelectorAll(".subtabs").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;clearArena();curGame=null;useOpen(`${t.dataset.for}:${b.dataset.sub}`);SUBS[t.dataset.for]=b.dataset.sub;showSub(t.dataset.for);});
 function route(){
-  applySimple(); clearArena(); stopChain(); curGame=null;
+  applySimple(); clearArena(); stopChain(); storyStop(); curGame=null;
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
   const vs=v==="zh"||v==="saga"?"zh":v==="en"?"en":v==="math"?"math":null;
   if(vs&&!overlayOn&&!planAllowed(vs)){ const c=planCurrent(); setTimeout(()=>planBlock(vs,()=>{location.hash=v;}),50); location.hash=SUBJ_VIEW[c]; return; }
@@ -4964,6 +5044,7 @@ function route(){
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
   if(v==="zh"||v==="en")showSub(v);
   if(v==="music"){ renderMusic(); $("#musStage").innerHTML=""; }
+  if(v==="story") renderStory();
   if(v==="home"){renderGames("link");renderHomeQuest();renderHomePet();renderPlan();renderGoals();}
   if(v==="saga")renderSaga();
   if(v==="quest")renderQuest();
